@@ -1,0 +1,295 @@
+import { expect, test, type Page } from '@playwright/test'
+
+// All tests target the RECREATED site served by `vite preview`. The reference site is never touched.
+
+const collectErrors = (page: Page) => {
+  const errors: string[] = []
+  page.on('pageerror', (e) => errors.push(e.message))
+  page.on('console', (m) => m.type() === 'error' && errors.push(m.text()))
+  return errors
+}
+
+test.beforeEach(async ({ page }) => {
+  await page.goto('/')
+  await page.evaluate(() => localStorage.clear())
+  await page.goto('/')
+})
+
+test('homepage renders every Phase 1 section with no console errors', async ({ page }) => {
+  const errors = collectErrors(page)
+  await page.reload()
+  await expect(page.getByTestId('hero')).toBeVisible()
+  await expect(page.getByTestId('marquee-left')).toBeAttached()
+  await expect(page.getByTestId('brand-statement')).toBeAttached()
+  await expect(page.getByTestId('stats')).toBeAttached()
+  await expect(page.getByTestId('dept-grid')).toBeAttached()
+  await expect(page.getByTestId('featured-grid')).toBeAttached()
+  await expect(page.getByTestId('spotlight')).toBeAttached()
+  await expect(page.getByTestId('countdown')).toBeAttached()
+  await expect(page.locator('img:not([src])')).toHaveCount(0)
+  expect(await page.locator('text=TEAM-001').count()).toBe(0)
+  expect(errors).toEqual([])
+})
+
+test('navbar is transparent at the top and turns white on scroll', async ({ page }) => {
+  const nav = page.locator('header.navbar')
+  await expect(nav).toHaveAttribute('data-solid', 'false')
+  expect(await nav.evaluate((el) => getComputedStyle(el).backgroundColor)).toMatch(/rgba\(\d+, \d+, \d+, 0\)/)
+  await page.mouse.wheel(0, 600)
+  await expect(nav).toHaveAttribute('data-solid', 'true')
+  await expect
+    .poll(() => nav.evaluate((el) => getComputedStyle(el).backgroundColor))
+    .toMatch(/rgba\(255, 255, 255, 0\.9\d*\)/)
+})
+
+test('hero category strip rotates the ring and syncs all copy', async ({ page }) => {
+  await expect(page.getByTestId('hero-label')).toHaveText('SMARTPHONES')
+  await page.getByTestId('hero-strip-laptops').click()
+  await expect(page.getByTestId('hero-index')).toContainText('02')
+  await expect(page.getByTestId('hero-label')).toHaveText('LAPTOPS')
+  await expect(page.getByTestId('hero-heading')).toHaveText('Silicon thatthinks faster')
+  await expect(page.getByTestId('hero-desc')).toHaveText('Workstation power that still fits in a backpack.')
+  await expect(page.getByTestId('hero-cta')).toContainText('Shop Laptops')
+  await expect(page.getByTestId('hero-cta-circle')).toHaveCSS('background-color', 'rgb(37, 99, 235)')
+  await expect(page.getByTestId('hero-strip-laptops')).toHaveAttribute('aria-selected', 'true')
+  const track = page.getByTestId('hero-ring-track')
+  await expect.poll(() => track.evaluate((el) => getComputedStyle(el).transform)).not.toBe('none')
+
+  await page.getByTestId('hero-strip-accessories').click()
+  await expect(page.getByTestId('hero-label')).toHaveText('ACCESSORIES')
+  await expect(page.getByTestId('hero-cta-circle')).toHaveCSS('background-color', 'rgb(56, 189, 248)')
+})
+
+test('dragging the ring snaps to a new category', async ({ page }) => {
+  const box = (await page.getByTestId('hero-ring').boundingBox())!
+  const x = box.x + box.width / 2
+  const y = box.y + box.height / 2
+  await page.mouse.move(x, y)
+  await page.mouse.down()
+  for (let i = 1; i <= 12; i++) {
+    await page.mouse.move(x - i * 14, y)
+    await page.waitForTimeout(30)
+  }
+  await page.waitForTimeout(150)
+  await page.mouse.up()
+  await expect(page.getByTestId('hero-label')).not.toHaveText('SMARTPHONES')
+})
+
+test('marquee rows move in opposite directions with purple four-point stars', async ({ page }) => {
+  const anim = (dir: string) =>
+    page.locator(`[data-testid=marquee-${dir}] .marquee__track`).evaluate((el) => getComputedStyle(el).animationName)
+  expect(await anim('left')).toBe('marquee-left')
+  expect(await anim('right')).toBe('marquee-right')
+  const star = page.locator('.marquee__star').first()
+  await expect(star).toHaveCSS('color', 'rgb(139, 92, 246)')
+  expect(await page.locator('.marquee__star path').first().getAttribute('d')).toContain('L')
+})
+
+test('brand statement reveals word by word on scroll and reverses', async ({ page }) => {
+  const statement = page.getByTestId('brand-statement')
+  const lastWord = statement.locator('.statement__word').last()
+  const firstWord = statement.locator('.statement__word').first()
+  await expect(lastWord).toHaveCSS('color', 'rgb(214, 214, 214)')
+  const top = await statement.evaluate((el) => el.getBoundingClientRect().top + window.scrollY)
+  await page.evaluate((y) => window.scrollTo(0, y), top - 200)
+  await expect.poll(() => firstWord.evaluate((el) => getComputedStyle(el).color), { timeout: 5000 }).toBe('rgb(17, 17, 17)')
+  await page.waitForTimeout(800)
+  await page.evaluate(() => window.scrollTo(0, 0))
+  await expect.poll(() => firstWord.evaluate((el) => getComputedStyle(el).color), { timeout: 5000 }).toBe('rgb(214, 214, 214)')
+})
+
+test('statistics show four values with three dividers', async ({ page }) => {
+  const items = page.locator('.stats__item')
+  await expect(items).toHaveCount(4)
+  await expect(items.nth(0)).toContainText('24')
+  await expect(items.nth(3)).toContainText('7-day')
+  expect(await items.nth(0).evaluate((el) => getComputedStyle(el).borderLeftStyle)).toBe('none')
+  for (const i of [1, 2, 3]) {
+    expect(await items.nth(i).evaluate((el) => getComputedStyle(el).borderLeftStyle)).toBe('solid')
+  }
+})
+
+const addProbes = (page: Page, testId: string) =>
+  page.getByTestId(testId).evaluate((el) => {
+    el.querySelectorAll('[data-probe]').forEach((n) => n.remove())
+    for (const [name, css] of [
+      ['tl', 'top:0;left:0'],
+      ['tr', 'top:0;right:0'],
+      ['bl', 'bottom:0;left:0'],
+      ['br', 'bottom:0;right:0'],
+    ]) {
+      const d = document.createElement('i')
+      d.dataset.probe = name
+      d.style.cssText = `position:absolute;width:20px;height:20px;${css};pointer-events:none`
+      el.appendChild(d)
+    }
+  })
+
+test('department grid follows the bento layout', async ({ page }) => {
+  const card = (slug: string) => page.getByTestId(`dept-${slug}`)
+  await card('smartphones').scrollIntoViewIfNeeded()
+  const a = (await card('smartphones').boundingBox())!
+  const b = (await card('laptops').boundingBox())!
+  const c = (await card('headphones').boundingBox())!
+  const d = (await card('smartwatches').boundingBox())!
+  expect(Math.abs(a.height - (c.y + c.height - b.y))).toBeLessThan(2) // card 1 spans 2 + 3 incl. gap
+  expect(b.x).toBeGreaterThan(a.x + a.width - 1)
+  expect(d.y).toBeGreaterThan(a.y + a.height)
+  await expect(card('smartphones')).toContainText('6 devices')
+  await expect(card('accessories')).toContainText('7 devices')
+})
+
+// Under perspective, the pressed corner moves away from the viewer, so a probe placed at
+// that corner renders smaller than a probe at the opposite corner.
+for (const [pressed, opposite] of [
+  ['tr', 'bl'],
+  ['tl', 'br'],
+  ['br', 'tl'],
+  ['bl', 'tr'],
+] as const) {
+  test(`department card: pressing ${pressed} tilts that corner back, then navigates`, async ({ page }) => {
+    const id = 'dept-laptops'
+    await page.getByTestId(id).scrollIntoViewIfNeeded()
+    await addProbes(page, id)
+    const t = (await page.getByTestId(id).boundingBox())!
+    const x = pressed.endsWith('r') ? t.x + t.width - 30 : t.x + 30
+    const y = pressed.startsWith('b') ? t.y + t.height - 30 : t.y + 30
+    const w = (n: string) =>
+      page.getByTestId(id).evaluate((el, k) => el.querySelector<HTMLElement>(`[data-probe=${k}]`)!.getBoundingClientRect().width, n)
+    await page.mouse.move(x, y)
+    await page.mouse.down()
+    await page.waitForTimeout(350)
+    expect(await w(pressed)).toBeLessThan(await w(opposite))
+    await page.mouse.up()
+    await expect(page).toHaveURL(/\/shop\/laptops$/)
+  })
+}
+
+test('featured filters switch collections; add button expands and turns blue', async ({ page }) => {
+  const grid = page.getByTestId('featured-grid')
+  await grid.scrollIntoViewIfNeeded()
+  await expect(grid.getByTestId('product-card')).toHaveCount(4)
+  await expect(grid).toContainText('Samsung Galaxy Z Fold 6')
+  await expect(grid).toContainText('₹1,64,999')
+  await page.getByTestId('filter-trending').click()
+  await expect(page.getByTestId('filter-trending')).toHaveAttribute('aria-selected', 'true')
+  await expect(grid).not.toContainText('Samsung Galaxy Z Fold 6')
+  await page.getByTestId('filter-editors-pick').click()
+  await expect(grid).toContainText('Apple iPhone 16')
+
+  const card = grid.getByTestId('product-card').first()
+  const btn = card.getByTestId('add-to-cart')
+  const narrow = (await btn.boundingBox())!.width
+  await card.locator('.product-card__body').hover()
+  await expect.poll(async () => (await btn.boundingBox())!.width).toBeGreaterThan(narrow + 30)
+  await btn.hover()
+  await expect(btn).toHaveCSS('background-color', 'rgb(37, 99, 235)')
+  await btn.click()
+  await expect(page.getByRole('button', { name: /Cart, 1 items/ })).toBeVisible()
+})
+
+test('wishlist toggles and persists through a refresh', async ({ page }) => {
+  const heart = page.getByTestId('featured-grid').getByTestId('wishlist-toggle').first()
+  await heart.scrollIntoViewIfNeeded()
+  await heart.click()
+  await expect(heart).toHaveAttribute('aria-pressed', 'true')
+  await page.reload()
+  await expect(page.getByTestId('featured-grid').getByTestId('wishlist-toggle').first()).toHaveAttribute('aria-pressed', 'true')
+  await page.goto('/wishlist')
+  await expect(page.getByTestId('wishlist-grid').getByTestId('product-card')).toHaveCount(1)
+})
+
+test('cart quantity management and removal', async ({ page }) => {
+  const btn = page.getByTestId('featured-grid').getByTestId('add-to-cart').nth(1)
+  await btn.scrollIntoViewIfNeeded()
+  await btn.click()
+  await btn.click()
+  await page.getByRole('button', { name: /Cart, 2 items/ }).click()
+  const line = page.getByTestId('cart-line')
+  await expect(line).toHaveCount(1)
+  await expect(page.getByTestId('cart-subtotal')).toHaveText('₹1,59,800')
+  await line.getByRole('button', { name: /Decrease/ }).click()
+  await expect(page.getByTestId('cart-subtotal')).toHaveText('₹79,900')
+  await line.getByRole('button', { name: /Remove/ }).click()
+  await expect(page.getByText('Your bag is empty.')).toBeVisible()
+})
+
+test('search filters products', async ({ page }) => {
+  await page.getByRole('searchbox', { name: 'Search products' }).fill('watch')
+  await expect(page.locator('.nav-search__results li')).toHaveCount(2)
+  await page.keyboard.press('Enter')
+  await expect(page).toHaveURL(/\/shop\?q=watch/)
+  await expect(page.getByTestId('catalogue-grid').getByTestId('product-card')).toHaveCount(2)
+})
+
+test('shop dropdown lists all six departments', async ({ page }) => {
+  await page.getByRole('button', { name: 'Shop' }).click()
+  await expect(page.locator('.shop-menu__item')).toHaveCount(6)
+  await page.locator('.shop-menu__item', { hasText: 'Tablets' }).click()
+  await expect(page).toHaveURL(/\/shop\/tablets$/)
+  await expect(page.getByTestId('catalogue-grid').getByTestId('product-card')).toHaveCount(2)
+})
+
+test('spotlight pins, moves the intro out horizontally and releases', async ({ page }) => {
+  const section = page.getByTestId('spotlight')
+  const top = await section.evaluate((el) => el.getBoundingClientRect().top + window.scrollY)
+  await page.evaluate((y) => window.scrollTo(0, y + 10), top)
+  await page.waitForTimeout(1200)
+  const introStart = (await page.getByTestId('spotlight-intro').boundingBox())!
+  expect(introStart.x).toBeGreaterThanOrEqual(0)
+
+  await page.evaluate((y) => window.scrollTo(0, y + 1600), top)
+  await page.waitForTimeout(1600)
+  expect(await section.evaluate((el) => Math.round(el.getBoundingClientRect().top))).toBeCloseTo(0, 0) // pinned
+  const introMid = (await page.getByTestId('spotlight-intro').boundingBox())!
+  expect(introMid.x + introMid.width).toBeLessThan(0) // intro has left the viewport
+
+  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight))
+  await page.waitForTimeout(1600)
+  const lastCard = (await page.getByTestId('spotlight-card').last().boundingBox())!
+  const vw = page.viewportSize()!.width
+  expect(lastCard.x + lastCard.width).toBeLessThanOrEqual(vw)
+  expect(await section.evaluate((el) => el.getBoundingClientRect().top)).toBeLessThan(0) // released
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBe(0)
+})
+
+test('countdown ticks with leading zeros and coupon copies', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write'])
+  const sec = page.getByTestId('countdown-sec')
+  await sec.scrollIntoViewIfNeeded()
+  await expect(sec).toHaveText(/^\d{2}$/)
+  const first = await sec.textContent()
+  await expect.poll(() => sec.textContent(), { timeout: 3000 }).not.toBe(first)
+  await page.getByTestId('coupon-copy').click()
+  await expect(page.getByTestId('coupon-copied')).toBeVisible()
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('NEXORA10')
+})
+
+test('Start Shopping navigates to the catalogue', async ({ page }) => {
+  const cta = page.getByRole('link', { name: 'Start Shopping' })
+  await cta.scrollIntoViewIfNeeded()
+  await cta.click()
+  await expect(page).toHaveURL(/\/shop$/)
+  await expect(page.getByTestId('catalogue-grid').getByTestId('product-card')).toHaveCount(24)
+})
+
+test('product detail shows simulated stock and adds to cart', async ({ page }) => {
+  await page.goto('/product/apple-iphone-16')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Apple iPhone 16')
+  await expect(page.getByTestId('stock-badge')).toContainText('In stock')
+  await page.getByTestId('pdp-add').click()
+  await expect(page.getByTestId('cart-line')).toHaveCount(1)
+})
+
+for (const width of [1920, 1280, 1024, 768, 390]) {
+  test(`no horizontal overflow at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 })
+    await page.goto('/')
+    await page.waitForTimeout(400)
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBe(0)
+    const cols = await page
+      .getByTestId('featured-grid')
+      .evaluate((el) => getComputedStyle(el).gridTemplateColumns.split(' ').length)
+    expect(cols).toBe(width > 1024 ? 4 : 2)
+  })
+}

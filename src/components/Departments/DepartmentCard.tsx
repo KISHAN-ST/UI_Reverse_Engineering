@@ -62,9 +62,13 @@ export function DepartmentCard({ category, area }: { category: Category; area: s
           '--accent': category.accent,
         } as unknown as React.CSSProperties
       }
-      onPointerDown={(e) => press(e.clientX, e.clientY)}
+      onPointerDown={(e) => {
+        // Capture so the tilting corner can't slip out from under the pointer mid-press.
+        e.currentTarget.setPointerCapture(e.pointerId)
+        press(e.clientX, e.clientY)
+      }}
       onPointerUp={release}
-      onPointerLeave={() => pressed.current && release()}
+      onLostPointerCapture={() => pressed.current && release()}
       onPointerCancel={release}
       onKeyDown={(e) => {
         if (e.key === ' ' || e.key === 'Enter') {
