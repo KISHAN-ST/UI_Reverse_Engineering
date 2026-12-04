@@ -1,4 +1,5 @@
 import type { CategorySlug, FeaturedFilter, Product } from '../types'
+import { pcParts } from './pcParts'
 
 /**
  * Centralised product dataset (Phase 1 — no backend).
@@ -504,7 +505,9 @@ export const products: Product[] = [
   },
 ]
 
-export const productById = (id: string | undefined) => products.find((p) => p.id === id)
+/** Catalogue products plus PC Builder parts (so parts can live in the cart). */
+export const productById = (id: string | undefined) =>
+  products.find((p) => p.id === id) ?? pcParts.find((p) => p.id === id)
 
 export const productsByCategory = (slug: CategorySlug) => products.filter((p) => p.category === slug)
 

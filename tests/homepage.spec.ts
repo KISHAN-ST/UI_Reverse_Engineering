@@ -410,3 +410,38 @@ test('hero: space background canvas animates, ring auto-advances, cursor at top 
     })
     .toBeLessThan(-25)
 })
+
+test('PC Builder: categories, 4 option cards, live viewer, zoom/rotate, add build to cart', async ({ page }) => {
+  await page.goto('/pc-builder')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Build your PC')
+  for (const s of ['processor', 'motherboard', 'memory', 'graphics', 'cooler', 'power', 'case', 'storage']) {
+    await expect(page.getByTestId(`pc-slot-${s}`)).toBeVisible()
+  }
+  const cards = page.getByTestId('pc-card')
+  await expect(cards).toHaveCount(4)
+  await expect(cards.first()).toContainText('VERTEX')
+  await expect(cards.first()).toContainText('Vertex V5 8600')
+  await expect(cards.first()).toContainText('6 cores · Socket V7 · 65W')
+  await expect(cards.first()).toContainText('60 left')
+  await expect(page.getByTestId('pc-add')).toBeDisabled()
+
+  await cards.first().click()
+  await expect(cards.first()).toHaveAttribute('aria-pressed', 'true')
+  await expect(page.getByTestId('pc-slot-processor')).toContainText('Vertex V5 8600')
+  await expect(page.getByTestId('pc-total')).toHaveText('₹18,999')
+  await expect(page.getByTestId('pc-slot-motherboard')).toHaveAttribute('aria-current', 'step') // auto-advance
+
+  await page.getByTestId('pc-card').nth(0).click()
+  await expect(page.getByTestId('pc-total')).toHaveText('₹34,998')
+
+  const box = page.locator('.pcv-box')
+  const before = await box.evaluate((el) => el.style.transform)
+  await page.getByTestId('pc-rotate').click()
+  await page.getByTestId('pc-zoom-in').click()
+  await expect.poll(() => box.evaluate((el) => el.style.transform)).not.toBe(before)
+  await expect(page.getByTestId('pc-viewer')).toContainText('115%')
+
+  await page.getByTestId('pc-add').click()
+  await expect(page.getByTestId('cart-line')).toHaveCount(2)
+  await expect(page.getByTestId('cart-subtotal')).toHaveText('₹34,998')
+})

@@ -261,6 +261,22 @@ export function DeviceArt({ kind, finish, accent = '#8b5cf6', className, title }
         </>
       )
       break
+    case 'pcpart':
+      art = (
+        <>
+          {shadow(200, 330, 120, 12)}
+          <rect x="90" y="90" width="220" height="220" rx="18" fill={url('body')} />
+          <rect x="140" y="140" width="120" height="120" rx="10" fill="#111" stroke={accent} strokeWidth="3" />
+          <rect x="165" y="165" width="70" height="70" rx="6" fill={accent} opacity="0.8" />
+          {Array.from({ length: 6 }).map((_, i) => (
+            <g key={i}>
+              <rect x={150 + i * 18} y="100" width="6" height="30" rx="2" fill="#c9c9cf" />
+              <rect x={150 + i * 18} y="270" width="6" height="30" rx="2" fill="#c9c9cf" />
+            </g>
+          ))}
+        </>
+      )
+      break
     case 'keyboard':
       art = (
         <>

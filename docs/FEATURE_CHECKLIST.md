@@ -86,11 +86,12 @@
 ## Functional
 - ✅ Catalogue (all / department / search / collection), product detail, wishlist page
 - ✅ Cart drawer: quantity +/− (capped at stock), remove, subtotal; persisted in localStorage
-- 🟡 Sign in and PC Builder use placeholder screens
+- ✅ PC Builder: 8 categories, 4 option cards each, live 3D case viewer with add-to-cart / zoom / rotate, build summary
+- 🟡 PC parts catalogue is demo data; Sign in uses a placeholder screen
 
 ## Quality
 - ✅ Responsive at 1920 / 1440 / 1280 / 1024 / 768 / 390 with 0 px horizontal overflow
 - ✅ `prefers-reduced-motion` respected (marquee stops, reveal shows final state, springs snap)
 - ✅ Semantic landmarks, labelled buttons, visible focus rings, keyboard support
-- ✅ ESLint clean; production build passes; 33 Playwright tests pass
+- ✅ ESLint clean; production build passes; 34 Playwright tests pass
 - ⏳ Vercel deployment needs an authorised account (see the implementation report)

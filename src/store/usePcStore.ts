@@ -1,0 +1,29 @@
+import { create } from 'zustand'
+import { createJSONStorage, persist } from 'zustand/middleware'
+import type { PcSlot } from '../data/pcParts'
+
+interface PcState {
+  /** Chosen part id per slot. */
+  build: Partial<Record<PcSlot, string>>
+  choose: (slot: PcSlot, partId: string) => void
+  clear: (slot?: PcSlot) => void
+}
+
+/** The PC Builder selection, saved on this device. */
+export const usePcStore = create<PcState>()(
+  persist(
+    (set) => ({
+      build: {},
+      choose: (slot, partId) =>
+        set((s) => ({ build: { ...s.build, [slot]: s.build[slot] === partId ? undefined : partId } })),
+      clear: (slot) =>
+        set((s) => {
+          if (!slot) return { build: {} }
+          const next = { ...s.build }
+          delete next[slot]
+          return { build: next }
+        }),
+    }),
+    { name: 'nexora-pc-build', storage: createJSONStorage(() => localStorage) },
+  ),
+)

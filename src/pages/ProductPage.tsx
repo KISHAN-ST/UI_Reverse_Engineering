@@ -28,7 +28,14 @@ export function ProductPage() {
   return (
     <article className="page container pdp">
       <nav className="crumbs" aria-label="Breadcrumb">
-        <Link to="/shop">Shop</Link> / <Link to={`/shop/${product.category}`}>{cat?.name}</Link> /{' '}
+        {product.category === 'pc-parts' ? (
+          <Link to="/pc-builder">PC Builder</Link>
+        ) : (
+          <>
+            <Link to="/shop">Shop</Link> / <Link to={`/shop/${product.category}`}>{cat?.name}</Link>
+          </>
+        )}{' '}
+        /{' '}
         <span aria-current="page">{product.name}</span>
       </nav>
       <div className="pdp__grid">

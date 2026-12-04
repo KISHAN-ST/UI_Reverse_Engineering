@@ -21,6 +21,7 @@ export type DeviceKind =
   | 'pencil'
   | 'mouse'
   | 'keyboard'
+  | 'pcpart'
 
 export interface HeroCopy {
   /** Ordered segments of the heading; `italic` / `bold` flag the emphasised words. */
@@ -49,7 +50,8 @@ export interface Product {
   slug: string
   brand: string
   name: string
-  category: CategorySlug
+  /** 'pc-parts' = PC Builder components (kept out of the 24-device catalogue). */
+  category: CategorySlug | 'pc-parts'
   kind: DeviceKind
   /** Placeholder finish colour used by the illustration. */
   finish: string

@@ -42,7 +42,13 @@ These are minimal, reversible decisions made where the written spec left gaps. E
 
 ## Routes without a spec
 
-- **Sign in** and **PC Builder** use a minimal, clearly labelled placeholder screen.
+- **Sign in** uses a minimal, clearly labelled placeholder screen.
+- **PC Builder (team spec, 4 Dec):** "—— CUSTOM PC" eyebrow and the heading "Build your PC". The page has three columns:
+  - **Left:** the eight component categories (Processor, Motherboard, Memory, Graphics card, Cooler, Power supply, Case, Storage), each showing its current pick.
+  - **Middle:** four rectangular option cards for the active category. Each card has the brand in purple top-left, the model name, a spec line, the price bold at bottom-left and "N left" at bottom-right. Picking a part selects it and moves on to the next empty category.
+  - **Right:** a 3D case viewer (CSS box) whose interior lights up as parts are chosen, with controls top-right: Add to cart (adds every chosen part), + zoom, − zoom, rotate (45° steps).
+  - A build summary sits **below the viewer**: parts, prices, estimated draw vs PSU, and total. The team's note on this area was cut off, so the summary is provisional.
+  - Brands "Vertex"/"Corex" and the "Vertex V5 8600 · 6 cores · Socket V7 · 65W · 60 left" card come from the team's notes. **All other parts, specs, prices and stock are fictional demo data.** The build is saved on the device.
 - **New in** links to the catalogue filtered to the *Just landed* collection.
 - **Offers** scrolls to the Launch Special banner (`/#offers`).
 - **Checkout** is disabled. No payment or personal data is collected.

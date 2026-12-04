@@ -1,0 +1,517 @@
+.pcb__title {
+  margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.pcb__grid {
+  --pcv-w: 230px;
+  --pcv-h: 322px;
+  --pcv-d: 130px;
+  display: grid;
+  grid-template-columns: minmax(200px, 250px) minmax(0, 1fr) minmax(360px, 0.9fr);
+  gap: clamp(1rem, 2vw, 2rem);
+  align-items: start;
+}
+
+/* ── Left: slots ───────────────────────────────── */
+.pcb__slots,
+.pcb__options,
+.pcb__right {
+  min-width: 0;
+}
+
+.pcb__slots ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.pcb-slot {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  width: 100%;
+  padding: 0.7rem 0.8rem;
+  border-radius: var(--radius-sm);
+  text-align: left;
+  border: 1px solid transparent;
+  transition: background var(--dur-fast), border-color var(--dur-fast);
+}
+
+.pcb-slot:hover {
+  background: var(--color-surface);
+}
+
+.pcb-slot.is-active {
+  background: var(--color-surface);
+  border-color: var(--color-purple);
+}
+
+.pcb-slot__num {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--color-surface-2);
+  font-size: 0.72rem;
+  font-weight: var(--weight-semibold);
+  color: var(--color-muted);
+}
+
+.pcb-slot.is-done .pcb-slot__num {
+  background: var(--color-purple);
+  color: var(--color-white);
+}
+
+.pcb-slot__text {
+  min-width: 0;
+  display: grid;
+}
+
+.pcb-slot__label {
+  font-weight: var(--weight-semibold);
+}
+
+.pcb-slot__pick {
+  font-size: 0.76rem;
+  color: var(--color-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pcb-slot.is-done .pcb-slot__pick {
+  color: var(--color-purple);
+}
+
+/* ── Middle: option cards ──────────────────────── */
+.pcb__options-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 1rem;
+}
+
+.pcb__options-head h2 {
+  font-size: 1.35rem;
+  letter-spacing: -0.02em;
+}
+
+.pcb__options-head span {
+  font-size: 0.85rem;
+  color: var(--color-muted);
+}
+
+.pcb__cards {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.pc-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.3rem;
+  width: 100%;
+  min-height: 150px;
+  padding: 1.1rem 1.2rem;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--color-border);
+  background: var(--color-white);
+  text-align: left;
+  transition: border-color var(--dur-base), box-shadow var(--dur-base), transform var(--dur-base) var(--ease-out);
+}
+
+.pc-card:hover {
+  border-color: #b9b9c4;
+  transform: translateY(-2px);
+  box-shadow: 0 16px 34px -22px rgba(17, 17, 17, 0.45);
+}
+
+.pc-card.is-selected {
+  border-color: var(--color-purple);
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.15);
+}
+
+.pc-card__brand {
+  font-size: 0.72rem;
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.14em;
+  color: var(--color-purple);
+}
+
+.pc-card__name {
+  font-size: 1.1rem;
+  font-weight: var(--weight-bold);
+  letter-spacing: -0.02em;
+}
+
+.pc-card__spec {
+  font-size: 0.84rem;
+  color: var(--color-muted);
+}
+
+.pc-card__foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  width: 100%;
+  margin-top: auto;
+  padding-top: 0.75rem;
+}
+
+.pc-card__foot strong {
+  font-size: 1.1rem;
+}
+
+.pc-card__stock {
+  font-size: 0.78rem;
+  font-weight: var(--weight-medium);
+  color: #16a34a;
+}
+
+.pc-card__stock.is-low {
+  color: #d97706;
+}
+
+.pc-card__check {
+  position: absolute;
+  top: 0.9rem;
+  right: 0.9rem;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--color-purple);
+  color: var(--color-white);
+}
+
+/* ── Right: viewer ─────────────────────────────── */
+.pcb__viewer {
+  position: relative;
+  height: clamp(420px, 56vh, 560px);
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(60% 55% at 50% 45%, rgba(139, 92, 246, 0.25), transparent 70%),
+    linear-gradient(180deg, #0b0a16, #13112a);
+  overflow: hidden;
+}
+
+.pcb__controls {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.5rem;
+}
+
+.pcb__add {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  height: 42px;
+  padding: 0 1.1rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-white);
+  color: var(--color-black);
+  font-size: 0.9rem;
+  font-weight: var(--weight-semibold);
+  margin-bottom: 0.25rem;
+  transition: background var(--dur-base), color var(--dur-base);
+}
+
+.pcb__add:hover:not(:disabled) {
+  background: var(--color-purple);
+  color: var(--color-white);
+}
+
+.pcb__add:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.pcb__ctl {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: var(--color-white);
+  transition: background var(--dur-fast);
+}
+
+.pcb__ctl:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.pcb__ctl:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.pcb__zoom {
+  position: absolute;
+  left: 1rem;
+  bottom: 0.9rem;
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.pcv-stage {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  perspective: 1100px;
+}
+
+.pcv-box {
+  position: relative;
+  width: var(--pcv-w);
+  height: var(--pcv-h);
+  transform-style: preserve-3d;
+}
+
+.pcv-face {
+  position: absolute;
+  backface-visibility: hidden;
+  border-radius: 12px;
+}
+
+.pcv-face--front,
+.pcv-face--back {
+  width: var(--pcv-w);
+  height: var(--pcv-h);
+}
+
+.pcv-face--front {
+  transform: translateZ(calc(var(--pcv-d) / 2));
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+
+.pcv-face--front.has-case {
+  box-shadow: 0 0 40px -6px rgba(139, 92, 246, 0.6);
+}
+
+.pcv-face--back {
+  transform: rotateY(180deg) translateZ(calc(var(--pcv-d) / 2));
+  background: #15141f;
+}
+
+.pcv-face--left,
+.pcv-face--right {
+  width: var(--pcv-d);
+  height: var(--pcv-h);
+  left: calc((var(--pcv-w) - var(--pcv-d)) / 2);
+  background: linear-gradient(180deg, #24222f, #16151f);
+}
+
+.pcv-face--left {
+  transform: rotateY(-90deg) translateZ(calc(var(--pcv-w) / 2));
+}
+
+.pcv-face--right {
+  transform: rotateY(90deg) translateZ(calc(var(--pcv-w) / 2));
+}
+
+.pcv-vents {
+  position: absolute;
+  inset: 14% 22%;
+  background: repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0 3px, transparent 3px 9px);
+  border-radius: 6px;
+}
+
+.pcv-face--top,
+.pcv-face--bottom {
+  width: var(--pcv-w);
+  height: var(--pcv-d);
+  top: calc((var(--pcv-h) - var(--pcv-d)) / 2);
+  background: #1d1b28;
+}
+
+.pcv-face--top {
+  transform: rotateX(90deg) translateZ(calc(var(--pcv-h) / 2));
+}
+
+.pcv-face--bottom {
+  transform: rotateX(-90deg) translateZ(calc(var(--pcv-h) / 2));
+}
+
+.pcv-svg {
+  width: 100%;
+  height: 100%;
+}
+
+.pcv-slot.is-hot > g {
+  filter: drop-shadow(0 0 6px rgba(139, 92, 246, 0.9));
+}
+
+.pcv-spin {
+  animation: pcv-spin 1.6s linear infinite;
+}
+
+@keyframes pcv-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.pcv-floor {
+  position: absolute;
+  bottom: 9%;
+  left: 50%;
+  width: 60%;
+  height: 40px;
+  translate: -50% 0;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(139, 92, 246, 0.45), transparent);
+  filter: blur(6px);
+  pointer-events: none;
+}
+
+/* ── Summary under the viewer ──────────────────── */
+.pcb__summary {
+  margin-top: 1rem;
+  padding: 1.1rem 1.25rem;
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.pcb__summary-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.6rem;
+}
+
+.pcb__summary-head h2 {
+  font-size: 1.05rem;
+}
+
+.pcb__reset {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.8rem;
+  color: var(--color-muted);
+}
+
+.pcb__reset:hover {
+  color: #dc2626;
+}
+
+.pcb__summary ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.85rem;
+}
+
+.pcb__summary li {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr) auto;
+  gap: 0.6rem;
+}
+
+.pcb__summary li > span:first-child {
+  color: var(--color-muted);
+}
+
+.pcb__summary-name {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: var(--weight-medium);
+}
+
+.pcb__empty {
+  font-size: 0.88rem;
+  color: var(--color-muted);
+}
+
+.pcb__total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-top: 0.8rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--color-border);
+  font-size: 0.85rem;
+  color: var(--color-muted);
+}
+
+.pcb__total em {
+  font-style: normal;
+  margin-left: 0.3rem;
+}
+
+.pcb__total em.is-warn {
+  color: #d97706;
+}
+
+.pcb__total strong {
+  font-size: 1.4rem;
+  color: var(--color-black);
+}
+
+.pcb__note {
+  margin-top: 2rem;
+  font-size: 0.78rem;
+  color: var(--color-muted);
+}
+
+/* ── Responsive ────────────────────────────────── */
+@media (max-width: 1200px) {
+  .pcb__grid {
+    grid-template-columns: minmax(200px, 240px) minmax(0, 1fr);
+  }
+  .pcb__right {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: 1rem;
+    align-items: start;
+  }
+  .pcb__summary {
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .pcb__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pcb__slots ol {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pcb__right {
+    grid-template-columns: 1fr;
+  }
+  .pcb__cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .pcb__grid {
+    --pcv-w: 190px;
+    --pcv-h: 266px;
+    --pcv-d: 110px;
+  }
+}
