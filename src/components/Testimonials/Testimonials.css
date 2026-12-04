@@ -29,6 +29,7 @@
   height: 42px;
   border-radius: 50%;
   background: var(--color-surface-2);
+  color: var(--color-black);
   font-weight: var(--weight-semibold);
   transition: background var(--dur-base), color var(--dur-base), transform var(--dur-base) var(--ease-out);
 }
@@ -38,7 +39,7 @@
 }
 
 .reviews__person.is-active .reviews__avatar {
-  background: var(--color-purple);
+  background: var(--color-black);
   color: var(--color-white);
 }
 
@@ -50,13 +51,13 @@
   min-width: 0;
 }
 
-/* Large outlined purple closing quote. */
+/* Compact outlined purple closing quote. */
 .reviews__mark {
   display: block;
-  width: clamp(4.5rem, 3rem + 3vw, 6.5rem);
+  width: clamp(2.5rem, 2rem + 1.2vw, 3.5rem);
   height: auto;
   color: var(--color-purple);
-  margin-bottom: 1.75rem;
+  margin-bottom: 1.25rem;
 }
 
 .reviews__figure {
@@ -65,7 +66,8 @@
 
 .reviews__quote {
   margin: 0;
-  max-width: 26ch;
+  /* Spans the full width of the column (team request). */
+  max-width: none;
   font-size: clamp(1.6rem, 1rem + 2.2vw, 3rem);
   font-weight: var(--weight-bold);
   line-height: 1.22;

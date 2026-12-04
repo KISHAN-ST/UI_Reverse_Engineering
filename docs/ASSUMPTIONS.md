@@ -167,3 +167,4 @@ These are minimal, reversible decisions made where the written spec left gaps. E
 - **Launch offer:** deep dark purple background (`#1c0b3a`) with a soft glow behind the countdown, and a faint glow on the digits.
 - **Hero:** the outlined "nexora" sits at the bottom centre of the hero with its baseline on the bottom edge. The category label next to "02/06" takes the active category's colour.
 - **PC Builder viewer:** white stage with a faint purple wash; controls are white circles with dark icons, and "Add to cart" is black.
+- **Testimonials:** the quote spans the full width of its column, the quote mark is smaller, and the avatar circles are grey with black letters (the selected one is black with a white letter).
