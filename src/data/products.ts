@@ -545,6 +545,7 @@ export const newArrivalIds = [
   'samsung-galaxy-watch7',
   'samsung-galaxy-buds3-pro',
   'apple-pencil-pro',
+  'samsung-galaxy-tab-s9',
 ]
 
 export const featuredFilters: { id: FeaturedFilter; label: string }[] = [

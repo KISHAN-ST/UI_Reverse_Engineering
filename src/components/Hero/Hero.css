@@ -2,8 +2,8 @@
   /* Big, but also capped by viewport height so the front card never hits the category strip. */
   --ring-card-w: min(clamp(200px, 8rem + 21vw, 500px), 40vh);
   --ring-card-h: calc(var(--ring-card-w) * 1.3);
-  /* R = (w/2)/tan(30°) plus breathing room between cards */
-  --ring-radius: calc(var(--ring-card-w) * 1.02);
+  /* R = (w/2)/tan(30°) ≈ 0.87w closes a hexagon; a wider radius leaves gaps so the six cards read as a circle. */
+  --ring-radius: calc(var(--ring-card-w) * 1.32);
   position: relative;
   min-height: max(100svh, 720px);
   max-height: 1100px;
@@ -177,7 +177,7 @@
 .ring-stage {
   position: relative;
   /* Nudge the ring right so its side cards keep clear of the copy. */
-  padding-left: clamp(0px, 6vw, 120px);
+  padding-left: clamp(0px, 2.5vw, 48px);
   width: 100%;
   height: 100%;
   perspective: 1700px;
@@ -204,6 +204,8 @@
 .ring-tilt {
   width: var(--ring-card-w);
   height: var(--ring-card-h);
+  /* Push the (wider) ring back so the front card keeps its size, and nudge it slightly left. */
+  translate: calc(var(--ring-card-w) * -0.12) 0 calc(var(--ring-card-w) * -0.45);
   transform-style: preserve-3d;
   will-change: transform;
 }
@@ -221,7 +223,7 @@
   position: absolute;
   left: 50%;
   top: calc(100% + var(--ring-card-w) * 0.06);
-  width: calc(var(--ring-radius) * 2 + var(--ring-card-w) * 0.3);
+  width: calc(var(--ring-radius) * 2 + var(--ring-card-w) * 0.2);
   aspect-ratio: 1;
   border-radius: 50%;
   transform: translate(-50%, -50%) rotateX(90deg);

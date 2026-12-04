@@ -227,17 +227,17 @@ test('search filters products', async ({ page }) => {
   await expect(page.getByTestId('catalogue-grid').getByTestId('product-card')).toHaveCount(2)
 })
 
-test('shop menu: six departments, clicking one shows its cover image, Shop all opens it', async ({ page }) => {
+test('shop menu: six departments, hovering one shows its cover image, the cover opens it', async ({ page }) => {
   await page.getByRole('button', { name: 'Shop', exact: true }).click()
   await expect(page.locator('.shop-menu__item')).toHaveCount(6)
   const preview = (await page.locator('.shop-menu__preview').boundingBox())!
   expect(Math.abs(preview.width - preview.height)).toBeLessThan(2) // square preview
-  await page.getByTestId('shop-menu-headphones').click()
+  await page.getByTestId('shop-menu-headphones').hover()
   await expect(page.getByTestId('shop-menu-cover')).toHaveCount(1) // single cover, not a product grid
   await expect(page.getByTestId('shop-menu-cover')).toContainText('03/06')
   await expect(page.getByTestId('shop-menu-cover')).toContainText('Headphones')
   await expect(page.getByTestId('shop-menu-cover')).toContainText('Browse collection')
-  await page.getByTestId('shop-menu-tablets').click()
+  await page.getByTestId('shop-menu-tablets').hover()
   await expect(page.getByTestId('shop-menu-cover')).toContainText('Tablets')
   await page.getByTestId('shop-menu-go').click()
   await expect(page).toHaveURL(/\/shop\/tablets$/)
@@ -528,19 +528,19 @@ test('New in page: filter sidebar applies categories, brand, price and rating; r
   await expect(page).toHaveURL(/\/new-in$/)
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Explore catalogue')
   const count = page.getByTestId('newin-count')
-  await expect(count).toHaveText('Showing 5 of 5 premium electronics')
+  await expect(count).toHaveText('Showing 6 of 6 premium electronics')
   const cards = page.getByTestId('newin-grid').getByTestId('product-card')
-  await expect(cards).toHaveCount(5)
+  await expect(cards).toHaveCount(6)
 
   // Staged: nothing changes until Apply.
   await page.getByTestId('newin-brand-samsung').check()
-  await expect(count).toHaveText('Showing 5 of 5 premium electronics')
+  await expect(count).toHaveText('Showing 6 of 6 premium electronics')
   await page.getByTestId('newin-apply').click()
-  await expect(count).toHaveText('Showing 2 of 5 premium electronics')
+  await expect(count).toHaveText('Showing 3 of 6 premium electronics')
 
   await page.getByTestId('newin-max').fill('25000')
   await page.getByTestId('newin-apply').click()
-  await expect(count).toHaveText('Showing 1 of 5 premium electronics')
+  await expect(count).toHaveText('Showing 1 of 6 premium electronics')
   await expect(cards.first()).toContainText('Galaxy Buds3 Pro')
 
   await page.getByTestId('newin-min').fill('90000')
@@ -548,11 +548,20 @@ test('New in page: filter sidebar applies categories, brand, price and rating; r
   await expect(page.getByText('Min price must be less than max price.')).toBeVisible()
 
   await page.getByTestId('newin-reset').click()
-  await expect(count).toHaveText('Showing 5 of 5 premium electronics')
+  await expect(count).toHaveText('Showing 6 of 6 premium electronics')
   await page.getByTestId('newin-rating-4.5').check()
   await page.getByTestId('newin-apply').click()
-  await expect(count).toHaveText('Showing 3 of 5 premium electronics') // MacBook Pro 4.9, Pencil Pro 4.8, Pixel 9 Pro 4.5
+  await expect(count).toHaveText('Showing 4 of 6 premium electronics') // MacBook Pro 4.9, Pencil Pro 4.8, Pixel 9 Pro 4.5, Tab S9 4.5
   await expect(page.getByText('4 stars & above')).toBeVisible()
   await expect(page.getByTestId('newin-min')).toHaveCSS('background-color', 'rgb(255, 255, 255)')
   await expect(page.getByTestId('newin-brand-apple')).toHaveCSS('border-radius', '50%')
+})
+
+test('shop menu department opens New in with that category pre-selected', async ({ page }) => {
+  await page.getByRole('button', { name: 'Shop', exact: true }).click()
+  await page.getByTestId('shop-menu-tablets').click()
+  await expect(page).toHaveURL(/\/new-in\?category=tablets$/)
+  await expect(page.getByTestId('shop-menu')).toHaveCount(0)
+  await expect(page.getByTestId('newin-count')).toHaveText('Showing 1 of 6 premium electronics')
+  await expect(page.getByTestId('newin-grid')).toContainText('Galaxy Tab S9')
 })

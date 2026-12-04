@@ -3,8 +3,12 @@
   overflow: clip;
 }
 
+/* Fixed intro on the left, a moving window of square cards on the right (team request). */
 .spotlight {
   position: relative;
+  display: grid;
+  grid-template-columns: clamp(19rem, 30vw, 34rem) minmax(0, 1fr);
+  align-items: center;
   height: 100vh;
   height: 100svh;
   min-height: 560px;
@@ -14,38 +18,17 @@
   overflow: hidden;
 }
 
-.spotlight {
-  display: grid;
-  grid-template-rows: auto minmax(0, 1fr);
-  grid-template-columns: minmax(0, 1fr);
-}
-
-.spotlight__head {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 2rem;
-  padding: clamp(2rem, 6vh, 3.5rem) var(--gutter) clamp(1.25rem, 3.5vh, 2rem);
-}
-
-.spotlight__viewport {
-  min-height: 0;
-  min-width: 0;
-}
-
-.spotlight__track {
-  display: flex;
-  align-items: stretch;
-  gap: clamp(1rem, 1.6vw, 1.5rem);
-  height: 100%;
-  width: max-content;
-  padding: 0 var(--gutter) clamp(2rem, 6vh, 3.5rem);
-  will-change: transform;
+.spotlight__intro {
+  position: relative;
+  z-index: 1;
+  align-self: center;
+  padding: 0 clamp(1.5rem, 3vw, 3rem) 0 var(--gutter);
+  background: #000;
 }
 
 .spotlight__title {
-  margin-top: 0.9rem;
-  font-size: clamp(2.4rem, 1.2rem + 3.6vw, 5rem);
+  margin-top: 1rem;
+  font-size: clamp(2.2rem, 0.6rem + 3vw, 4.4rem);
   font-weight: var(--weight-bold);
   letter-spacing: var(--tracking-tighter);
   line-height: 1;
@@ -58,11 +41,30 @@
 }
 
 .spotlight__copy {
-  max-width: 34ch;
-  padding-bottom: 0.4rem;
+  margin-top: 1.25rem;
+  max-width: 32ch;
   font-size: var(--fs-body);
   line-height: 1.6;
   color: #9a9a9a;
+}
+
+.spotlight__viewport {
+  height: 100%;
+  min-width: 0;
+  overflow: hidden;
+  /* Cards fade in from under the intro instead of being cut off hard. */
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 3rem);
+  mask-image: linear-gradient(90deg, transparent 0, #000 3rem);
+}
+
+.spotlight__track {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 1.4vw, 1.5rem);
+  height: 100%;
+  width: max-content;
+  padding: clamp(2.5rem, 7vh, 4.5rem) var(--gutter) clamp(2.5rem, 7vh, 4.5rem) 3rem;
+  will-change: transform;
 }
 
 /* Progress lines pinned to the top and bottom edges of the section. */
@@ -91,149 +93,208 @@
   transform-origin: left center;
 }
 
-/* Square cards: height fills the track, width follows. */
+/* ── Card: a clean square, photo edge to edge, details laid over it ── */
 .spot-card {
+  position: relative;
   flex: 0 0 auto;
-  /* Team request: shorter cards (still square), centred vertically in the pinned section. */
-  /* Square cards fill the space under the header. */
-  height: 100%;
-  align-self: flex-start;
+  height: min(100%, 78vh);
   aspect-ratio: 1 / 1;
-  display: flex;
-  flex-direction: column;
   border-radius: var(--radius-lg);
-  background: linear-gradient(170deg, #1b1b1d 0%, #111112 100%);
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  padding: 1.25rem;
   overflow: hidden;
-  position: relative;
   isolation: isolate;
-  transition: border-color var(--dur-base), transform 0.5s var(--ease-out);
+  background: radial-gradient(circle at 50% 38%, color-mix(in srgb, var(--accent) 30%, #1b1b1f), #111113 70%);
+  color: var(--color-white);
+  transition: transform 0.5s var(--ease-out);
 }
 
-.spot-card::before {
-  content: '';
-  position: absolute;
-  inset: 15% 10% 30%;
-  z-index: -1;
-  border-radius: 50%;
-  background: radial-gradient(circle, color-mix(in srgb, var(--accent) 40%, transparent), transparent 70%);
-  filter: blur(30px);
-  opacity: 0.55;
-  transition: opacity var(--dur-slow);
+/* Product shots on white get a matching light backdrop. */
+.spot-card:has(img[data-photo='contain']) {
+  background: linear-gradient(170deg, #f6f5f3, #e8e6e2);
 }
 
-.spot-card:hover {
-  border-color: rgba(255, 255, 255, 0.2);
+.spot-card:has(img[data-photo='contain']) .spot-card__scrim {
+  background: linear-gradient(0deg, rgba(10, 10, 12, 0.9) 0%, rgba(10, 10, 12, 0.6) 22%, transparent 44%);
 }
 
-.spot-card:hover::before {
-  opacity: 0.9;
+.spot-card:has(img[data-photo='contain']) .spot-card__num {
+  color: var(--color-black);
+  text-shadow: none;
 }
 
-.spot-card__top {
-  display: flex;
-  justify-content: space-between;
-  font-size: 0.78rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: #8a8a8a;
-}
-
-.spot-card__media {
-  position: relative;
-  flex: 1;
-  min-height: 0;
-  margin: 0.75rem 0;
-}
-
-.spot-card__media > * {
-  position: absolute;
-  inset: 0;
-  margin: auto;
+.spot-card:has(img[data-photo='contain']) .spot-card__pill {
+  background: rgba(0, 0, 0, 0.06);
+  border-color: rgba(0, 0, 0, 0.12);
+  color: var(--color-black);
 }
 
 .spot-card__img {
-  width: 72%;
-  height: 100%;
-  max-height: 100%;
-  transition: transform 0.6s var(--ease-out);
-}
-
-.spot-card__img[data-photo] {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
   width: 100%;
   height: 100%;
-  border-radius: var(--radius-md);
+  transition: transform 0.8s var(--ease-out);
 }
 
-/* On the black Spotlight, cut-outs sit on a soft light panel instead of blending. */
+.spot-card__img:not(img) {
+  inset: 10% 14% 34%;
+  width: auto;
+  height: auto;
+}
+
 .spot-card__img[data-photo='contain'] {
-  mix-blend-mode: normal;
-  background: linear-gradient(170deg, #f6f5f3, #e9e7e4);
+  padding: 12% 12% 32%;
 }
 
 .spot-card:hover .spot-card__img {
-  transform: scale(1.05);
+  transform: scale(1.04);
+}
+
+.spot-card__scrim {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.35) 0%, transparent 22%),
+    linear-gradient(0deg, rgba(0, 0, 0, 0.88) 0%, rgba(0, 0, 0, 0.55) 30%, transparent 58%);
+}
+
+.spot-card__top {
+  position: absolute;
+  inset: 1.25rem 1.25rem auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.spot-card__num {
+  font-size: 0.85rem;
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.08em;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.4);
+}
+
+.spot-card__pill,
+.spot-card__specs li {
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.spot-card__pill {
+  padding: 0.35rem 0.85rem;
+  font-size: 0.72rem;
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
 }
 
 .spot-card__info {
+  position: absolute;
+  inset: auto 1.4rem 1.4rem;
+}
+
+.spot-card__brand {
+  display: block;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.spot-card__name {
+  margin-top: 0.3rem;
+  font-size: clamp(1.4rem, 0.9rem + 1.3vw, 2.2rem);
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking-tight);
+  line-height: 1.08;
+}
+
+.spot-card__specs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.8rem;
+}
+
+.spot-card__specs li {
+  padding: 0.3rem 0.7rem;
+  font-size: 0.74rem;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.spot-card__foot {
   display: flex;
   justify-content: space-between;
-  align-items: flex-end;
-  gap: 1rem;
-}
-
-.spot-card__info small {
-  font-size: 0.7rem;
-  letter-spacing: 0.12em;
-  color: #8a8a8a;
-}
-
-.spot-card__info h3 {
-  margin: 0.2rem 0 0.4rem;
-  font-size: clamp(1.1rem, 0.9rem + 0.6vw, 1.5rem);
-  font-weight: var(--weight-semibold);
-  letter-spacing: -0.02em;
-}
-
-.spot-card__row {
-  display: flex;
   align-items: center;
-  gap: 0.9rem;
-  flex-wrap: wrap;
-  font-weight: var(--weight-semibold);
+  margin-top: 1rem;
+}
+
+.spot-card__price {
+  font-size: 1.25rem;
+  font-weight: var(--weight-bold);
 }
 
 .spot-card__arrow {
-  flex-shrink: 0;
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
+  width: 46px;
+  height: 46px;
   border-radius: 50%;
   background: var(--color-white);
   color: var(--color-black);
   transition: background var(--dur-base), color var(--dur-base), transform var(--dur-base) var(--ease-out);
 }
 
-.spot-card:hover .spot-card__arrow {
+/* White at rest; purple on hover and while pressed (team request). */
+.spot-card:hover .spot-card__arrow,
+.spot-card:active .spot-card__arrow,
+.spot-card:focus-visible .spot-card__arrow {
   background: var(--color-purple);
   color: var(--color-white);
   transform: rotate(45deg);
 }
 
-@media (max-width: 768px) {
-  .spotlight__head {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.75rem;
+@media (max-width: 900px) {
+  .spotlight {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+  .spotlight__intro {
+    padding: clamp(2rem, 6vh, 3rem) var(--gutter) 0;
+  }
+  .spotlight__track {
+    padding: 1.5rem var(--gutter) 2rem;
   }
   .spotlight__title {
     white-space: normal;
   }
+  .spotlight__track {
+    padding-left: var(--gutter);
+  }
+  .spotlight__viewport {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
   .spot-card {
     height: auto;
-    width: 80vw;
-    align-self: center;
+    width: min(84vw, 58vh);
+  }
+  .spot-card__name {
+    font-size: 1.3rem;
+  }
+  .spot-card__img[data-photo='contain'] {
+    padding: 8% 14% 46%;
+  }
+  .spot-card__specs li:nth-child(n + 3) {
+    display: none;
+  }
+  .spot-card__specs li {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 }

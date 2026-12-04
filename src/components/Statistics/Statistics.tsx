@@ -3,7 +3,7 @@ import './Statistics.css'
 
 export function Statistics() {
   return (
-    <section className="stats container container--bleed" aria-label="nexora in numbers">
+    <section className="stats container container--wide" aria-label="nexora in numbers">
       <dl className="stats__grid" data-testid="stats">
         {stats.map((s) => (
           <div key={s.label} className="stats__item">

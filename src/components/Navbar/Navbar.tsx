@@ -14,7 +14,8 @@ import { ShopMenu } from './ShopMenu'
 import './Navbar.css'
 
 export function Navbar() {
-  const { pathname } = useLocation()
+  const { pathname, search } = useLocation()
+  const routeKey = pathname + search
   const navigate = useNavigate()
   const isHome = pathname === '/'
   const [scrolled, setScrolled] = useState(false)
@@ -47,9 +48,9 @@ export function Navbar() {
   }, [])
 
   // Close menus on route change (state adjusted during render, not in an effect).
-  const [lastPath, setLastPath] = useState(pathname)
-  if (lastPath !== pathname) {
-    setLastPath(pathname)
+  const [lastPath, setLastPath] = useState(routeKey)
+  if (lastPath !== routeKey) {
+    setLastPath(routeKey)
     setShopOpen(false)
     setMobileOpen(false)
     setSearchFocused(false)

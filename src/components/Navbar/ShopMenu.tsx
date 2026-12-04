@@ -10,8 +10,8 @@ import { CategoryIcon } from '../common/CategoryIcon'
 import { ProductImage } from '../common/ProductImage'
 
 /**
- * Shop mega-menu: departments on the left; clicking (or hovering / focusing) one shows that
- * department's single cover image in a square preview on the right (team request).
+ * Shop mega-menu: hovering or focusing a department on the left shows its cover on the right;
+ * clicking it opens New in with that department pre-selected (team request).
  */
 export function ShopMenu() {
   const [active, setActive] = useState<CategorySlug>(categories[0].slug)
@@ -29,15 +29,14 @@ export function ShopMenu() {
       data-testid="shop-menu"
     >
       <div className="shop-menu__side">
-        <ul role="tablist" aria-label="Departments" aria-orientation="vertical">
+        <ul aria-label="Departments">
           {categories.map((c) => (
-            <li key={c.slug} role="presentation">
-              <button
-                type="button"
-                role="tab"
-                aria-selected={c.slug === active}
+            <li key={c.slug}>
+              {/* Hover/focus previews the cover; clicking opens New in filtered to this department. */}
+              <Link
+                to={`/new-in?category=${c.slug}`}
                 className={`shop-menu__item ${c.slug === active ? 'is-active' : ''}`}
-                onClick={() => setActive(c.slug)}
+                aria-current={c.slug === active ? 'true' : undefined}
                 onMouseEnter={() => setActive(c.slug)}
                 onFocus={() => setActive(c.slug)}
                 data-testid={`shop-menu-${c.slug}`}
@@ -49,7 +48,7 @@ export function ShopMenu() {
                   <span className="shop-menu__label">{c.name}</span>
                   <span className="shop-menu__desc">{c.hero.description}</span>
                 </span>
-              </button>
+              </Link>
             </li>
           ))}
         </ul>

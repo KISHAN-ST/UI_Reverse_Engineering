@@ -1,6 +1,7 @@
 import { AnimatePresence, motion } from 'framer-motion'
 import { RotateCcw, SlidersHorizontal, Star } from 'lucide-react'
 import { useMemo, useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import { ProductCard } from '../components/FeaturedProducts/ProductCard'
 import { categories } from '../data/categories'
 import { newArrivalIds, productById } from '../data/products'
@@ -37,11 +38,20 @@ function applyFilters(list: Product[], f: Filters) {
   )
 }
 
-/** "New in" collection with a filter sidebar. Selections are staged and take effect on "Apply filters". */
+/** `/new-in?category=<slug>` (from the Shop menu) opens with that department already ticked and applied. */
 export function NewInPage() {
+  const [params] = useSearchParams()
+  const slug = params.get('category')
+  const preset = categories.some((c) => c.slug === slug) ? (slug as CategorySlug) : null
+  return <NewInView key={preset ?? 'all'} preset={preset} />
+}
+
+/** "New in" collection with a filter sidebar. Selections are staged and take effect on "Apply filters". */
+function NewInView({ preset }: { preset: CategorySlug | null }) {
   const source = useMemo(() => newArrivalIds.map(productById).filter((p): p is Product => Boolean(p)), [])
-  const [draft, setDraft] = useState<Filters>(EMPTY)
-  const [applied, setApplied] = useState<Filters>(EMPTY)
+  const initial: Filters = preset ? { ...EMPTY, categories: [preset] } : EMPTY
+  const [draft, setDraft] = useState<Filters>(initial)
+  const [applied, setApplied] = useState<Filters>(initial)
   const [priceError, setPriceError] = useState('')
   const [open, setOpen] = useState(false)
 
