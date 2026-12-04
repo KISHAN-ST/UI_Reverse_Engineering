@@ -16,6 +16,8 @@ const COUNT = categories.length
 const STEP = 360 / COUNT
 /** Degrees of rotation per pixel dragged. */
 const DRAG_SENSITIVITY = 0.32
+/** Max tilt (deg) toward a top-down view when the cursor is at the top of the stage. */
+const TOP_VIEW_TILT = 36
 
 const mod = (n: number, m: number) => ((n % m) + m) % m
 
@@ -28,6 +30,8 @@ interface HeroRingProps {
   onActiveChange: (index: number) => void
   onOpenCategory: (index: number) => void
   reducedMotion: boolean
+  /** Called on any direct interaction, so timed auto-rotation can back off. */
+  onInteract?: () => void
   ref?: Ref<HeroRingHandle>
 }
 
@@ -36,7 +40,7 @@ interface HeroRingProps {
  * inside a preserve-3d ring, and the whole ring rotates. Dragging writes straight to a
  * motion value (no React state per pointer move); a spring follows it.
  */
-export function HeroRing({ active, onActiveChange, onOpenCategory, reducedMotion, ref }: HeroRingProps) {
+export function HeroRing({ active, onActiveChange, onOpenCategory, reducedMotion, onInteract, ref }: HeroRingProps) {
   const target = useMotionValue(-active * STEP)
   const rotation = useSpring(target, reducedMotion ? { stiffness: 1000, damping: 100 } : { stiffness: 110, damping: 20, mass: 0.9 })
   // Pointer position over the stage, normalised to -1..1, used for the hover parallax.
@@ -44,6 +48,12 @@ export function HeroRing({ active, onActiveChange, onOpenCategory, reducedMotion
   const py = useMotionValue(0)
   const spx = useSpring(px, { stiffness: 150, damping: 18 })
   const spy = useSpring(py, { stiffness: 150, damping: 18 })
+  // Camera tilt: cursor in the upper part of the stage swings the ring toward a top-down view.
+  const tiltTarget = useMotionValue(0)
+  const tilt = useSpring(tiltTarget, { stiffness: 70, damping: 16, mass: 1 })
+  // Shrink a little as the ring tips over, so the top view stays inside the hero.
+  const tiltScale = useTransform(tilt, (t) => 1 + (t / TOP_VIEW_TILT) * 0.2)
+  const tiltY = useTransform(tilt, (t) => `${(t / TOP_VIEW_TILT) * 6}%`)
   const [hovering, setHovering] = useState(false)
   const [dragging, setDragging] = useState(false)
   const drag = useRef<{ x: number; start: number; moved: number; lastX: number; lastT: number; v: number } | null>(null)
@@ -77,6 +87,7 @@ export function HeroRing({ active, onActiveChange, onOpenCategory, reducedMotion
 
   const onPointerDown = (e: React.PointerEvent) => {
     if (e.button !== 0) return
+    onInteract?.()
     drag.current = { x: e.clientX, start: target.get(), moved: 0, lastX: e.clientX, lastT: performance.now(), v: 0 }
     ;(e.currentTarget as HTMLElement).setPointerCapture(e.pointerId)
   }
@@ -85,11 +96,19 @@ export function HeroRing({ active, onActiveChange, onOpenCategory, reducedMotion
     const el = stageRef.current
     if (el) {
       const r = el.getBoundingClientRect()
-      px.set(((e.clientX - r.left) / r.width) * 2 - 1)
-      py.set(((e.clientY - r.top) / r.height) * 2 - 1)
+      const nx = ((e.clientX - r.left) / r.width) * 2 - 1
+      const ny = ((e.clientY - r.top) / r.height) * 2 - 1
+      px.set(nx)
+      py.set(ny)
+      if (!reducedMotion && e.pointerType !== 'touch') {
+        // Upper ~60% of the stage blends from eye level (0°) to a top view (−36°).
+        const k = Math.max(0, Math.min(1, (0.2 - ny) / 1.2))
+        tiltTarget.set(-TOP_VIEW_TILT * k * k * (3 - 2 * k))
+      }
     }
     const d = drag.current
     if (!d) return
+    onInteract?.()
     const dx = e.clientX - d.x
     d.moved = Math.max(d.moved, Math.abs(dx))
     if (d.moved > 4 && !dragging) setDragging(true)
@@ -127,6 +146,7 @@ export function HeroRing({ active, onActiveChange, onOpenCategory, reducedMotion
   }
 
   const onKeyDown = (e: React.KeyboardEvent) => {
+    onInteract?.()
     if (e.key === 'ArrowRight') {
       e.preventDefault()
       goTo(mod(active + 1, COUNT))
@@ -155,10 +175,16 @@ export function HeroRing({ active, onActiveChange, onOpenCategory, reducedMotion
         setHovering(false)
         animate(px, 0, { duration: 0.6 })
         animate(py, 0, { duration: 0.6 })
+        tiltTarget.set(0)
       }}
       onKeyDown={onKeyDown}
       data-testid="hero-ring"
     >
+      <motion.div
+        className="ring-tilt"
+        style={{ rotateX: tilt, scale: tiltScale, y: tiltY }}
+        data-testid="hero-ring-tilt"
+      >
       <motion.div className="ring" style={{ rotateY: rotation }} data-testid="hero-ring-track">
         {/* Circular floor under the cards; it lies flat in the ring's 3D space and turns with it. */}
         <div className="ring-floor" aria-hidden="true" data-testid="hero-ring-floor">
@@ -178,6 +204,7 @@ export function HeroRing({ active, onActiveChange, onOpenCategory, reducedMotion
             isActive={i === active}
           />
         ))}
+      </motion.div>
       </motion.div>
     </div>
   )

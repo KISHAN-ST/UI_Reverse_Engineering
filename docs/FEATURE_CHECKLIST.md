@@ -18,7 +18,9 @@
 - ✅ White elliptical CTA with coloured arrow circle + "Browse all 6 categories"
 - ✅ Clickable category strip synced with the ring + "DRAG THE RING | SCROLL" hint
 - ✅ Keyboard: ← / → rotate, Enter opens the category
-- ✅ No auto-rotation
+- ✅ Timed auto-rotation every 4 s (team request), pausing after interaction
+- ✅ Cursor near the top tilts the ring to a top view
+- ✅ Animated space background (twinkling, drifting stars + shooting stars)
 - ⏳ Real hero photography (SVG illustrations in place)
 
 ## Benefits marquee
@@ -90,5 +92,5 @@
 - ✅ Responsive at 1920 / 1440 / 1280 / 1024 / 768 / 390 with 0 px horizontal overflow
 - ✅ `prefers-reduced-motion` respected (marquee stops, reveal shows final state, springs snap)
 - ✅ Semantic landmarks, labelled buttons, visible focus rings, keyboard support
-- ✅ ESLint clean; production build passes; 32 Playwright tests pass
+- ✅ ESLint clean; production build passes; 33 Playwright tests pass
 - ⏳ Vercel deployment needs an authorised account (see the implementation report)

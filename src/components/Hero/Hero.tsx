@@ -1,13 +1,17 @@
 import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowRight, MousePointer2 } from 'lucide-react'
-import { useCallback, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { categories } from '../../data/categories'
 import { usePrefersReducedMotion } from '../../hooks/useReducedMotion'
 import { HeroRing, type HeroRingHandle } from './HeroRing'
+import { Starfield } from './Starfield'
 import './Hero.css'
 
 const TOTAL = String(categories.length).padStart(2, '0')
+/** Timed auto-rotation (team request). Pauses after any interaction, off-screen and for reduced motion. */
+const AUTOPLAY_MS = 4000
+const RESUME_AFTER_MS = 7000
 
 export function Hero() {
   const [active, setActive] = useState(0)
@@ -17,6 +21,31 @@ export function Hero() {
   const cat = categories[active]
 
   const openCategory = useCallback((i: number) => navigate(`/shop/${categories[i].slug}`), [navigate])
+  const lastInteraction = useRef(0)
+  const activeRef = useRef(active)
+  useEffect(() => {
+    activeRef.current = active
+  }, [active])
+  const sectionRef = useRef<HTMLElement>(null)
+  const markInteraction = useCallback(() => {
+    lastInteraction.current = Date.now()
+  }, [])
+
+  useEffect(() => {
+    if (reduced) return
+    let inView = true
+    const io = new IntersectionObserver(([e]) => (inView = e.isIntersecting))
+    if (sectionRef.current) io.observe(sectionRef.current)
+    const id = window.setInterval(() => {
+      if (!inView || document.hidden) return
+      if (Date.now() - lastInteraction.current < RESUME_AFTER_MS) return
+      ringRef.current?.goTo((activeRef.current + 1) % categories.length)
+    }, AUTOPLAY_MS)
+    return () => {
+      window.clearInterval(id)
+      io.disconnect()
+    }
+  }, [reduced])
 
   const textMotion = reduced
     ? { initial: { opacity: 0 }, animate: { opacity: 1 }, exit: { opacity: 0 } }
@@ -28,12 +57,14 @@ export function Hero() {
 
   return (
     <section
+      ref={sectionRef}
       className="hero"
       aria-label="Featured categories"
       style={{ '--hero-accent': cat.accent } as React.CSSProperties}
       data-testid="hero"
     >
       <div className="hero__bg" aria-hidden="true" />
+      <Starfield reducedMotion={reduced} />
       <div className="hero__grid container">
         <div className="hero__copy" aria-live="polite">
           <AnimatePresence mode="wait" initial={false}>
@@ -101,6 +132,7 @@ export function Hero() {
             onActiveChange={setActive}
             onOpenCategory={openCategory}
             reducedMotion={reduced}
+            onInteract={markInteraction}
           />
         </div>
       </div>
@@ -115,7 +147,10 @@ export function Hero() {
                 aria-selected={i === active}
                 className={`hero-strip__item ${i === active ? 'is-active' : ''}`}
                 style={{ '--item-accent': c.accent } as React.CSSProperties}
-                onClick={() => ringRef.current?.goTo(i)}
+                onClick={() => {
+                  markInteraction()
+                  ringRef.current?.goTo(i)
+                }}
                 data-testid={`hero-strip-${c.slug}`}
               >
                 <span className="hero-strip__num tabular">{c.number}</span>

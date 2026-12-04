@@ -7,6 +7,54 @@
     backdrop-filter var(--dur-base), transform 0.45s var(--ease-out);
 }
 
+/* Transparent over the dark space hero: light-on-dark until the bar turns white. */
+.navbar:not(.navbar--solid) {
+  color-scheme: dark;
+}
+
+.navbar:not(.navbar--solid) .logo,
+.navbar:not(.navbar--solid) .navbar__link,
+.navbar:not(.navbar--solid) .navbar__icon {
+  color: var(--color-white);
+}
+
+.navbar:not(.navbar--solid) .logo__mark {
+  background: var(--color-white);
+  color: var(--color-black);
+}
+
+.navbar:not(.navbar--solid) .navbar__icon:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.navbar:not(.navbar--solid) .nav-search {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+.navbar:not(.navbar--solid) .nav-search input {
+  color: var(--color-white);
+}
+
+.navbar:not(.navbar--solid) .nav-search input::placeholder,
+.navbar:not(.navbar--solid) .nav-search__icon {
+  color: #a3a1b8;
+}
+
+.navbar:not(.navbar--solid) .nav-search:focus-within {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.navbar:not(.navbar--solid) .navbar__signin {
+  background: var(--color-white);
+  color: var(--color-black);
+}
+
+.navbar:not(.navbar--solid) .navbar__signin:hover {
+  background: var(--color-purple);
+  color: var(--color-white);
+}
+
 /* Slid away while the Spotlight horizontal scroll is pinned. */
 .navbar--hidden {
   transform: translateY(-100%);

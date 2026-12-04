@@ -378,3 +378,25 @@ test('department card eases backward on hover, toward the cursor corner', async 
   await page.waitForTimeout(600)
   expect(await page.getByTestId(id).evaluate((el) => el.style.transform)).not.toMatch(/translateZ\(-1\d/)
 })
+
+test('hero: space background canvas animates, ring auto-advances, cursor at top tilts to a top view', async ({ page }) => {
+  const canvas = page.getByTestId('hero-stars')
+  await expect(canvas).toBeVisible()
+  const snap = () => canvas.evaluate((c: HTMLCanvasElement) => c.toDataURL().length)
+  const a = await snap()
+  await page.waitForTimeout(600)
+  expect(await snap()).not.toBe(a) // stars are moving
+
+  await page.mouse.move(5, 890)
+  await expect(page.getByTestId('hero-label')).toHaveText('SMARTPHONES')
+  await expect(page.getByTestId('hero-label')).not.toHaveText('SMARTPHONES', { timeout: 7000 }) // timed switch
+
+  const box = (await page.getByTestId('hero-ring').boundingBox())!
+  await page.mouse.move(box.x + box.width / 2, box.y + 10)
+  await expect
+    .poll(async () => {
+      const t = await page.getByTestId('hero-ring-tilt').evaluate((el) => el.style.transform)
+      return Number(/rotateX\((-?[\d.]+)deg\)/.exec(t)?.[1] ?? 0)
+    })
+    .toBeLessThan(-25)
+})

@@ -23,7 +23,11 @@ These are minimal, reversible decisions made where the written spec left gaps. E
 ## Visual estimates
 
 - **Font:** Inter Variable, self-hosted via `@fontsource-variable/inter`. Italic emphasis uses Inter Italic at medium weight. If the reference uses a separate italic display face, swap `--font-italic` in `tokens.css`.
-- **Hero background:** a light warm grey (`#f3f2f0`) with a soft radial glow in the active category colour. This was inferred because a *white* CTA pill must be visible against it and the navbar must start transparent.
+- **Hero background:** now a deep-space "universe" (team request, 4 Dec).
+  - A dark navy-to-violet gradient with nebula glows tinted by the active category.
+  - A canvas starfield: about 400 twinkling stars drifting at three depths, with slight parallax to the cursor, the brightest flaring with a small cross glint, and an occasional shooting star.
+  - It pauses off-screen and in background tabs, and shows a still frame for reduced motion.
+  - Hero text is white, and the navbar is light-on-dark while it's transparent over the hero.
 - **Category accents:** purple `#8b5cf6`, blue `#2563eb`, yellow `#f5c518`, green `#22c55e`, pink `#ec4899`, sky `#38bdf8`.
 - **Ring cards:** soft white rounded cards with the device art. Back-facing cards are dimmed rather than hidden, so the ring reads as a ring.
 - **Department card backgrounds:** temporary soft category-tinted gradients (marked *not confirmed* in the spec). No department imagery yet.
@@ -31,7 +35,8 @@ These are minimal, reversible decisions made where the written spec left gaps. E
 - **"Start Shopping":** the same pill treatment in its light variant.
 - **Marquee speed:** 38 s per loop (`--marquee-duration`).
 - **"DRAG THE RING | SCROLL":** treated as a hint only. Mouse-wheel scrolling is not hijacked to rotate the ring.
-- **No automatic carousel rotation**, as specified.
+- **Timed rotation (team request, 4 Dec):** the ring advances to the next category every 4 s. It backs off for 7 s after any drag, key press or strip click, and stops off-screen, in background tabs and for reduced motion.
+- **Top view (team request):** moving the cursor into the upper part of the ring area tips the ring toward a top-down view (up to −36°, eased, slightly scaled down to fit). Moving down or leaving returns it to eye level.
 - **Spotlight cards:** dark rounded cards with brand, name, price, live-stock badge and an arrow button. Each opens the product detail page.
 
 ## Routes without a spec
