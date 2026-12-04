@@ -7,6 +7,8 @@
 }
 
 html {
+  /* The design is light-only; stop dark-mode browsers from darkening native form controls. */
+  color-scheme: light;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 }

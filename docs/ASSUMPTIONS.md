@@ -103,7 +103,7 @@ These are minimal, reversible decisions made where the written spec left gaps. E
 ## New in page (team spec, 4 Dec)
 
 - `/new-in` (navbar "New in") has the "—— ALL COLLECTION" eyebrow, an "Explore catalogue" heading and "Showing X of Y premium electronics".
-- **Left sidebar:** Filter + Reset, Categories (checkboxes with counts), Brand, Price range (₹ Min / ₹ Max, validated), Customer rating (4.5 & up / 4.0 & up / any), and Apply filters.
+- **Left sidebar:** Filter + Reset, Categories (checkboxes with counts), Brand, Price range (₹ Min / ₹ Max, validated), Customer rating (4.5 stars & above / 4 stars & above / all ratings), and Apply filters. Selectors are round (checkbox and radio), and the Min/Max boxes are white. The site pins `color-scheme: light`, so dark-mode browsers do not darken form controls.
 - Filters are **staged**: nothing changes until Apply. The button highlights when there are unapplied changes. On mobile the sidebar folds behind a "Filters" button.
 - The collection is five demonstration items (the team's view showed "5 of 5"): Pixel 9 Pro, MacBook Pro 14" M4, Galaxy Watch7, Galaxy Buds3 Pro and Apple Pencil Pro.
 

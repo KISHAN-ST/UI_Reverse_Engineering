@@ -548,4 +548,7 @@ test('New in page: filter sidebar applies categories, brand, price and rating; r
   await page.getByTestId('newin-rating-4.5').check()
   await page.getByTestId('newin-apply').click()
   await expect(count).toHaveText('Showing 3 of 5 premium electronics') // MacBook Pro 4.9, Pencil Pro 4.8, Pixel 9 Pro 4.5
+  await expect(page.getByText('4 stars & above')).toBeVisible()
+  await expect(page.getByTestId('newin-min')).toHaveCSS('background-color', 'rgb(255, 255, 255)')
+  await expect(page.getByTestId('newin-brand-apple')).toHaveCSS('border-radius', '50%')
 })

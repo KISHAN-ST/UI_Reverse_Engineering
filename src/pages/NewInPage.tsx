@@ -17,9 +17,9 @@ interface Filters {
 
 const EMPTY: Filters = { categories: [], brands: [], min: '', max: '', rating: 0 }
 const RATINGS = [
-  { value: 4.5, label: '4.5 & up' },
-  { value: 4, label: '4.0 & up' },
-  { value: 0, label: 'Any rating' },
+  { value: 4.5, label: '4.5 stars & above' },
+  { value: 4, label: '4 stars & above' },
+  { value: 0, label: 'All ratings' },
 ]
 
 const titleCase = (b: string) => b.charAt(0) + b.slice(1).toLowerCase()
