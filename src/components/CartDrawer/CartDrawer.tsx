@@ -1,10 +1,11 @@
 import { AnimatePresence, motion } from 'framer-motion'
 import { Minus, Plus, Trash2, X } from 'lucide-react'
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { productImages } from '../../data/assets'
 import { categoryBySlug } from '../../data/categories'
 import { formatPrice } from '../../data/config'
+import { couponByCode, couponDiscount } from '../../data/coupons'
 import { productById } from '../../data/products'
 import { useShopStore } from '../../store/useShopStore'
 import { useUiStore } from '../../store/useUiStore'
@@ -18,6 +19,10 @@ export function CartDrawer() {
   const setQuantity = useShopStore((s) => s.setQuantity)
   const remove = useShopStore((s) => s.removeFromCart)
   const closeRef = useRef<HTMLButtonElement>(null)
+  const couponCode = useShopStore((s) => s.coupon)
+  const setCoupon = useShopStore((s) => s.setCoupon)
+  const [codeInput, setCodeInput] = useState('')
+  const [codeError, setCodeError] = useState('')
 
   useEffect(() => {
     if (!open) return
@@ -35,6 +40,21 @@ export function CartDrawer() {
     .map((l) => ({ ...l, product: productById(l.productId) }))
     .filter((l): l is typeof l & { product: NonNullable<typeof l.product> } => Boolean(l.product))
   const subtotal = lines.reduce((sum, l) => sum + l.product.price * l.quantity, 0)
+  const coupon = couponByCode(couponCode)
+  const discount = couponDiscount(coupon, subtotal)
+  const belowMin = coupon && subtotal < coupon.minOrder
+
+  const applyCode = (e: React.FormEvent) => {
+    e.preventDefault()
+    const c = couponByCode(codeInput)
+    if (!c) {
+      setCodeError('That code is not valid.')
+      return
+    }
+    setCoupon(c.code)
+    setCodeInput('')
+    setCodeError('')
+  }
 
   return (
     <AnimatePresence>
@@ -130,16 +150,56 @@ export function CartDrawer() {
 
             {lines.length > 0 ? (
               <footer className="cart-drawer__foot">
-                <div className="cart-drawer__total">
+                {coupon ? (
+                  <div className="cart-coupon__applied" data-testid="cart-coupon">
+                    <span>
+                      <strong>{coupon.code}</strong>
+                      {belowMin ? ` · add ${formatPrice(coupon.minOrder - subtotal)} more to unlock` : ` · ${coupon.description}`}
+                    </span>
+                    <button type="button" onClick={() => setCoupon(null)} aria-label={`Remove code ${coupon.code}`}>
+                      Remove
+                    </button>
+                  </div>
+                ) : (
+                  <form className="cart-coupon" onSubmit={applyCode}>
+                    <input
+                      value={codeInput}
+                      onChange={(e) => {
+                        setCodeInput(e.target.value)
+                        setCodeError('')
+                      }}
+                      placeholder="Promo code"
+                      aria-label="Promo code"
+                      aria-invalid={Boolean(codeError)}
+                      data-testid="cart-coupon-input"
+                    />
+                    <button type="submit" data-testid="cart-coupon-apply">
+                      Apply
+                    </button>
+                  </form>
+                )}
+                {codeError ? <p className="cart-coupon__error">{codeError}</p> : null}
+                <div className="cart-drawer__row">
                   <span>Subtotal</span>
-                  <strong className="tabular" data-testid="cart-subtotal">
+                  <span className="tabular" data-testid="cart-subtotal">
                     {formatPrice(subtotal)}
+                  </span>
+                </div>
+                {discount ? (
+                  <div className="cart-drawer__row cart-drawer__row--discount">
+                    <span>Discount</span>
+                    <span className="tabular" data-testid="cart-discount">
+                      −{formatPrice(discount)}
+                    </span>
+                  </div>
+                ) : null}
+                <div className="cart-drawer__total">
+                  <span>Total</span>
+                  <strong className="tabular" data-testid="cart-total">
+                    {formatPrice(subtotal - discount)}
                   </strong>
                 </div>
-                <p className="cart-drawer__note">
-                  Checkout is not part of Phase 1 — no payment is processed. Use code NEXORA10 for 10% off orders over
-                  ₹5,000.
-                </p>
+                <p className="cart-drawer__note">Checkout is not part of Phase 1 — no payment is processed.</p>
                 <button type="button" className="cart-drawer__checkout" disabled>
                   Checkout coming soon
                 </button>

@@ -83,12 +83,6 @@ export function Navbar() {
     navigate(`/shop?q=${encodeURIComponent(q)}`)
   }
 
-  const goOffers = () => {
-    setMobileOpen(false)
-    if (isHome) document.getElementById('offers')?.scrollIntoView({ behavior: 'smooth', block: 'center' })
-    else navigate('/#offers')
-  }
-
   const searchForm = (variant: 'desktop' | 'mobile') => (
     <form
       ref={variant === 'desktop' ? searchRef : undefined}
@@ -180,9 +174,9 @@ export function Navbar() {
               </NavLink>
             </li>
             <li>
-              <button type="button" className="navbar__link" onClick={goOffers}>
+              <NavLink to="/offers" className="navbar__link">
                 Offers
-              </button>
+              </NavLink>
             </li>
           </ul>
         </div>
@@ -253,9 +247,7 @@ export function Navbar() {
                   <Link to="/pc-builder">PC Builder</Link>
                 </li>
                 <li>
-                  <button type="button" onClick={goOffers}>
-                    Offers
-                  </button>
+                  <Link to="/offers">Offers</Link>
                 </li>
                 <li>
                   <Link to="/wishlist">Wishlist ({wishCount})</Link>

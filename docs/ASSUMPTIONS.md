@@ -91,6 +91,15 @@ These are minimal, reversible decisions made where the written spec left gaps. E
   - The arrow points down, as observed. Its behaviour wasn't specified, so it scrolls back to the top and flips to point up on hover.
 - The footer appears on every page.
 
+## Offers page (team spec, 4 Dec)
+
+- `/offers` (the navbar and footer "Offers" links now go here) has a centred bold "Deals & Promotions" title, a small grey subtitle, then two rounded offer cards.
+- Each card has a purple "Special offer" badge with an icon at the top right, the title, the description, "Minimum order: ₹…", a divider, then the code in a dashed box with a "Copy code" button to its right. The button confirms with "Copied".
+  - **Card 1:** NEXORA Launch special · Get 10% off on your first order · minimum ₹5,000 · NEXORA10.
+  - **Card 2:** Flat ₹2,000 off · Get flat ₹2,000 off on orders above ₹50,000 · minimum ₹50,000 · **FLAT2000**. The note said "flat200"; I read it as FLAT2000 to match the offer.
+- The page ends with The Drop newsletter and the footer, as on the homepage.
+- **Codes work in the bag.** A promo-code field validates the code, shows the discount and total, and shows how much more is needed below the minimum. No payment is taken.
+
 ## Shop menu (team request, 4 Dec)
 
 - The Shop dropdown is a larger panel: the six departments on the left, and a **square preview** on the right.

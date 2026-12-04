@@ -6,6 +6,9 @@ import { productById } from '../data/products'
 interface ShopState {
   cart: CartLine[]
   wishlist: string[]
+  /** Applied promo code (validated against data/coupons). */
+  coupon: string | null
+  setCoupon: (code: string | null) => void
   addToCart: (productId: string, quantity?: number) => void
   setQuantity: (productId: string, quantity: number) => void
   removeFromCart: (productId: string) => void
@@ -21,6 +24,8 @@ export const useShopStore = create<ShopState>()(
     (set) => ({
       cart: [],
       wishlist: [],
+      coupon: null,
+      setCoupon: (coupon) => set({ coupon }),
       addToCart: (productId, quantity = 1) =>
         set((s) => {
           const existing = s.cart.find((l) => l.productId === productId)
@@ -56,7 +61,7 @@ export const useShopStore = create<ShopState>()(
     {
       name: 'nexora-shop',
       storage: createJSONStorage(() => localStorage),
-      partialize: (s) => ({ cart: s.cart, wishlist: s.wishlist }),
+      partialize: (s) => ({ cart: s.cart, wishlist: s.wishlist, coupon: s.coupon }),
     },
   ),
 )

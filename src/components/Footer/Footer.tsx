@@ -1,5 +1,5 @@
 import { ArrowDown, Mail, MapPin, Phone } from 'lucide-react'
-import { Link, useLocation, useNavigate } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import { categories } from '../../data/categories'
 import { useUiStore } from '../../store/useUiStore'
 import { InstagramIcon, LinkedinIcon, TwitterIcon, YoutubeIcon } from './SocialIcons'
@@ -14,13 +14,6 @@ const socials = [
 
 export function Footer() {
   const openCart = useUiStore((s) => s.openCart)
-  const navigate = useNavigate()
-  const { pathname } = useLocation()
-
-  const goOffers = () => {
-    if (pathname === '/') document.getElementById('offers')?.scrollIntoView({ behavior: 'smooth', block: 'center' })
-    else navigate('/#offers')
-  }
 
   return (
     <footer className="footer" data-testid="footer">
@@ -100,9 +93,7 @@ export function Footer() {
                 <Link to="/info/faq">FAQ</Link>
               </li>
               <li>
-                <button type="button" onClick={goOffers}>
-                  Offers
-                </button>
+                <Link to="/offers">Offers</Link>
               </li>
             </ul>
           </nav>

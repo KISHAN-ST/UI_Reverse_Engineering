@@ -83,6 +83,10 @@
 - ✅ Contact rows with purple icons, social icons, Shop / Account / Company columns, gradient wordmark, round arrow button
 - 🟡 Social links and Profile/Orders/About/Contact/FAQ pages are placeholders
 
+## Offers page
+- ✅ Deals & Promotions header, two offer cards with badge, min order, divider, code + copy button
+- ✅ Newsletter + footer; codes NEXORA10 / FLAT2000 apply in the bag with min-order rules
+
 ## Functional
 - ✅ Catalogue (all / department / search / collection), product detail, wishlist page
 - ✅ Cart drawer: quantity +/− (capped at stock), remove, subtotal; persisted in localStorage
@@ -93,5 +97,5 @@
 - ✅ Responsive at 1920 / 1440 / 1280 / 1024 / 768 / 390 with 0 px horizontal overflow
 - ✅ `prefers-reduced-motion` respected (marquee stops, reveal shows final state, springs snap)
 - ✅ Semantic landmarks, labelled buttons, visible focus rings, keyboard support
-- ✅ ESLint clean; production build passes; 34 Playwright tests pass
+- ✅ ESLint clean; production build passes; 35 Playwright tests pass
 - ⏳ Vercel deployment needs an authorised account (see the implementation report)

@@ -3,29 +3,11 @@ import { Check, Copy } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { COUPON_CODE, OFFER_DEADLINE_ISO } from '../../data/config'
 import { useCountdown } from '../../hooks/useCountdown'
+import { copyText } from '../../utils/clipboard'
 import { PillCta } from '../common/PillCta'
 import './LaunchOffer.css'
 
 const pad = (n: number) => String(n).padStart(2, '0')
-
-async function copyText(text: string) {
-  try {
-    await navigator.clipboard.writeText(text)
-    return true
-  } catch {
-    // Fallback for browsers / contexts without the async clipboard API.
-    const ta = document.createElement('textarea')
-    ta.value = text
-    ta.setAttribute('readonly', '')
-    ta.style.position = 'fixed'
-    ta.style.opacity = '0'
-    document.body.appendChild(ta)
-    ta.select()
-    const ok = document.execCommand('copy')
-    document.body.removeChild(ta)
-    return ok
-  }
-}
 
 export function LaunchOffer() {
   const { days, hours, minutes, seconds, expired } = useCountdown(OFFER_DEADLINE_ISO)

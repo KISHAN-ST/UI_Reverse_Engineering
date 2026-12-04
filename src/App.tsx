@@ -7,6 +7,7 @@ import { Toast } from './components/common/Toast'
 import { CataloguePage } from './pages/CataloguePage'
 import { HomePage } from './pages/HomePage'
 import { NotFoundPage } from './pages/NotFoundPage'
+import { OffersPage } from './pages/OffersPage'
 import { PcBuilderPage } from './pages/PcBuilderPage'
 import { PlaceholderPage } from './pages/PlaceholderPage'
 import { ProductPage } from './pages/ProductPage'
@@ -55,6 +56,7 @@ export default function App() {
             }
           />
           <Route path="/pc-builder" element={<PcBuilderPage />} />
+          <Route path="/offers" element={<OffersPage />} />
           <Route path="/info/:page" element={<InfoPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
