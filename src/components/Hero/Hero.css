@@ -1,6 +1,7 @@
 .hero {
-  --ring-card-w: clamp(180px, 8rem + 16vw, 420px);
-  --ring-card-h: calc(var(--ring-card-w) * 1.28);
+  /* Big, but also capped by viewport height so the front card never hits the category strip. */
+  --ring-card-w: min(clamp(200px, 8rem + 21vw, 500px), 43vh);
+  --ring-card-h: calc(var(--ring-card-w) * 1.18);
   /* R = (w/2)/tan(30°) plus breathing room between cards */
   --ring-radius: calc(var(--ring-card-w) * 1.02);
   position: relative;
@@ -441,7 +442,7 @@
 
 @media (max-width: 600px) {
   .hero {
-    --ring-card-w: 150px;
+    --ring-card-w: 190px;
   }
   .hero-cta {
     height: 52px;

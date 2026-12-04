@@ -223,8 +223,9 @@ interface RingCardProps {
 function RingCard({ category, index, rotation, px, py, hovering, isActive }: RingCardProps) {
   // How much this card faces the viewer: 1 = front, 0 = back.
   const facing = useTransform(rotation, (r) => (Math.cos(((index * STEP + r) * Math.PI) / 180) + 1) / 2)
-  const opacity = useTransform(facing, (f) => 0.25 + 0.75 * Math.pow(f, 1.6))
-  const brightness = useTransform(facing, (f) => `brightness(${0.75 + 0.25 * f})`)
+  // Only the front card reads clearly; neighbours fade to ~0.1, back cards almost vanish (team request).
+  const opacity = useTransform(facing, (f) => 0.02 + 0.98 * Math.pow(f, 8))
+  const brightness = useTransform(facing, (f) => `brightness(${0.6 + 0.4 * f})`)
   // Cursor-responsive parallax, strongest on the front card.
   const tiltY = useTransform([px, facing] as MotionValue<number>[], ([x, f]: number[]) => x * 9 * f)
   const tiltX = useTransform([py, facing] as MotionValue<number>[], ([y, f]: number[]) => -y * 7 * f)
