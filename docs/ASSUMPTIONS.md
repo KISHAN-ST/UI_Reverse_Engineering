@@ -162,3 +162,8 @@ These are minimal, reversible decisions made where the written spec left gaps. E
 - **Shop menu → New in:** clicking a department opens `/new-in?category=<slug>` with that category ticked and applied. To give Tablets a result, the demo "New in" list now includes the Galaxy Tab S9 (6 items).
 - **Hero ring (round 3):** the ring radius was widened so the six cards read as a circle rather than a hexagon. The ring is pushed back in depth to keep the front card's size, and sits slightly further left.
 - **Stats:** each stat is centered in its column, the row sits inside the page gutters, and it has only a top rule.
+- **Assurances:** icons are black, and each title has a one-line description beneath it. The descriptions are DEMONSTRATION copy written for the redesign; the 24 h dispatch line matches the stats row.
+- **Brand marquee:** every name is outlined (stroke painted under a white fill, so the font's overlapping contours don't show). Hovering a name pauses the strip and fills that name black.
+- **Launch offer:** deep dark purple background (`#1c0b3a`) with a soft glow behind the countdown, and a faint glow on the digits.
+- **Hero:** the outlined "nexora" sits at the bottom centre of the hero with its baseline on the bottom edge. The category label next to "02/06" takes the active category's colour.
+- **PC Builder viewer:** white stage with a faint purple wash; controls are white circles with dark icons, and "Add to cart" is black.

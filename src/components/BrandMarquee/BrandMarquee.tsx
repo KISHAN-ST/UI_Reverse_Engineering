@@ -5,9 +5,9 @@ import './BrandMarquee.css'
 function Sequence({ hidden }: { hidden?: boolean }) {
   return (
     <div className="brands__seq" aria-hidden={hidden || undefined}>
-      {brands.map((b, i) => (
+      {brands.map((b) => (
         <Fragment key={b}>
-          <span className={`brands__name ${i % 2 === 0 ? 'brands__name--outline' : 'brands__name--solid'}`}>{b}</span>
+          <span className="brands__name">{b}</span>
           <span className="brands__dot" aria-hidden="true" />
         </Fragment>
       ))}
@@ -15,7 +15,7 @@ function Sequence({ hidden }: { hidden?: boolean }) {
   )
 }
 
-/** Infinite brand strip: names alternate outlined / solid, separated by purple dots. */
+/** Infinite brand strip of outlined names; hovering pauses it and fills the name under the pointer. */
 export function BrandMarquee() {
   return (
     <section className="brands" aria-label="Brands we stock" data-testid="brand-marquee">

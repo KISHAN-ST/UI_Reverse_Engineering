@@ -370,18 +370,18 @@
 .hero__outline {
   position: absolute;
   left: 50%;
-  /* Baseline rests on the strip's top rule (--to-line is measured in Hero.tsx). */
-  bottom: calc(-1 * var(--to-line, 0px));
+  /* Sits at the bottom centre of the hero, behind the strip. */
+  bottom: 0;
+  /* Baseline on the hero's bottom edge. */
   margin-bottom: -0.137em;
-  /* Centred under the ring, which is offset by the stage padding and its own nudge left. */
-  translate: calc(-50% + clamp(0px, 2.5vw, 48px) / 2 - var(--ring-card-w) * 0.12) 0;
+  translate: -50% 0;
   z-index: 0;
-  font-size: clamp(6rem, 2rem + 14vw, 19rem);
+  font-size: clamp(6rem, 1rem + 19vw, 24rem);
   font-weight: var(--weight-black);
   letter-spacing: -0.05em;
   line-height: 1;
   color: transparent;
-  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.2);
+  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.16);
   white-space: nowrap;
   pointer-events: none;
   user-select: none;

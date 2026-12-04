@@ -1,6 +1,6 @@
 import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowRight, MousePointer2 } from 'lucide-react'
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { categories } from '../../data/categories'
 import { usePrefersReducedMotion } from '../../hooks/useReducedMotion'
@@ -51,24 +51,6 @@ export function Hero() {
   }, [active, paused, reduced, cycle])
   const loading = !reduced && !paused
 
-  // The outlined wordmark sits on the strip's top rule: measure the gap from the ring area to it.
-  const visualRef = useRef<HTMLDivElement>(null)
-  const stripRef = useRef<HTMLDivElement>(null)
-  useLayoutEffect(() => {
-    const measure = () => {
-      const v = visualRef.current
-      const st = stripRef.current
-      if (!v || !st) return
-      const gap = st.getBoundingClientRect().top - v.getBoundingClientRect().bottom
-      v.style.setProperty('--to-line', `${Math.round(gap)}px`)
-    }
-    measure()
-    const ro = new ResizeObserver(measure)
-    if (visualRef.current) ro.observe(visualRef.current)
-    if (sectionRef.current) ro.observe(sectionRef.current)
-    return () => ro.disconnect()
-  }, [])
-
   const textMotion = reduced
     ? { initial: { opacity: 0 }, animate: { opacity: 1 }, exit: { opacity: 0 } }
     : {
@@ -104,7 +86,7 @@ export function Hero() {
                   <span className="hero__indicator-total">/{TOTAL}</span>
                 </span>
                 <span className="hero__indicator-line" aria-hidden="true" />
-                <span className="hero__indicator-label" data-testid="hero-label">
+                <span className="hero__indicator-label" style={{ color: cat.accent }} data-testid="hero-label">
                   {cat.name.toUpperCase()}
                 </span>
               </motion.p>
@@ -147,10 +129,7 @@ export function Hero() {
           </AnimatePresence>
         </div>
 
-        <div ref={visualRef} className="hero__visual">
-          <span className="hero__outline" aria-hidden="true">
-            nexora
-          </span>
+        <div className="hero__visual">
           <HeroRing
             ref={ringRef}
             active={active}
@@ -162,7 +141,11 @@ export function Hero() {
         </div>
       </div>
 
-      <div ref={stripRef} className="hero__strip container container--wide">
+      {/* Large outlined wordmark resting on the bottom edge, centred on the screen (team request). */}
+      <span className="hero__outline" aria-hidden="true">
+        nexora
+      </span>
+      <div className="hero__strip container container--wide">
         <ul className="hero-strip" role="tablist" aria-label="Choose a category">
           {categories.map((c, i) => (
             <li key={c.slug} role="presentation">

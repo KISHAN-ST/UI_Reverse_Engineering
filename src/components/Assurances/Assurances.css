@@ -30,12 +30,23 @@
   height: 52px;
   border-radius: 50%;
   background: var(--color-white);
-  color: var(--color-purple);
+  color: var(--color-black);
   box-shadow: 0 8px 20px -14px rgba(17, 17, 17, 0.35);
 }
 
-.assurances__title {
+.assurances__text {
   margin-top: auto;
+}
+
+.assurances__desc {
+  margin-top: 0.5rem;
+  max-width: 32ch;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--color-muted);
+}
+
+.assurances__title {
   font-size: clamp(1.15rem, 0.95rem + 0.8vw, 1.6rem);
   font-weight: var(--weight-bold);
   letter-spacing: var(--tracking-tight);

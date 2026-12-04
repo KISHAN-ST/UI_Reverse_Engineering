@@ -30,16 +30,16 @@
   transition: color 0.3s ease, -webkit-text-stroke-color 0.3s ease;
 }
 
-.brands__name--solid {
-  color: var(--color-black);
+.brands__name {
+  /* Outline only. The stroke is painted first and the white fill on top, so only the outer
+     half of a 3px stroke shows; that also hides the font's internal overlapping contours. */
+  color: var(--color-white);
+  -webkit-text-stroke: 3px #9a9a9a;
+  paint-order: stroke fill;
+  cursor: default;
 }
 
-.brands__name--outline {
-  color: transparent;
-  -webkit-text-stroke: 1.5px #8c8c8c;
-}
-
-.brands__name--outline:hover {
+.brands__name:hover {
   color: var(--color-black);
   -webkit-text-stroke-color: var(--color-black);
 }

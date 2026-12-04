@@ -331,12 +331,18 @@ test('assurances box sits after the launch offer with four equal panels', async 
   expect((await box.boundingBox())!.y).toBeGreaterThan(offerBottom - 1)
 })
 
-test('brand marquee alternates outlined and solid names with purple dots', async ({ page }) => {
+test('brand marquee shows outlined names; hovering one pauses the strip and fills it', async ({ page }) => {
   const strip = page.getByTestId('brand-marquee')
-  await expect(strip.locator('.brands__name--outline').first()).toHaveCSS('color', 'rgba(0, 0, 0, 0)')
-  await expect(strip.locator('.brands__name--solid').first()).toHaveCSS('color', 'rgb(17, 17, 17)')
+  await strip.scrollIntoViewIfNeeded()
+  const name = strip.locator('.brands__name').first()
+  await expect(name).toHaveCSS('color', 'rgb(255, 255, 255)')
+  await expect(name).toHaveCSS('-webkit-text-stroke-color', 'rgb(154, 154, 154)')
   await expect(strip.locator('.brands__dot').first()).toHaveCSS('background-color', 'rgb(139, 92, 246)')
-  expect(await strip.locator('.brands__track').evaluate((el) => getComputedStyle(el).animationName)).toBe('marquee-left')
+  const track = strip.locator('.brands__track')
+  expect(await track.evaluate((el) => getComputedStyle(el).animationName)).toBe('marquee-left')
+  await name.hover({ force: true })
+  await expect(name).toHaveCSS('color', 'rgb(17, 17, 17)')
+  expect(await track.evaluate((el) => getComputedStyle(el).animationPlayState)).toBe('paused')
 })
 
 test('customer list switches the quote', async ({ page }) => {
