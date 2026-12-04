@@ -225,16 +225,16 @@ test('search filters products', async ({ page }) => {
   await expect(page.getByTestId('catalogue-grid').getByTestId('product-card')).toHaveCount(2)
 })
 
-test('shop menu: six departments, clicking one previews its products, Shop all opens it', async ({ page }) => {
+test('shop menu: six departments, clicking one shows its cover image, Shop all opens it', async ({ page }) => {
   await page.getByRole('button', { name: 'Shop', exact: true }).click()
   await expect(page.locator('.shop-menu__item')).toHaveCount(6)
   const preview = (await page.locator('.shop-menu__preview').boundingBox())!
   expect(Math.abs(preview.width - preview.height)).toBeLessThan(2) // square preview
   await page.getByTestId('shop-menu-headphones').click()
-  await expect(page.getByTestId('shop-menu-grid').locator('li')).toHaveCount(4)
-  await expect(page.getByTestId('shop-menu-grid')).toContainText('Sony WH-1000XM5')
+  await expect(page.getByTestId('shop-menu-cover')).toHaveCount(1) // single cover, not a product grid
+  await expect(page.getByTestId('shop-menu-cover')).toHaveAttribute('aria-label', 'Shop Headphones')
   await page.getByTestId('shop-menu-tablets').click()
-  await expect(page.getByTestId('shop-menu-grid')).toContainText('iPad Pro M4')
+  await expect(page.getByTestId('shop-menu-cover')).toHaveAttribute('aria-label', 'Shop Tablets')
   await page.getByTestId('shop-menu-go').click()
   await expect(page).toHaveURL(/\/shop\/tablets$/)
   await expect(page.getByTestId('catalogue-grid').getByTestId('product-card')).toHaveCount(2)

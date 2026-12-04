@@ -4,7 +4,7 @@
 
 ## Navbar
 - ✅ Black rounded-square "N" logo + lowercase "nexora" wordmark
-- ✅ Shop ▾ mega-menu: six departments + square product-image preview per department · New in · PC Builder · Offers
+- ✅ Shop ▾ mega-menu: six departments + square single cover image per department · New in · PC Builder · Offers
 - ✅ ~232 px search bar with left magnifier; live results dropdown; Enter opens filtered catalogue
 - ✅ Wishlist heart (count badge) · handbag cart (animated quantity badge) · black elliptical Sign in
 - ✅ Transparent at the top of the homepage, smooth transition to white on scroll, fixed

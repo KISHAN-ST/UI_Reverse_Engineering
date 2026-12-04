@@ -110,7 +110,7 @@ These are minimal, reversible decisions made where the written spec left gaps. E
 ## Shop menu (team request, 4 Dec)
 
 - The Shop dropdown is a larger panel: the six departments on the left, and a **square preview** on the right.
-- Clicking, hovering or focusing a department shows up to four of its devices as image tiles with name and price. Each tile opens the product page, and "Shop all" opens the department.
+- Clicking, hovering or focusing a department shows **one cover image** for that department (team correction: not individual products), using the hero photo, or the illustration as fallback, with its tagline. The cover and "Shop all" open the department.
 
 ## Product photography (team request, 4 Dec)
 

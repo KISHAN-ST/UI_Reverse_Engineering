@@ -2,22 +2,20 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowRight } from 'lucide-react'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { productImages } from '../../data/assets'
+import { heroImages } from '../../data/assets'
 import { categories } from '../../data/categories'
-import { formatPrice } from '../../data/config'
 import { productsByCategory } from '../../data/products'
 import type { CategorySlug } from '../../types'
 import { CategoryIcon } from '../common/CategoryIcon'
 import { ProductImage } from '../common/ProductImage'
 
 /**
- * Shop mega-menu: departments on the left; clicking (or hovering / focusing) one shows its
- * devices with their images in a square preview on the right. Tiles open the product.
+ * Shop mega-menu: departments on the left; clicking (or hovering / focusing) one shows that
+ * department's single cover image in a square preview on the right (team request).
  */
 export function ShopMenu() {
   const [active, setActive] = useState<CategorySlug>(categories[0].slug)
   const cat = categories.find((c) => c.slug === active)!
-  const items = productsByCategory(active).slice(0, 4)
   const total = productsByCategory(active).length
 
   return (
@@ -71,33 +69,30 @@ export function ShopMenu() {
           </Link>
         </div>
         <AnimatePresence mode="wait" initial={false}>
-          <motion.ul
+          <motion.div
             key={active}
-            className={`shop-menu__grid shop-menu__grid--${items.length}`}
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -6 }}
-            transition={{ duration: 0.22 }}
-            data-testid="shop-menu-grid"
+            className="shop-menu__cover-wrap"
+            initial={{ opacity: 0, scale: 0.97 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.98 }}
+            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
           >
-            {items.map((p) => (
-              <li key={p.id}>
-                <Link to={`/product/${p.id}`} className="shop-tile">
-                  <span className="shop-tile__img">
-                    <ProductImage
-                      src={productImages[p.id]}
-                      alt={p.name}
-                      kind={p.kind}
-                      finish={p.finish}
-                      accent={cat.accent}
-                    />
-                  </span>
-                  <span className="shop-tile__name">{p.name}</span>
-                  <span className="shop-tile__price tabular">{formatPrice(p.price)}</span>
-                </Link>
-              </li>
-            ))}
-          </motion.ul>
+            <Link
+              to={`/shop/${cat.slug}`}
+              className="shop-menu__cover"
+              aria-label={`Shop ${cat.name}`}
+              data-testid="shop-menu-cover"
+            >
+              <ProductImage
+                src={heroImages[cat.slug]}
+                alt={`${cat.name} cover`}
+                kind={cat.heroKind}
+                finish={cat.heroFinish}
+                accent={cat.accent}
+              />
+              <span className="shop-menu__cover-tag">{cat.hero.description}</span>
+            </Link>
+          </motion.div>
         </AnimatePresence>
       </div>
     </motion.div>
