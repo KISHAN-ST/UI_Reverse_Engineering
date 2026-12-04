@@ -47,6 +47,15 @@ These are minimal, reversible decisions made where the written spec left gaps. E
 - Icons (assumed): shield-check, truck, rotate-ccw, headset, each in a white circle top-left. Titles sit straight below the icons.
 - No sub-copy was given, so none was invented. Background is the light surface grey with thin dividers.
 
+## Live-review changes (team requests, 4 Dec)
+
+- **Why nexora** eyebrow added to the left of the brand statement. It sits beside the paragraph at 1280 px and above, and above it on narrower screens. The statement type was reduced slightly so the observed line breaks still fit.
+- **Statistics:** a full-width top rule, with the three dividers starting on it.
+- **Departments, Featured, Launch Special, Assurances:** run nearly edge to edge with a 12 px inset (`--edge` in `tokens.css`; set it to 0 for literally no space). The department aside is now grey and right-aligned.
+- **The Edit** eyebrow added above "What people are actually buying".
+- **Launch Special:** background lightened from the darkest purple to `#4c1d95` (`--offer-bg`).
+- **Spotlight:** the navbar slides away while the horizontal scroll is pinned. Purple progress lines at the top and bottom fill left to right with scroll progress. The cards are square.
+
 ## Not included (per instructions)
 
 - No TEAM-001 watermark or timestamp background.

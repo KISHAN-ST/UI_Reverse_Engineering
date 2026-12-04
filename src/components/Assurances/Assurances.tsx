@@ -11,7 +11,7 @@ const items: { icon: LucideIcon; title: string }[] = [
 /** Rounded box split into four equal panels, each with a circled icon and its title beneath. */
 export function Assurances() {
   return (
-    <section className="assurances container" aria-label="Our promises">
+    <section className="assurances container container--bleed" aria-label="Our promises">
       <ul className="assurances__box" data-testid="assurances">
         {items.map(({ icon: Icon, title }) => (
           <li key={title} className="assurances__item">

@@ -46,7 +46,10 @@ export function BrandStatement() {
 
   let wordIndex = 0
   return (
-    <section className="statement container" aria-label="Our approach">
+    <section className="statement container" aria-labelledby="statement-label">
+      <span id="statement-label" className="eyebrow statement__label">
+        Why nexora
+      </span>
       <p ref={ref} className="statement__text" data-testid="brand-statement">
         {LINES.map((line, li) => (
           <span key={li} className="statement__line">

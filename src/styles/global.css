@@ -86,6 +86,12 @@ em,
   padding-inline: var(--gutter);
 }
 
+/* Full-width sections that run (almost) edge to edge. */
+.container--bleed {
+  max-width: none;
+  padding-inline: var(--edge);
+}
+
 .eyebrow {
   display: inline-flex;
   align-items: center;

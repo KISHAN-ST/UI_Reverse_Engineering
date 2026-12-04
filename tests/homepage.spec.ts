@@ -243,6 +243,11 @@ test('spotlight pins, moves the intro out horizontally and releases', async ({ p
   expect(await section.evaluate((el) => Math.round(el.getBoundingClientRect().top))).toBeCloseTo(0, 0) // pinned
   const introMid = (await page.getByTestId('spotlight-intro').boundingBox())!
   expect(introMid.x + introMid.width).toBeLessThan(0) // intro has left the viewport
+  await expect(page.locator('header.navbar')).toHaveAttribute('data-hidden', 'true') // navbar out of the way
+  const fill = await page.getByTestId('spotlight-progress').evaluate((el) => el.getBoundingClientRect().width)
+  expect(fill).toBeGreaterThan(50) // purple progress line has advanced
+  const card = (await page.getByTestId('spotlight-card').first().boundingBox())!
+  expect(Math.abs(card.width - card.height)).toBeLessThan(2) // square cards
 
   await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight))
   await page.waitForTimeout(1600)
@@ -250,6 +255,7 @@ test('spotlight pins, moves the intro out horizontally and releases', async ({ p
   const vw = page.viewportSize()!.width
   expect(lastCard.x + lastCard.width).toBeLessThanOrEqual(vw)
   expect(await section.evaluate((el) => el.getBoundingClientRect().top)).toBeLessThan(0) // released
+  await expect(page.locator('header.navbar')).toHaveAttribute('data-hidden', 'false')
   expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBe(0)
 })
 

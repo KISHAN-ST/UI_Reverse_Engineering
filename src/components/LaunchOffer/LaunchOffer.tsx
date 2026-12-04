@@ -49,7 +49,7 @@ export function LaunchOffer() {
   ]
 
   return (
-    <section className="offer container" id="offers" aria-labelledby="offer-title">
+    <section className="offer container container--bleed" id="offers" aria-labelledby="offer-title">
       <div className="offer__box">
         <div className="offer__content">
           <span className="eyebrow offer__eyebrow">Nexora Launch Special</span>

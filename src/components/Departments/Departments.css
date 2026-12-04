@@ -33,6 +33,12 @@
   color: var(--color-purple);
 }
 
+.section-aside--grey {
+  color: var(--color-muted);
+  text-align: right;
+  margin-left: auto;
+}
+
 /* ── Bento grid ──────────────────────────────────── */
 .departments {
   padding-bottom: var(--section-gap);

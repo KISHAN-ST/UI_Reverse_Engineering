@@ -12,11 +12,14 @@ export function FeaturedProducts() {
   const items = featuredCollections[filter].map(productById).filter((p): p is Product => Boolean(p))
 
   return (
-    <section className="featured container" aria-labelledby="featured-title">
+    <section className="featured container container--bleed" aria-labelledby="featured-title">
       <div className="section-head">
-        <h2 id="featured-title" className="section-title featured__title">
-          What people are <em>actually</em> buying
-        </h2>
+        <div>
+          <span className="eyebrow">The Edit</span>
+          <h2 id="featured-title" className="section-title featured__title">
+            What people are <em>actually</em> buying
+          </h2>
+        </div>
         <LayoutGroup id="featured-filters">
           <div className="filter-pills" role="tablist" aria-label="Filter featured products">
             {featuredFilters.map((f) => (

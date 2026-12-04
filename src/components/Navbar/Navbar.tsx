@@ -23,6 +23,7 @@ export function Navbar() {
   const cartCount = useShopStore(selectCartCount)
   const wishCount = useShopStore((s) => s.wishlist.length)
   const openCart = useUiStore((s) => s.openCart)
+  const navHidden = useUiStore((s) => s.navHidden)
   const shopRef = useRef<HTMLLIElement>(null)
   const searchRef = useRef<HTMLFormElement>(null)
   const listId = useId()
@@ -142,7 +143,11 @@ export function Navbar() {
   )
 
   return (
-    <header className={`navbar ${solid ? 'navbar--solid' : ''}`} data-solid={solid}>
+    <header
+      className={`navbar ${solid ? 'navbar--solid' : ''} ${navHidden && !mobileOpen ? 'navbar--hidden' : ''}`}
+      data-solid={solid}
+      data-hidden={navHidden && !mobileOpen}
+    >
       <nav className="navbar__inner container" aria-label="Primary">
         <div className="navbar__left">
           <Logo />

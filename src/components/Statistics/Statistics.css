@@ -6,6 +6,8 @@
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   margin: 0;
+  /* Top rule across the whole row; the vertical dividers start on it. */
+  border-top: 1px solid var(--color-border);
 }
 
 .stats__item {
@@ -14,7 +16,7 @@
   flex-direction: column-reverse;
   justify-content: flex-end;
   gap: 0.5rem;
-  padding: 0.5rem clamp(1rem, 2.5vw, 2.5rem);
+  padding: clamp(1.5rem, 2.5vw, 2.25rem) clamp(1rem, 2.5vw, 2.5rem) 0.5rem;
 }
 
 .stats__item:first-child {

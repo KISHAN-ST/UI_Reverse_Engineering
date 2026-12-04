@@ -6,7 +6,7 @@ const AREAS = ['a', 'b', 'c', 'd', 'e', 'f']
 
 export function Departments() {
   return (
-    <section className="departments container" id="departments" aria-labelledby="departments-title">
+    <section className="departments container container--bleed" id="departments" aria-labelledby="departments-title">
       <div className="section-head">
         <div>
           <span className="eyebrow">The Departments</span>
@@ -14,7 +14,7 @@ export function Departments() {
             Six aisles. <em>Nothing</em> filler.
           </h2>
         </div>
-        <p className="section-aside section-aside--purple">Pick a department to see every device we stock.</p>
+        <p className="section-aside section-aside--grey">Pick a department to see every device we stock.</p>
       </div>
 
       <div className="dept-grid" data-testid="dept-grid">

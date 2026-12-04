@@ -6,6 +6,7 @@ import { categoryBySlug } from '../../data/categories'
 import { formatPrice } from '../../data/config'
 import { productById, spotlightProductIds } from '../../data/products'
 import type { Product } from '../../types'
+import { useUiStore } from '../../store/useUiStore'
 import { gsap, ScrollTrigger } from '../../utils/gsap'
 import { ProductImage } from '../common/ProductImage'
 import { StockBadge } from '../common/StockBadge'
@@ -18,6 +19,7 @@ import './Spotlight.css'
 export function Spotlight() {
   const pinRef = useRef<HTMLElement>(null)
   const trackRef = useRef<HTMLDivElement>(null)
+  const setNavHidden = useUiStore((s) => s.setNavHidden)
   const items = spotlightProductIds.map(productById).filter((p): p is Product => Boolean(p))
 
   useLayoutEffect(() => {
@@ -28,9 +30,7 @@ export function Spotlight() {
     const distance = () => Math.max(0, track.scrollWidth - window.innerWidth)
 
     const ctx = gsap.context(() => {
-      gsap.to(track, {
-        x: () => -distance(),
-        ease: 'none',
+      const tl = gsap.timeline({
         scrollTrigger: {
           trigger: pin,
           start: 'top top',
@@ -39,8 +39,13 @@ export function Spotlight() {
           scrub: 1,
           invalidateOnRefresh: true,
           anticipatePin: 1,
+          // Hide the navbar for as long as the horizontal scroll is pinned.
+          onToggle: (self) => setNavHidden(self.isActive),
         },
       })
+      tl.to(track, { x: () => -distance(), ease: 'none' }, 0)
+      // Purple progress lines (top and bottom) fill left → right with the scroll.
+      tl.fromTo('.spotlight__progress-fill', { scaleX: 0 }, { scaleX: 1, ease: 'none' }, 0)
     }, pin)
 
     // Re-measure once images and web fonts have loaded (track width can change).
@@ -54,12 +59,19 @@ export function Spotlight() {
       window.removeEventListener('load', refresh)
       imgs.forEach((img) => img.removeEventListener('load', refresh))
       ctx.revert()
+      setNavHidden(false)
     }
-  }, [])
+  }, [setNavHidden])
 
   return (
     <div className="spotlight-wrap">
       <section ref={pinRef} className="spotlight" aria-labelledby="spotlight-title" data-testid="spotlight">
+        <div className="spotlight__progress spotlight__progress--top" aria-hidden="true">
+          <span className="spotlight__progress-fill" data-testid="spotlight-progress" />
+        </div>
+        <div className="spotlight__progress spotlight__progress--bottom" aria-hidden="true">
+          <span className="spotlight__progress-fill" />
+        </div>
         <div ref={trackRef} className="spotlight__track" data-testid="spotlight-track">
           <div className="spotlight__intro" data-testid="spotlight-intro">
             <div>
