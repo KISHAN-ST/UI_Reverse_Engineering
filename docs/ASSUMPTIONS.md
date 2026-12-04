@@ -149,3 +149,8 @@ These are minimal, reversible decisions made where the written spec left gaps. E
 - **Departments bento:** cards use product photos with a dark scrim and white text. Smartwatches and Tablets use hotlinked Unsplash photos; where those are blocked (the claude.ai preview), those two cards keep their pastel gradient.
 - **Offers:** the "Special offer" tag uses a tag icon and sits top-left; "Copy code" is a purple button aligned right.
 - **Shop menu:** "View all devices" was removed; cover titles scale to fit the cover.
+- **Struck-through "was" prices:** every product shows a small struck-through list price above the bold selling price. These are DEMONSTRATION values (8–18% above the selling price, generated in `data/products.ts`), not observed MRPs.
+- **Why nexora + stats:** the statement now sits on the same 4-column grid as the stats row (label in column 1, text from column 2), and the stats row has rules above and below.
+- **Spotlight:** the title and copy form a fixed header while the square cards, now sized to fill the remaining height, slide underneath.
+- **Departments:** names are left-aligned with an uppercase "6 DEVICES" count above.
+- **Footer:** the bottom row reads "© 2026 Nexora Technologies Pvt Ltd" on the left, with a small grey "Back to top ↑" link on the right in place of the round button. "Nexora Technologies Pvt Ltd" is the fictional brand's company name.

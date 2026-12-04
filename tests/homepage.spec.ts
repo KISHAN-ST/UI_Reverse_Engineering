@@ -242,19 +242,21 @@ test('shop menu: six departments, clicking one shows its cover image, Shop all o
   await expect(page.getByTestId('catalogue-grid').getByTestId('product-card')).toHaveCount(2)
 })
 
-test('spotlight pins, moves the intro out horizontally and releases', async ({ page }) => {
+test('spotlight pins, slides the cards under a fixed header and releases', async ({ page }) => {
   const section = page.getByTestId('spotlight')
   const top = await section.evaluate((el) => el.getBoundingClientRect().top + window.scrollY)
   await page.evaluate((y) => window.scrollTo(0, y + 10), top)
   await page.waitForTimeout(1200)
-  const introStart = (await page.getByTestId('spotlight-intro').boundingBox())!
-  expect(introStart.x).toBeGreaterThanOrEqual(0)
+  const firstStart = (await page.getByTestId('spotlight-card').first().boundingBox())!
+  expect(firstStart.x).toBeGreaterThanOrEqual(0)
 
   await page.evaluate((y) => window.scrollTo(0, y + 1600), top)
   await page.waitForTimeout(1600)
   expect(await section.evaluate((el) => Math.round(el.getBoundingClientRect().top))).toBeCloseTo(0, 0) // pinned
-  const introMid = (await page.getByTestId('spotlight-intro').boundingBox())!
-  expect(introMid.x + introMid.width).toBeLessThan(0) // intro has left the viewport
+  const firstMid = (await page.getByTestId('spotlight-card').first().boundingBox())!
+  expect(firstMid.x).toBeLessThan(firstStart.x - 200) // cards have travelled left
+  const head = (await page.getByTestId('spotlight-intro').boundingBox())!
+  expect(head.x).toBeGreaterThanOrEqual(0) // header stays in place
   await expect(page.locator('header.navbar')).toHaveAttribute('data-hidden', 'true') // navbar out of the way
   const fill = await page.getByTestId('spotlight-progress').evaluate((el) => el.getBoundingClientRect().width)
   expect(fill).toBeGreaterThan(50) // purple progress line has advanced

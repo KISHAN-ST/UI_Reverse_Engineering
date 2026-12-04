@@ -77,8 +77,12 @@ export function ProductCard({ product }: { product: Product }) {
         </h3>
         <div className="product-card__foot">
           <p className="product-card__price">
+            {product.originalPrice ? (
+              <s className="tabular" aria-label={`Was ${formatPrice(product.originalPrice)}`}>
+                {formatPrice(product.originalPrice)}
+              </s>
+            ) : null}
             <span className="tabular">{formatPrice(product.price)}</span>
-            {product.originalPrice ? <s className="tabular">{formatPrice(product.originalPrice)}</s> : null}
           </p>
           <button
             type="button"

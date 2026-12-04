@@ -1,4 +1,4 @@
-import { ArrowDown, Mail, MapPin, Phone } from 'lucide-react'
+import { ArrowUp, Mail, MapPin, Phone } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { categories } from '../../data/categories'
 import { useUiStore } from '../../store/useUiStore'
@@ -103,14 +103,17 @@ export function Footer() {
           <p className="footer__wordmark" aria-hidden="true">
             nexora
           </p>
+        </div>
+
+        <div className="footer__legal">
+          <p>© 2026 Nexora Technologies Pvt Ltd</p>
           <button
             type="button"
-            className="footer__top-btn"
-            aria-label="Back to top"
+            className="footer__totop"
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
             data-testid="footer-top"
           >
-            <ArrowDown size={18} />
+            Back to top <ArrowUp size={14} aria-hidden="true" />
           </button>
         </div>
       </div>

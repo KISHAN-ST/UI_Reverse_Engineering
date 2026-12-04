@@ -72,63 +72,62 @@ export function Spotlight() {
         <div className="spotlight__progress spotlight__progress--bottom" aria-hidden="true">
           <span className="spotlight__progress-fill" />
         </div>
-        <div ref={trackRef} className="spotlight__track" data-testid="spotlight-track">
-          <div className="spotlight__intro" data-testid="spotlight-intro">
-            <div>
-              <span className="eyebrow">Spotlight</span>
-              <h2 id="spotlight-title" className="spotlight__title">
-                Built to be <em>held.</em>
-              </h2>
-            </div>
-            <p className="spotlight__copy">
-              The devices our team reaches for first.
-              <br />
-              Scroll to move through them- each
-              <br />
-              opens with full specs and live stock.
-            </p>
+        {/* Header stays put while the cards travel underneath (team request: cleaner layout). */}
+        <header className="spotlight__head" data-testid="spotlight-intro">
+          <div>
+            <span className="eyebrow">Spotlight</span>
+            <h2 id="spotlight-title" className="spotlight__title">
+              Built to be <em>held.</em>
+            </h2>
           </div>
-
-          {items.map((p, i) => {
-            const cat = categoryBySlug(p.category)
-            return (
-              <Link
-                key={p.id}
-                to={`/product/${p.id}`}
-                className="spot-card"
-                style={{ '--accent': cat?.accent } as React.CSSProperties}
-                data-testid="spotlight-card"
-              >
-                <div className="spot-card__top">
-                  <span className="tabular">{String(i + 1).padStart(2, '0')}</span>
-                  <span>{cat?.name}</span>
-                </div>
-                <div className="spot-card__media">
-                  <ProductImage
-                    src={spotlightImages[p.id] ?? productImages[p.id]}
-                    alt={p.name}
-                    kind={p.kind}
-                    finish={p.finish}
-                    accent={cat?.accent}
-                    className="spot-card__img"
-                  />
-                </div>
-                <div className="spot-card__info">
-                  <div>
-                    <small>{p.brand}</small>
-                    <h3>{p.name}</h3>
-                    <div className="spot-card__row">
-                      <span className="tabular">{formatPrice(p.price)}</span>
-                      <StockBadge stock={p.stock} tone="dark" />
-                    </div>
+          <p className="spotlight__copy">
+            The devices our team reaches for first. Scroll to move through them: each opens with full specs and live
+            stock.
+          </p>
+        </header>
+        <div className="spotlight__viewport">
+          <div ref={trackRef} className="spotlight__track" data-testid="spotlight-track">
+            {items.map((p, i) => {
+              const cat = categoryBySlug(p.category)
+              return (
+                <Link
+                  key={p.id}
+                  to={`/product/${p.id}`}
+                  className="spot-card"
+                  style={{ '--accent': cat?.accent } as React.CSSProperties}
+                  data-testid="spotlight-card"
+                >
+                  <div className="spot-card__top">
+                    <span className="tabular">{String(i + 1).padStart(2, '0')}</span>
+                    <span>{cat?.name}</span>
                   </div>
-                  <span className="spot-card__arrow" aria-hidden="true">
-                    <ArrowUpRight size={20} />
-                  </span>
-                </div>
-              </Link>
-            )
-          })}
+                  <div className="spot-card__media">
+                    <ProductImage
+                      src={spotlightImages[p.id] ?? productImages[p.id]}
+                      alt={p.name}
+                      kind={p.kind}
+                      finish={p.finish}
+                      accent={cat?.accent}
+                      className="spot-card__img"
+                    />
+                  </div>
+                  <div className="spot-card__info">
+                    <div>
+                      <small>{p.brand}</small>
+                      <h3>{p.name}</h3>
+                      <div className="spot-card__row">
+                        <span className="tabular">{formatPrice(p.price)}</span>
+                        <StockBadge stock={p.stock} tone="dark" />
+                      </div>
+                    </div>
+                    <span className="spot-card__arrow" aria-hidden="true">
+                      <ArrowUpRight size={20} />
+                    </span>
+                  </div>
+                </Link>
+              )
+            })}
+          </div>
         </div>
       </section>
     </div>

@@ -111,41 +111,36 @@
   user-select: none;
 }
 
-.footer__top-btn {
-  position: absolute;
-  left: 50%;
-  bottom: 0.75rem;
-  translate: -50% 0;
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background: #1e1e1e;
+.footer__legal {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.1rem 0 1.4rem;
+  border-top: 1px solid #222;
+  font-size: 0.8rem;
+  color: #8a8a8a;
+}
+
+.footer__totop {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.8rem;
+  color: #8a8a8a;
+  transition: color var(--dur-base);
+}
+
+.footer__totop:hover {
   color: var(--color-white);
-  border: 1px solid #2c2c2c;
-  animation: footer-bob 2.4s var(--ease-in-out) infinite;
-  transition: background var(--dur-base);
 }
 
-.footer__top-btn:hover {
-  background: var(--color-purple);
-  animation-play-state: paused;
-}
-
-.footer__top-btn svg {
+.footer__totop svg {
   transition: transform var(--dur-base) var(--ease-out);
 }
 
-/* Points down at rest (as observed); flips up on hover to show it returns to the top. */
-.footer__top-btn:hover svg {
-  transform: rotate(180deg);
-}
-
-@keyframes footer-bob {
-  50% {
-    transform: translateY(4px);
-  }
+.footer__totop:hover svg {
+  transform: translateY(-2px);
 }
 
 @media (max-width: 900px) {

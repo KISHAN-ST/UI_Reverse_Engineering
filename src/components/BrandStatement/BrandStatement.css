@@ -28,11 +28,18 @@
 /* Desktop: keep the observed line breaks. Smaller screens: wrap naturally. */
 /* Label sits to the left of the paragraph on wide screens. */
 @media (min-width: 1280px) {
+  /* Same 4-column rhythm as the stats row below: label in column 1,
+     statement starting on the second column's divider line. */
   .statement {
-    grid-template-columns: 13rem minmax(0, 1fr);
-    gap: 2.5rem;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: 0;
     /* Label sits on the same line as "We carry…" (team request). */
     align-items: first baseline;
+  }
+  .statement__text {
+    grid-column: 2 / -1;
+    padding-left: clamp(1rem, 2.5vw, 2.5rem);
+    max-width: none;
   }
   .statement__line {
     display: block;

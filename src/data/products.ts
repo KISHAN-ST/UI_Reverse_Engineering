@@ -11,7 +11,7 @@ import { pcParts } from './pcParts'
  * `stock` is simulated inventory. `specs` are demonstration spec sheets for every product.
  * No original (strikethrough) prices were observed, so none are set.
  */
-export const products: Product[] = [
+const catalogue: Product[] = [
   // ── Smartphones (6) ─────────────────────────────────────────────
   {
     id: 'samsung-galaxy-z-fold-6',
@@ -508,6 +508,23 @@ export const products: Product[] = [
 /** Catalogue products plus PC Builder parts (so parts can live in the cart). */
 export const productById = (id: string | undefined) =>
   products.find((p) => p.id === id) ?? pcParts.find((p) => p.id === id)
+
+/**
+ * DEMONSTRATION list prices for the struck-through "was" price (team request).
+ * Each is 8–18% above the selling price, varied per product and rounded to a
+ * retail-looking figure. These are sample values, not observed MRPs.
+ */
+const demoListPrice = (p: Product) => {
+  const seed = [...p.id].reduce((n, c) => n + c.charCodeAt(0), 0)
+  const markup = 0.08 + (seed % 11) / 100
+  const rounded = Math.ceil((p.price * (1 + markup)) / 100) * 100
+  return p.price % 100 === 99 ? rounded - 1 : rounded
+}
+
+export const products: Product[] = catalogue.map((p) => ({
+  ...p,
+  originalPrice: p.originalPrice ?? demoListPrice(p),
+}))
 
 export const productsByCategory = (slug: CategorySlug) => products.filter((p) => p.category === slug)
 

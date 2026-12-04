@@ -56,7 +56,7 @@ export interface Product {
   /** Placeholder finish colour used by the illustration. */
   finish: string
   price: number
-  /** Only set when an observed original price exists. Never invented. */
+  /** Struck-through "was" price. Currently a DEMONSTRATION value (see data/products.ts and docs/ASSUMPTIONS.md). */
   originalPrice?: number
   rating: number
   reviews: number

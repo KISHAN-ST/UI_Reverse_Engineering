@@ -1,125 +1,118 @@
-import { AnimatePresence, motion } from "framer-motion";
-import { ChevronDown, Handbag, Heart, Menu, Search, X } from "lucide-react";
-import { useEffect, useId, useRef, useState } from "react";
-import ScrollProgress from "./ScrollProgress";
-import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
-import { categories } from "../../data/categories";
-import { NAV_SOLID_THRESHOLD, formatPrice } from "../../data/config";
-import { searchProducts } from "../../data/products";
-import { selectCartCount, useShopStore } from "../../store/useShopStore";
-import { useAuthStore } from "../../store/useAuthStore";
-import { useUiStore } from "../../store/useUiStore";
-import { Logo } from "../common/Logo";
-import { ShopMenu } from "./ShopMenu";
-import "./Navbar.css";
+import { AnimatePresence, motion } from 'framer-motion'
+import { ChevronDown, Handbag, Heart, Menu, Search, X } from 'lucide-react'
+import { useEffect, useId, useRef, useState } from 'react'
+import ScrollProgress from './ScrollProgress'
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
+import { categories } from '../../data/categories'
+import { NAV_SOLID_THRESHOLD, formatPrice } from '../../data/config'
+import { searchProducts } from '../../data/products'
+import { selectCartCount, useShopStore } from '../../store/useShopStore'
+import { useAuthStore } from '../../store/useAuthStore'
+import { useUiStore } from '../../store/useUiStore'
+import { Logo } from '../common/Logo'
+import { ShopMenu } from './ShopMenu'
+import './Navbar.css'
 
 export function Navbar() {
-  const { pathname } = useLocation();
-  const navigate = useNavigate();
-  const isHome = pathname === "/";
-  const [scrolled, setScrolled] = useState(false);
-  const [shopOpen, setShopOpen] = useState(false);
-  const [mobileOpen, setMobileOpen] = useState(false);
-  const [query, setQuery] = useState("");
-  const [searchFocused, setSearchFocused] = useState(false);
-  const cartCount = useShopStore(selectCartCount);
-  const wishCount = useShopStore((s) => s.wishlist.length);
-  const openCart = useUiStore((s) => s.openCart);
-  const navHidden = useUiStore((s) => s.navHidden);
-  const user = useAuthStore((s) => s.user);
-  const shopRef = useRef<HTMLLIElement>(null);
-  const searchRef = useRef<HTMLFormElement>(null);
-  const listId = useId();
+  const { pathname } = useLocation()
+  const navigate = useNavigate()
+  const isHome = pathname === '/'
+  const [scrolled, setScrolled] = useState(false)
+  const [shopOpen, setShopOpen] = useState(false)
+  const [mobileOpen, setMobileOpen] = useState(false)
+  const [query, setQuery] = useState('')
+  const [searchFocused, setSearchFocused] = useState(false)
+  const cartCount = useShopStore(selectCartCount)
+  const wishCount = useShopStore((s) => s.wishlist.length)
+  const openCart = useUiStore((s) => s.openCart)
+  const navHidden = useUiStore((s) => s.navHidden)
+  const user = useAuthStore((s) => s.user)
+  const shopRef = useRef<HTMLLIElement>(null)
+  const searchRef = useRef<HTMLFormElement>(null)
+  const listId = useId()
 
   // Off the homepage the navbar tucks away once you scroll, and a purple
   // reading-progress line takes its place (team request).
-  const [pastTop, setPastTop] = useState(false);
-  const hideForRead = !isHome && pastTop;
+  const [pastTop, setPastTop] = useState(false)
+  const hideForRead = !isHome && pastTop
 
   useEffect(() => {
     const onScroll = () => {
-      setScrolled(window.scrollY > NAV_SOLID_THRESHOLD);
-      setPastTop(window.scrollY > 80);
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+      setScrolled(window.scrollY > NAV_SOLID_THRESHOLD)
+      setPastTop(window.scrollY > 80)
+    }
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
 
   // Close menus on route change (state adjusted during render, not in an effect).
-  const [lastPath, setLastPath] = useState(pathname);
+  const [lastPath, setLastPath] = useState(pathname)
   if (lastPath !== pathname) {
-    setLastPath(pathname);
-    setShopOpen(false);
-    setMobileOpen(false);
-    setSearchFocused(false);
+    setLastPath(pathname)
+    setShopOpen(false)
+    setMobileOpen(false)
+    setSearchFocused(false)
   }
 
   useEffect(() => {
     const onDown = (e: PointerEvent) => {
-      if (shopRef.current && !shopRef.current.contains(e.target as Node))
-        setShopOpen(false);
-      if (searchRef.current && !searchRef.current.contains(e.target as Node))
-        setSearchFocused(false);
-    };
+      if (shopRef.current && !shopRef.current.contains(e.target as Node)) setShopOpen(false)
+      if (searchRef.current && !searchRef.current.contains(e.target as Node)) setSearchFocused(false)
+    }
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        setShopOpen(false);
-        setSearchFocused(false);
-        setMobileOpen(false);
+      if (e.key === 'Escape') {
+        setShopOpen(false)
+        setSearchFocused(false)
+        setMobileOpen(false)
       }
-    };
-    document.addEventListener("pointerdown", onDown);
-    document.addEventListener("keydown", onKey);
+    }
+    document.addEventListener('pointerdown', onDown)
+    document.addEventListener('keydown', onKey)
     return () => {
-      document.removeEventListener("pointerdown", onDown);
-      document.removeEventListener("keydown", onKey);
-    };
-  }, []);
+      document.removeEventListener('pointerdown', onDown)
+      document.removeEventListener('keydown', onKey)
+    }
+  }, [])
 
   useEffect(() => {
-    document.body.style.overflow = mobileOpen ? "hidden" : "";
+    document.body.style.overflow = mobileOpen ? 'hidden' : ''
     return () => {
-      document.body.style.overflow = "";
-    };
-  }, [mobileOpen]);
+      document.body.style.overflow = ''
+    }
+  }, [mobileOpen])
 
-  const solid = !isHome || scrolled || mobileOpen;
-  const results = searchProducts(query).slice(0, 6);
-  const showResults = searchFocused && query.trim().length > 0;
+  const solid = !isHome || scrolled || mobileOpen
+  const results = searchProducts(query).slice(0, 6)
+  const showResults = searchFocused && query.trim().length > 0
 
   const submitSearch = (e: React.FormEvent) => {
-    e.preventDefault();
-    const q = query.trim();
-    if (!q) return;
-    setSearchFocused(false);
-    navigate(`/shop?q=${encodeURIComponent(q)}`);
-  };
+    e.preventDefault()
+    const q = query.trim()
+    if (!q) return
+    setSearchFocused(false)
+    navigate(`/shop?q=${encodeURIComponent(q)}`)
+  }
 
-  const searchForm = (variant: "desktop" | "mobile") => (
+  const searchForm = (variant: 'desktop' | 'mobile') => (
     <form
-      ref={variant === "desktop" ? searchRef : undefined}
+      ref={variant === 'desktop' ? searchRef : undefined}
       className={`nav-search nav-search--${variant}`}
       role="search"
       onSubmit={submitSearch}
     >
-      <Search
-        className="nav-search__icon"
-        size={17}
-        strokeWidth={2}
-        aria-hidden="true"
-      />
+      <Search className="nav-search__icon" size={17} strokeWidth={2} aria-hidden="true" />
       <input
         type="search"
         placeholder="Search devices"
         aria-label="Search products"
-        aria-controls={variant === "desktop" ? listId : undefined}
-        aria-expanded={variant === "desktop" ? showResults : undefined}
+        aria-controls={variant === 'desktop' ? listId : undefined}
+        aria-expanded={variant === 'desktop' ? showResults : undefined}
         value={query}
         onChange={(e) => setQuery(e.target.value)}
         onFocus={() => setSearchFocused(true)}
       />
-      {variant === "desktop" ? (
+      {variant === 'desktop' ? (
         <AnimatePresence>
           {showResults ? (
             <motion.div
@@ -134,10 +127,7 @@ export function Navbar() {
                 <ul>
                   {results.map((p) => (
                     <li key={p.id}>
-                      <Link
-                        to={`/product/${p.id}`}
-                        onClick={() => setQuery("")}
-                      >
+                      <Link to={`/product/${p.id}`} onClick={() => setQuery('')}>
                         <span>
                           <small>{p.brand}</small>
                           {p.name}
@@ -148,31 +138,26 @@ export function Navbar() {
                   ))}
                 </ul>
               ) : (
-                <p className="nav-search__empty">
-                  No devices match “{query.trim()}”.
-                </p>
+                <p className="nav-search__empty">No devices match “{query.trim()}”.</p>
               )}
             </motion.div>
           ) : null}
         </AnimatePresence>
       ) : null}
     </form>
-  );
+  )
 
-  const hidden = (navHidden || hideForRead) && !mobileOpen;
+  const hidden = (navHidden || hideForRead) && !mobileOpen
 
   return (
     <>
       {!isHome ? <ScrollProgress visible={hidden} /> : null}
       <header
-        className={`navbar ${solid ? "navbar--solid" : ""} ${hidden ? "navbar--hidden" : ""}`}
+        className={`navbar ${solid ? 'navbar--solid' : ''} ${hidden ? 'navbar--hidden' : ''}`}
         data-solid={solid}
         data-hidden={hidden}
       >
-        <nav
-          className="navbar__inner container container--wide"
-          aria-label="Primary"
-        >
+        <nav className="navbar__inner container container--wide" aria-label="Primary">
           <div className="navbar__left">
             <Logo />
             <ul className="navbar__links">
@@ -185,14 +170,12 @@ export function Navbar() {
                   onClick={() => setShopOpen((o) => !o)}
                 >
                   Shop
-                  <ChevronDown
-                    size={16}
-                    className={`navbar__chev ${shopOpen ? "is-open" : ""}`}
-                    aria-hidden="true"
-                  />
+                  <ChevronDown size={16} className={`navbar__chev ${shopOpen ? 'is-open' : ''}`} aria-hidden="true" />
                 </button>
                 <AnimatePresence>
-                  {shopOpen ? <ShopMenu /> : null}
+                  {shopOpen ? (
+                    <ShopMenu />
+                  ) : null}
                 </AnimatePresence>
               </li>
               <li>
@@ -214,25 +197,12 @@ export function Navbar() {
           </div>
 
           <div className="navbar__right">
-            {searchForm("desktop")}
-            <Link
-              to="/wishlist"
-              className="navbar__icon"
-              aria-label={`Wishlist, ${wishCount} items`}
-            >
+            {searchForm('desktop')}
+            <Link to="/wishlist" className="navbar__icon" aria-label={`Wishlist, ${wishCount} items`}>
               <Heart size={21} strokeWidth={1.8} />
-              {wishCount > 0 ? (
-                <span className="navbar__badge navbar__badge--soft">
-                  {wishCount}
-                </span>
-              ) : null}
+              {wishCount > 0 ? <span className="navbar__badge navbar__badge--soft">{wishCount}</span> : null}
             </Link>
-            <button
-              type="button"
-              className="navbar__icon"
-              aria-label={`Cart, ${cartCount} items`}
-              onClick={openCart}
-            >
+            <button type="button" className="navbar__icon" aria-label={`Cart, ${cartCount} items`} onClick={openCart}>
               <Handbag size={21} strokeWidth={1.8} />
               <AnimatePresence>
                 {cartCount > 0 ? (
@@ -241,24 +211,20 @@ export function Navbar() {
                     className="navbar__badge"
                     initial={{ scale: 0.4 }}
                     animate={{ scale: 1 }}
-                    transition={{ type: "spring", stiffness: 600, damping: 18 }}
+                    transition={{ type: 'spring', stiffness: 600, damping: 18 }}
                   >
                     {cartCount}
                   </motion.span>
                 ) : null}
               </AnimatePresence>
             </button>
-            <Link
-              to="/signin"
-              className="navbar__signin"
-              data-testid="nav-account"
-            >
-              {user ? `Hi, ${user.name}` : "Sign in"}
+            <Link to="/signin" className="navbar__signin" data-testid="nav-account">
+              {user ? `Hi, ${user.name}` : 'Sign in'}
             </Link>
             <button
               type="button"
               className="navbar__icon navbar__burger"
-              aria-label={mobileOpen ? "Close menu" : "Open menu"}
+              aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
               aria-expanded={mobileOpen}
               onClick={() => setMobileOpen((o) => !o)}
             >
@@ -277,14 +243,13 @@ export function Navbar() {
               transition={{ duration: 0.25 }}
             >
               <div className="container">
-                {searchForm("mobile")}
+                {searchForm('mobile')}
                 <p className="mobile-menu__label">Shop</p>
                 <ul className="mobile-menu__cats">
                   {categories.map((c) => (
                     <li key={c.slug}>
                       <Link to={`/shop/${c.slug}`}>
-                        <span className="shop-menu__num">{c.number}</span>{" "}
-                        {c.name}
+                        <span className="shop-menu__num">{c.number}</span> {c.name}
                       </Link>
                     </li>
                   ))}
@@ -303,11 +268,8 @@ export function Navbar() {
                     <Link to="/wishlist">Wishlist ({wishCount})</Link>
                   </li>
                 </ul>
-                <Link
-                  to="/signin"
-                  className="navbar__signin mobile-menu__signin"
-                >
-                  {user ? `Hi, ${user.name}` : "Sign in"}
+                <Link to="/signin" className="navbar__signin mobile-menu__signin">
+                  {user ? `Hi, ${user.name}` : 'Sign in'}
                 </Link>
               </div>
             </motion.div>
@@ -315,5 +277,5 @@ export function Navbar() {
         </AnimatePresence>
       </header>
     </>
-  );
+  )
 }
