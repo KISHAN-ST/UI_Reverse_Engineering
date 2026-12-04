@@ -9,8 +9,8 @@ import { HomePage } from './pages/HomePage'
 import { NotFoundPage } from './pages/NotFoundPage'
 import { OffersPage } from './pages/OffersPage'
 import { PcBuilderPage } from './pages/PcBuilderPage'
-import { PlaceholderPage } from './pages/PlaceholderPage'
 import { ProductPage } from './pages/ProductPage'
+import { SignInPage } from './pages/SignInPage'
 import { InfoPage } from './pages/InfoPage'
 import { WishlistPage } from './pages/WishlistPage'
 
@@ -45,16 +45,7 @@ export default function App() {
           <Route path="/shop/:category" element={<CataloguePage />} />
           <Route path="/product/:id" element={<ProductPage />} />
           <Route path="/wishlist" element={<WishlistPage />} />
-          <Route
-            path="/signin"
-            element={
-              <PlaceholderPage
-                eyebrow="Sign in"
-                title="Accounts are coming soon"
-                body="The sign-in screen has not been specified yet. Your bag and wishlist are saved on this device in the meantime."
-              />
-            }
-          />
+          <Route path="/signin" element={<SignInPage />} />
           <Route path="/pc-builder" element={<PcBuilderPage />} />
           <Route path="/offers" element={<OffersPage />} />
           <Route path="/info/:page" element={<InfoPage />} />

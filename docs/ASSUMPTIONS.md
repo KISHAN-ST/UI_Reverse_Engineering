@@ -42,7 +42,8 @@ These are minimal, reversible decisions made where the written spec left gaps. E
 
 ## Routes without a spec
 
-- **Sign in** uses a minimal, clearly labelled placeholder screen.
+- **Sign in (team spec, 4 Dec):** a centred card with the logo, "Welcome back", "Sign in to your nexora account", an email field, a password field (with a show/hide toggle) and a Sign in button, plus "Forgot password?" and "Create an account" links.
+  - There's **no account backend**: the form validates in the browser only. On submit it says plainly that accounts aren't live, and nothing is sent or stored (the password field is cleared).
 - **PC Builder (team spec, 4 Dec):** "—— CUSTOM PC" eyebrow and the heading "Build your PC". The page has three columns:
   - **Left:** the eight component categories (Processor, Motherboard, Memory, Graphics card, Cooler, Power supply, Case, Storage), each showing its current pick.
   - **Middle:** four rectangular option cards for the active category. Each card has the brand in purple top-left, the model name, a spec line, the price bold at bottom-left and "N left" at bottom-right. Picking a part selects it and moves on to the next empty category.
