@@ -100,8 +100,9 @@
 .hero__em {
   font-family: var(--font-italic);
   font-style: italic;
-  font-weight: var(--weight-medium);
-  letter-spacing: -0.04em;
+  /* Thin italic against the heavy upright words (team request). */
+  font-weight: 250;
+  letter-spacing: -0.03em;
 }
 
 .hero__desc {

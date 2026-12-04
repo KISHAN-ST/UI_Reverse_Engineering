@@ -43,7 +43,7 @@
   width: 52px;
   height: 52px;
   border-radius: 14px;
-  background: var(--color-black);
+  background: var(--color-purple);
   color: var(--color-white);
   font-size: 1.5rem;
   font-weight: var(--weight-bold);
@@ -147,9 +147,9 @@
   height: 54px;
   margin-top: 1.6rem;
   border-radius: var(--radius-pill);
-  /* Light purple with deep-purple text for contrast (team request). */
-  background: #c9b6fc;
-  color: var(--color-dark-purple);
+  /* Brand purple with white text (team request). */
+  background: var(--color-purple);
+  color: var(--color-white);
   font-size: 1rem;
   font-weight: var(--weight-bold);
   box-shadow: 0 14px 30px -16px rgba(139, 92, 246, 0.7);
@@ -157,7 +157,7 @@
 }
 
 .signin__submit:hover {
-  background: #b9a2fb;
+  background: #7c3aed;
   transform: translateY(-1px);
 }
 
@@ -181,16 +181,21 @@
 }
 
 .signin__demo {
-  display: grid;
-  gap: 0.15rem;
+  /* Label and credentials on one line, in grey (team request). */
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  gap: 0.2rem 0.5rem;
   width: 100%;
+  white-space: nowrap;
   margin-top: 1rem;
   padding: 0.8rem 1rem;
   border-radius: var(--radius-sm);
   border: 1.5px dashed #c9b6fc;
   background: #f8f4ff;
-  color: var(--color-dark-purple);
-  font-size: 0.85rem;
+  color: var(--color-muted);
+  font-size: 0.8rem;
   text-align: center;
   transition: background var(--dur-fast), border-color var(--dur-fast);
 }
@@ -201,11 +206,11 @@
 }
 
 .signin__demo-label {
-  font-size: 0.7rem;
+  font-size: 0.66rem;
   font-weight: var(--weight-bold);
-  letter-spacing: 0.14em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--color-purple);
+  color: var(--color-muted);
 }
 
 .signin__signed {
