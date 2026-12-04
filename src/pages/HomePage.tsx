@@ -1,3 +1,9 @@
+import { Hero } from '../components/Hero/Hero'
+
 export function HomePage() {
-  return <div className="page container">HomePage</div>
+  return (
+    <>
+      <Hero />
+    </>
+  )
 }

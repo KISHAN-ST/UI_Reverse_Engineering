@@ -1,0 +1,136 @@
+import { AnimatePresence, motion } from 'framer-motion'
+import { ArrowRight, MousePointer2 } from 'lucide-react'
+import { useCallback, useRef, useState } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
+import { categories } from '../../data/categories'
+import { usePrefersReducedMotion } from '../../hooks/useReducedMotion'
+import { HeroRing, type HeroRingHandle } from './HeroRing'
+import './Hero.css'
+
+const TOTAL = String(categories.length).padStart(2, '0')
+
+export function Hero() {
+  const [active, setActive] = useState(0)
+  const ringRef = useRef<HeroRingHandle>(null)
+  const navigate = useNavigate()
+  const reduced = usePrefersReducedMotion()
+  const cat = categories[active]
+
+  const openCategory = useCallback((i: number) => navigate(`/shop/${categories[i].slug}`), [navigate])
+
+  const textMotion = reduced
+    ? { initial: { opacity: 0 }, animate: { opacity: 1 }, exit: { opacity: 0 } }
+    : {
+        initial: { opacity: 0, y: 28 },
+        animate: { opacity: 1, y: 0 },
+        exit: { opacity: 0, y: -20 },
+      }
+
+  return (
+    <section
+      className="hero"
+      aria-label="Featured categories"
+      style={{ '--hero-accent': cat.accent } as React.CSSProperties}
+      data-testid="hero"
+    >
+      <div className="hero__bg" aria-hidden="true" />
+      <div className="hero__grid container">
+        <div className="hero__copy" aria-live="polite">
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.div
+              key={cat.slug}
+              className="hero__copy-inner"
+              initial="initial"
+              animate="animate"
+              exit="exit"
+              variants={{ animate: { transition: { staggerChildren: 0.06 } }, exit: { transition: { staggerChildren: 0.03 } } }}
+            >
+              <motion.p className="hero__indicator" variants={textMotion} transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}>
+                <span className="hero__indicator-num tabular" data-testid="hero-index">
+                  {cat.number}
+                  <span className="hero__indicator-total">/{TOTAL}</span>
+                </span>
+                <span className="hero__indicator-line" aria-hidden="true" />
+                <span className="hero__indicator-label" data-testid="hero-label">
+                  {cat.name.toUpperCase()}
+                </span>
+              </motion.p>
+
+              <motion.h1
+                className="hero__heading"
+                variants={textMotion}
+                transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+                data-testid="hero-heading"
+              >
+                {cat.hero.heading.map((seg, i) => (
+                  <span key={i}>
+                    <span className={`${seg.italic ? 'hero__em' : ''} ${seg.bold ? 'hero__strong' : ''}`}>{seg.text}</span>
+                    {seg.lineBreakAfter ? <br /> : null}
+                  </span>
+                ))}
+              </motion.h1>
+
+              <motion.p
+                className="hero__desc"
+                variants={textMotion}
+                transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+                data-testid="hero-desc"
+              >
+                {cat.hero.description}
+              </motion.p>
+
+              <motion.div className="hero__ctas" variants={textMotion} transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}>
+                <Link to={`/shop/${cat.slug}`} className="hero-cta" data-testid="hero-cta">
+                  <span>{cat.hero.cta}</span>
+                  <span className="hero-cta__circle" style={{ background: cat.accent }} data-testid="hero-cta-circle">
+                    <ArrowRight size={18} strokeWidth={2.4} aria-hidden="true" />
+                  </span>
+                </Link>
+                <Link to="/shop" className="hero__browse">
+                  Browse all {categories.length} categories
+                </Link>
+              </motion.div>
+            </motion.div>
+          </AnimatePresence>
+        </div>
+
+        <div className="hero__visual">
+          <HeroRing
+            ref={ringRef}
+            active={active}
+            onActiveChange={setActive}
+            onOpenCategory={openCategory}
+            reducedMotion={reduced}
+          />
+        </div>
+      </div>
+
+      <div className="hero__strip container">
+        <ul className="hero-strip" role="tablist" aria-label="Choose a category">
+          {categories.map((c, i) => (
+            <li key={c.slug} role="presentation">
+              <button
+                type="button"
+                role="tab"
+                aria-selected={i === active}
+                className={`hero-strip__item ${i === active ? 'is-active' : ''}`}
+                style={{ '--item-accent': c.accent } as React.CSSProperties}
+                onClick={() => ringRef.current?.goTo(i)}
+                data-testid={`hero-strip-${c.slug}`}
+              >
+                <span className="hero-strip__num tabular">{c.number}</span>
+                <span className="hero-strip__name">{c.name}</span>
+              </button>
+            </li>
+          ))}
+          <li className="hero-strip__hint" aria-hidden="true">
+            <MousePointer2 size={15} strokeWidth={1.6} />
+            <span>DRAG THE RING</span>
+            <span className="hero-strip__sep" />
+            <span>SCROLL</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+  )
+}

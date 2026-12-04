@@ -33,7 +33,7 @@ export interface Category {
   number: string
   slug: CategorySlug
   name: string
-  /** Hero CTA arrow circle colour (CSS colour or variable). */
+  /** Hero CTA arrow circle colour (hex; mirrors the --cat-* tokens). */
   accent: string
   /** Department card background (temporary, configurable). */
   cardBackground: string

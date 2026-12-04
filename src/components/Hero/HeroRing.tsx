@@ -1,0 +1,244 @@
+import {
+  animate,
+  motion,
+  useMotionValue,
+  useSpring,
+  useTransform,
+  type MotionValue,
+} from 'framer-motion'
+import { useCallback, useEffect, useImperativeHandle, useRef, useState, type Ref } from 'react'
+import { heroImages } from '../../data/assets'
+import { categories } from '../../data/categories'
+import type { Category } from '../../types'
+import { ProductImage } from '../common/ProductImage'
+
+const COUNT = categories.length
+const STEP = 360 / COUNT
+/** Degrees of rotation per pixel dragged. */
+const DRAG_SENSITIVITY = 0.32
+
+const mod = (n: number, m: number) => ((n % m) + m) % m
+
+export interface HeroRingHandle {
+  goTo: (index: number) => void
+}
+
+interface HeroRingProps {
+  active: number
+  onActiveChange: (index: number) => void
+  onOpenCategory: (index: number) => void
+  reducedMotion: boolean
+  ref?: Ref<HeroRingHandle>
+}
+
+/**
+ * A true 3D carousel: each product card is placed with rotateY(i·60°) translateZ(R)
+ * inside a preserve-3d ring, and the whole ring rotates. Dragging writes straight to a
+ * motion value (no React state per pointer move); a spring follows it.
+ */
+export function HeroRing({ active, onActiveChange, onOpenCategory, reducedMotion, ref }: HeroRingProps) {
+  const target = useMotionValue(-active * STEP)
+  const rotation = useSpring(target, reducedMotion ? { stiffness: 1000, damping: 100 } : { stiffness: 110, damping: 20, mass: 0.9 })
+  // Pointer position over the stage, normalised to -1..1, used for the hover parallax.
+  const px = useMotionValue(0)
+  const py = useMotionValue(0)
+  const spx = useSpring(px, { stiffness: 150, damping: 18 })
+  const spy = useSpring(py, { stiffness: 150, damping: 18 })
+  const [hovering, setHovering] = useState(false)
+  const [dragging, setDragging] = useState(false)
+  const drag = useRef<{ x: number; start: number; moved: number; lastX: number; lastT: number; v: number } | null>(null)
+  const stageRef = useRef<HTMLDivElement>(null)
+
+  const snapTo = useCallback(
+    (index: number) => {
+      target.set(-index * STEP)
+      onActiveChange(mod(index, COUNT))
+    },
+    [target, onActiveChange],
+  )
+
+  /** Rotate the shortest way to a category index (0..5). */
+  const goTo = useCallback(
+    (i: number) => {
+      const base = Math.round(-target.get() / STEP)
+      const diff = mod(i - mod(base, COUNT) + COUNT / 2, COUNT) - COUNT / 2
+      snapTo(base + diff)
+    },
+    [target, snapTo],
+  )
+
+  useImperativeHandle(ref, () => ({ goTo }), [goTo])
+
+  // Keep the ring in sync if `active` is changed by something other than the ring.
+  useEffect(() => {
+    const current = mod(Math.round(-target.get() / STEP), COUNT)
+    if (current !== active) goTo(active)
+  }, [active, goTo, target])
+
+  const onPointerDown = (e: React.PointerEvent) => {
+    if (e.button !== 0) return
+    drag.current = { x: e.clientX, start: target.get(), moved: 0, lastX: e.clientX, lastT: performance.now(), v: 0 }
+    ;(e.currentTarget as HTMLElement).setPointerCapture(e.pointerId)
+  }
+
+  const onPointerMove = (e: React.PointerEvent) => {
+    const el = stageRef.current
+    if (el) {
+      const r = el.getBoundingClientRect()
+      px.set(((e.clientX - r.left) / r.width) * 2 - 1)
+      py.set(((e.clientY - r.top) / r.height) * 2 - 1)
+    }
+    const d = drag.current
+    if (!d) return
+    const dx = e.clientX - d.x
+    d.moved = Math.max(d.moved, Math.abs(dx))
+    if (d.moved > 4 && !dragging) setDragging(true)
+    const now = performance.now()
+    const dt = Math.max(1, now - d.lastT)
+    d.v = (e.clientX - d.lastX) / dt
+    d.lastX = e.clientX
+    d.lastT = now
+    target.set(d.start + dx * DRAG_SENSITIVITY)
+  }
+
+  const endDrag = (e: React.PointerEvent) => {
+    const d = drag.current
+    drag.current = null
+    setDragging(false)
+    if (!d) return
+    if ((e.currentTarget as HTMLElement).hasPointerCapture(e.pointerId)) {
+      ;(e.currentTarget as HTMLElement).releasePointerCapture(e.pointerId)
+    }
+    if (d.moved <= 4) {
+      // A click, not a drag: rotate to the clicked card (or open it if already active).
+      const cardEl = (document.elementsFromPoint(e.clientX, e.clientY) as HTMLElement[]).find((n) =>
+        n.dataset?.ringIndex !== undefined,
+      )
+      if (cardEl) {
+        const i = Number(cardEl.dataset.ringIndex)
+        if (i === active) onOpenCategory(i)
+        else goTo(i)
+      }
+      return
+    }
+    // Snap to the nearest card, nudged by flick velocity.
+    const projected = target.get() + d.v * 80 * DRAG_SENSITIVITY
+    snapTo(Math.round(-projected / STEP))
+  }
+
+  const onKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === 'ArrowRight') {
+      e.preventDefault()
+      goTo(mod(active + 1, COUNT))
+    } else if (e.key === 'ArrowLeft') {
+      e.preventDefault()
+      goTo(mod(active - 1, COUNT))
+    } else if (e.key === 'Enter') {
+      onOpenCategory(active)
+    }
+  }
+
+  return (
+    <div
+      ref={stageRef}
+      className={`ring-stage ${dragging ? 'is-dragging' : ''}`}
+      role="group"
+      aria-roledescription="carousel"
+      aria-label="Product categories ring. Drag, or use the left and right arrow keys, to rotate."
+      tabIndex={0}
+      onPointerDown={onPointerDown}
+      onPointerMove={onPointerMove}
+      onPointerUp={endDrag}
+      onPointerCancel={endDrag}
+      onPointerEnter={() => setHovering(true)}
+      onPointerLeave={() => {
+        setHovering(false)
+        animate(px, 0, { duration: 0.6 })
+        animate(py, 0, { duration: 0.6 })
+      }}
+      onKeyDown={onKeyDown}
+      data-testid="hero-ring"
+    >
+      <motion.div className="ring" style={{ rotateY: rotation }} data-testid="hero-ring-track">
+        {categories.map((c, i) => (
+          <RingCard
+            key={c.slug}
+            category={c}
+            index={i}
+            rotation={rotation}
+            px={spx}
+            py={spy}
+            hovering={hovering && !dragging && !reducedMotion}
+            isActive={i === active}
+          />
+        ))}
+      </motion.div>
+    </div>
+  )
+}
+
+interface RingCardProps {
+  category: Category
+  index: number
+  rotation: MotionValue<number>
+  px: MotionValue<number>
+  py: MotionValue<number>
+  hovering: boolean
+  isActive: boolean
+}
+
+function RingCard({ category, index, rotation, px, py, hovering, isActive }: RingCardProps) {
+  // How much this card faces the viewer: 1 = front, 0 = back.
+  const facing = useTransform(rotation, (r) => (Math.cos(((index * STEP + r) * Math.PI) / 180) + 1) / 2)
+  const opacity = useTransform(facing, (f) => 0.25 + 0.75 * Math.pow(f, 1.6))
+  const brightness = useTransform(facing, (f) => `brightness(${0.75 + 0.25 * f})`)
+  // Cursor-responsive parallax, strongest on the front card.
+  const tiltY = useTransform([px, facing] as MotionValue<number>[], ([x, f]: number[]) => x * 9 * f)
+  const tiltX = useTransform([py, facing] as MotionValue<number>[], ([y, f]: number[]) => -y * 7 * f)
+  const shiftX = useTransform([px, facing] as MotionValue<number>[], ([x, f]: number[]) => x * 10 * f)
+  const shiftY = useTransform([py, facing] as MotionValue<number>[], ([y, f]: number[]) => y * 8 * f)
+
+  return (
+    <motion.div
+      className={`ring-card ${isActive ? 'is-active' : ''}`}
+      style={{ '--i': index, opacity, filter: brightness } as unknown as React.CSSProperties}
+      data-ring-index={index}
+      aria-hidden={!isActive}
+    >
+      <motion.div
+        className="ring-card__float"
+        animate={
+          hovering
+            ? { y: [0, -10, 0], rotateZ: [0, -1.4, 1.1, -0.6, 0] }
+            : { y: 0, rotateZ: 0 }
+        }
+        transition={{
+          y: hovering
+            ? { duration: 2.6 + (index % 3) * 0.35, repeat: Infinity, ease: 'easeInOut', delay: index * 0.12 }
+            : { type: 'spring', stiffness: 200, damping: 20 },
+          rotateZ: hovering ? { duration: 0.9, ease: 'easeOut', delay: index * 0.05 } : { duration: 0.3 },
+        }}
+      >
+        <motion.div
+          className="ring-card__inner"
+          style={{ rotateX: tiltX, rotateY: tiltY, x: shiftX, y: shiftY, '--accent': category.accent } as unknown as React.CSSProperties}
+        >
+          <div className="ring-card__glow" aria-hidden="true" />
+          <ProductImage
+            src={heroImages[category.slug]}
+            alt={`${category.name} — featured device`}
+            kind={category.heroKind}
+            finish={category.heroFinish}
+            accent={category.accent}
+            className="ring-card__img"
+            priority={index === 0}
+          />
+          <div className="ring-card__label">
+            <span className="tabular">{category.number}</span>
+            {category.name}
+          </div>
+        </motion.div>
+      </motion.div>
+    </motion.div>
+  )
+}
