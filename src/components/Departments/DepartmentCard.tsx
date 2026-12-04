@@ -1,0 +1,100 @@
+import { motion, useSpring } from 'framer-motion'
+import { useRef } from 'react'
+import { useNavigate } from 'react-router-dom'
+import { departmentImages } from '../../data/assets'
+import { categoryCount } from '../../data/products'
+import type { Category } from '../../types'
+import { CategoryIcon } from '../common/CategoryIcon'
+
+/** Max tilt in degrees when a corner is pressed. */
+const MAX_TILT = 9
+const PRESS_DEPTH = -26
+const NAV_DELAY_MS = 260
+
+export function DepartmentCard({ category, area }: { category: Category; area: string }) {
+  const navigate = useNavigate()
+  const ref = useRef<HTMLAnchorElement>(null)
+  const pressed = useRef(false)
+  const spring = { stiffness: 260, damping: 17, mass: 0.7 }
+  const rotateX = useSpring(0, spring)
+  const rotateY = useSpring(0, spring)
+  const z = useSpring(0, spring)
+  const count = categoryCount(category.slug)
+  const image = departmentImages[category.slug]
+
+  /**
+   * Pointer position relative to the card centre, normalised to -1..1.
+   * rotateY(+θ) pushes the right edge away; rotateX(+θ) pushes the top edge away,
+   * so the pressed corner always tilts back into the screen.
+   */
+  const press = (clientX: number, clientY: number) => {
+    const el = ref.current
+    if (!el) return
+    const r = el.getBoundingClientRect()
+    const nx = ((clientX - r.left) / r.width) * 2 - 1
+    const ny = ((clientY - r.top) / r.height) * 2 - 1
+    rotateY.set(nx * MAX_TILT)
+    rotateX.set(-ny * MAX_TILT)
+    z.set(PRESS_DEPTH)
+    pressed.current = true
+  }
+
+  const release = () => {
+    pressed.current = false
+    rotateX.set(0)
+    rotateY.set(0)
+    z.set(0)
+  }
+
+  return (
+    <motion.a
+      ref={ref}
+      href={`/shop/${category.slug}`}
+      className={`dept-card dept-card--${area}`}
+      style={
+        {
+          gridArea: area,
+          rotateX,
+          rotateY,
+          z,
+          background: category.cardBackground,
+          color: category.cardForeground,
+          '--accent': category.accent,
+        } as unknown as React.CSSProperties
+      }
+      onPointerDown={(e) => press(e.clientX, e.clientY)}
+      onPointerUp={release}
+      onPointerLeave={() => pressed.current && release()}
+      onPointerCancel={release}
+      onKeyDown={(e) => {
+        if (e.key === ' ' || e.key === 'Enter') {
+          const r = ref.current?.getBoundingClientRect()
+          if (r) press(r.left + r.width * 0.75, r.top + r.height * 0.75)
+        }
+      }}
+      onKeyUp={release}
+      onClick={(e) => {
+        e.preventDefault()
+        release()
+        // Let the spring return play before navigating to the department.
+        window.setTimeout(() => navigate(`/shop/${category.slug}`), NAV_DELAY_MS)
+      }}
+      data-testid={`dept-${category.slug}`}
+      aria-label={`${category.name}, ${count} devices`}
+    >
+      {image ? <img className="dept-card__img" src={image} alt="" loading="lazy" /> : null}
+      <div className="dept-card__top">
+        <span className="dept-card__icon">
+          <CategoryIcon slug={category.slug} size={22} strokeWidth={1.7} />
+        </span>
+        <span className="dept-card__num tabular">{category.number}</span>
+      </div>
+      <div className="dept-card__bottom">
+        <span className="dept-card__count">
+          {count} {count === 1 ? 'device' : 'devices'}
+        </span>
+        <span className="dept-card__name">{category.name}</span>
+      </div>
+    </motion.a>
+  )
+}

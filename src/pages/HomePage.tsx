@@ -1,9 +1,23 @@
+import { BenefitsMarquee } from '../components/BenefitsMarquee/BenefitsMarquee'
+import { BrandStatement } from '../components/BrandStatement/BrandStatement'
+import { Departments } from '../components/Departments/Departments'
+import { FeaturedProducts } from '../components/FeaturedProducts/FeaturedProducts'
 import { Hero } from '../components/Hero/Hero'
+import { Statistics } from '../components/Statistics/Statistics'
 
+/**
+ * Phase 1 homepage. Each section is an independent component, so later phases can
+ * insert new sections here without touching existing ones.
+ */
 export function HomePage() {
   return (
     <>
       <Hero />
+      <BenefitsMarquee />
+      <BrandStatement />
+      <Statistics />
+      <Departments />
+      <FeaturedProducts />
     </>
   )
 }

@@ -1,0 +1,28 @@
+.statement {
+  padding-top: clamp(3.5rem, 2rem + 5vw, 7rem);
+  padding-bottom: clamp(3rem, 2rem + 4vw, 6rem);
+}
+
+.statement__text {
+  font-size: var(--fs-statement);
+  font-weight: var(--weight-bold);
+  line-height: 1.12;
+  letter-spacing: var(--tracking-tight);
+  max-width: 24em;
+}
+
+.statement__word {
+  color: var(--color-reveal-start);
+}
+
+.statement__text.is-static .statement__word {
+  color: var(--color-black);
+}
+
+/* Desktop: keep the observed line breaks. Smaller screens: wrap naturally. */
+@media (min-width: 1024px) {
+  .statement__line {
+    display: block;
+    white-space: nowrap;
+  }
+}

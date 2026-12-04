@@ -1,0 +1,168 @@
+/* Shared section heading row (also used by Featured Products). */
+.section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem 3rem;
+  flex-wrap: wrap;
+  margin-bottom: clamp(2rem, 4vw, 3.25rem);
+}
+
+.section-title {
+  margin-top: 1rem;
+  font-size: var(--fs-h2);
+  font-weight: var(--weight-bold);
+  line-height: 1;
+  letter-spacing: var(--tracking-tighter);
+  color: var(--color-black);
+}
+
+.section-title em {
+  font-weight: var(--weight-medium);
+  letter-spacing: -0.04em;
+}
+
+.section-aside {
+  max-width: 28ch;
+  font-size: var(--fs-lead);
+  font-weight: var(--weight-regular);
+  padding-bottom: 0.4rem;
+}
+
+.section-aside--purple {
+  color: var(--color-purple);
+}
+
+/* ── Bento grid ──────────────────────────────────── */
+.departments {
+  padding-bottom: var(--section-gap);
+}
+
+.dept-grid {
+  --row: clamp(200px, 12rem + 6vw, 300px);
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-rows: var(--row) var(--row) var(--row);
+  grid-template-areas:
+    'a a a a a a a b b b b b'
+    'a a a a a a a c c c c c'
+    'd d d d e e e e e f f f';
+  gap: clamp(0.75rem, 1.2vw, 1.25rem);
+  perspective: 1200px;
+}
+
+.dept-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(1.1rem, 2vw, 1.75rem);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  isolation: isolate;
+  transform-style: preserve-3d;
+  will-change: transform;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: box-shadow var(--dur-base) var(--ease-out);
+}
+
+.dept-card:hover {
+  box-shadow: 0 30px 60px -36px rgba(17, 17, 17, 0.45);
+}
+
+.dept-card::after {
+  content: '';
+  position: absolute;
+  inset: auto -20% -40% auto;
+  width: 70%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--accent) 30%, transparent), transparent 70%);
+  z-index: -1;
+  transition: transform 0.8s var(--ease-out);
+}
+
+.dept-card:hover::after {
+  transform: scale(1.15);
+}
+
+.dept-card__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+
+.dept-card__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.dept-card__icon {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(14px) saturate(1.4);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+}
+
+.dept-card__num {
+  font-size: 0.95rem;
+  font-weight: var(--weight-semibold);
+  opacity: 0.7;
+}
+
+.dept-card__bottom {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+}
+
+.dept-card__count {
+  font-size: var(--fs-small);
+  opacity: 0.7;
+}
+
+.dept-card__name {
+  font-size: clamp(1.4rem, 1rem + 1.4vw, 2.25rem);
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking-tight);
+  line-height: 1.1;
+}
+
+.dept-card--a .dept-card__name {
+  font-size: clamp(1.8rem, 1.1rem + 2.4vw, 3.4rem);
+}
+
+@media (max-width: 900px) {
+  .dept-grid {
+    --row: 180px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: calc(var(--row) * 1.4) var(--row) var(--row) var(--row);
+    grid-template-areas:
+      'a a'
+      'b c'
+      'd e'
+      'f f';
+  }
+}
+
+@media (max-width: 480px) {
+  .dept-grid {
+    --row: 150px;
+  }
+  .dept-card__icon {
+    width: 42px;
+    height: 42px;
+  }
+}

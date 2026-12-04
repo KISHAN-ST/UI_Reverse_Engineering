@@ -1,0 +1,172 @@
+.product-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.product-card__media {
+  position: relative;
+  aspect-ratio: 4 / 4.6;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(170deg, #f6f5f3 0%, #eeece9 100%);
+  overflow: hidden;
+}
+
+.product-card__img-link {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+.product-card__img {
+  width: 78%;
+  height: 78%;
+  transition: transform 0.6s var(--ease-out);
+}
+
+.product-card:hover .product-card__img {
+  transform: scale(1.05) translateY(-2%);
+}
+
+.product-card__wish {
+  position: absolute;
+  top: 0.9rem;
+  right: 0.9rem;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--color-black);
+  box-shadow: 0 6px 16px -10px rgba(0, 0, 0, 0.4);
+  transition: color var(--dur-fast), background var(--dur-fast);
+}
+
+.product-card__wish span {
+  display: grid;
+}
+
+.product-card__wish:hover {
+  background: var(--color-white);
+}
+
+.product-card__wish.is-active {
+  color: #e11d48;
+}
+
+.product-card__body {
+  padding: 1rem 0.25rem 0;
+}
+
+.product-card__meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.product-card__brand {
+  font-size: 0.72rem;
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.12em;
+  color: var(--color-muted);
+}
+
+.rating__count {
+  color: var(--color-muted);
+}
+
+.product-card__name {
+  margin: 0.35rem 0 0.6rem;
+  font-size: clamp(1.02rem, 0.95rem + 0.3vw, 1.2rem);
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+}
+
+.product-card__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.product-card__price {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  font-size: 1.05rem;
+  font-weight: var(--weight-bold);
+}
+
+.product-card__price s {
+  font-size: 0.85rem;
+  font-weight: var(--weight-regular);
+  color: var(--color-muted);
+}
+
+/* ── Add button: compact plus → expands to "Add" on card hover → blue on direct hover ── */
+.add-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0;
+  width: 40px;
+  height: 40px;
+  padding: 0 11px;
+  border-radius: var(--radius-pill);
+  background: var(--color-black);
+  color: var(--color-white);
+  overflow: hidden;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition:
+    width 0.42s var(--ease-out),
+    gap 0.42s var(--ease-out),
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.add-btn svg {
+  flex-shrink: 0;
+}
+
+.add-btn__label {
+  font-size: 0.9rem;
+  font-weight: var(--weight-semibold);
+  opacity: 0;
+  transform: translateX(-4px);
+  transition: opacity 0.3s ease, transform 0.42s var(--ease-out);
+}
+
+.product-card:hover .add-btn,
+.product-card:focus-within .add-btn,
+.add-btn.is-added {
+  width: 88px;
+  gap: 0.4rem;
+}
+
+.product-card:hover .add-btn__label,
+.product-card:focus-within .add-btn__label,
+.add-btn.is-added .add-btn__label {
+  opacity: 1;
+  transform: none;
+}
+
+.add-btn:hover,
+.add-btn:focus-visible {
+  background: var(--color-blue);
+  color: var(--color-white);
+}
+
+.add-btn.is-added {
+  width: 104px;
+}
+
+@media (hover: none) {
+  .add-btn {
+    width: 40px;
+  }
+}
