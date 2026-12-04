@@ -1,4 +1,4 @@
-import { AnimatePresence, motion, type MotionValue } from 'framer-motion'
+import { AnimatePresence, motion, useTransform, type MotionValue } from 'framer-motion'
 import type { PcPart, PcSlot } from '../../data/pcParts'
 
 interface PcViewerProps {
@@ -6,6 +6,8 @@ interface PcViewerProps {
   rotateY: MotionValue<number>
   scale: MotionValue<number>
   highlight: PcSlot
+  /** 0 = assembled, 1 = fully "opened up" (exploded view). */
+  explode: MotionValue<number>
 }
 
 const ACCENT = '#8b5cf6'
@@ -16,14 +18,23 @@ function Slot({
   hot,
   children,
   ghost,
+  explode,
+  dx = 0,
+  dy = 0,
 }: {
   on: boolean
   hot: boolean
   children: React.ReactNode
   ghost: React.ReactNode
+  explode: MotionValue<number>
+  /** Where this part travels (SVG units) when the build is fully opened up. */
+  dx?: number
+  dy?: number
 }) {
+  const x = useTransform(explode, (e) => e * dx)
+  const y = useTransform(explode, (e) => e * dy)
   return (
-    <g className={`pcv-slot ${hot ? 'is-hot' : ''}`}>
+    <motion.g className={`pcv-slot ${hot ? 'is-hot' : ''}`} style={{ x, y }}>
       <AnimatePresence mode="wait" initial={false}>
         {on ? (
           <motion.g
@@ -42,7 +53,7 @@ function Slot({
           </motion.g>
         )}
       </AnimatePresence>
-    </g>
+    </motion.g>
   )
 }
 
@@ -80,7 +91,9 @@ function Fan({ cx, cy, r, spin }: { cx: number; cy: number; r: number; spin?: bo
  * 3D PC case: a CSS box (front glass panel holds the interior SVG, plus sides/top/back)
  * rotated with rotateY and scaled for zoom. Installed parts light up as they are chosen.
  */
-export function PcViewer({ parts, rotateY, scale, highlight }: PcViewerProps) {
+export function PcViewer({ parts, rotateY, scale, highlight, explode }: PcViewerProps) {
+  // Shrink the case a little as it opens so the spread-out parts stay in frame.
+  const openScale = useTransform(explode, (e) => 1 - e * 0.28)
   const has = (s: PcSlot) => Boolean(parts[s])
 
   return (
@@ -94,11 +107,14 @@ export function PcViewer({ parts, rotateY, scale, highlight }: PcViewerProps) {
         <div className="pcv-face pcv-face--top" />
         <div className="pcv-face pcv-face--bottom" />
         <div className={`pcv-face pcv-face--front ${has('case') ? 'has-case' : ''}`}>
-          <svg viewBox="0 0 300 420" className="pcv-svg" role="img" aria-label="Your PC build preview">
+          <motion.svg viewBox="0 0 300 420" className="pcv-svg" role="img" aria-label="Your PC build preview" style={{ scale: openScale }}>
             {/* case interior */}
             <rect x="6" y="6" width="288" height="408" rx="14" fill="#0c0c12" />
             {/* motherboard */}
             <Slot
+              explode={explode}
+              dx={0}
+              dy={0}
               on={has('motherboard')}
               hot={highlight === 'motherboard'}
               ghost={
@@ -117,6 +133,9 @@ export function PcViewer({ parts, rotateY, scale, highlight }: PcViewerProps) {
 
             {/* processor */}
             <Slot
+              explode={explode}
+              dx={-20}
+              dy={-95}
               on={has('processor')}
               hot={highlight === 'processor'}
               ghost={
@@ -132,6 +151,9 @@ export function PcViewer({ parts, rotateY, scale, highlight }: PcViewerProps) {
 
             {/* cooler sits over the CPU */}
             <Slot
+              explode={explode}
+              dx={-150}
+              dy={-120}
               on={has('cooler')}
               hot={highlight === 'cooler'}
               ghost={
@@ -146,6 +168,9 @@ export function PcViewer({ parts, rotateY, scale, highlight }: PcViewerProps) {
 
             {/* memory */}
             <Slot
+              explode={explode}
+              dx={150}
+              dy={-100}
               on={has('memory')}
               hot={highlight === 'memory'}
               ghost={
@@ -162,6 +187,9 @@ export function PcViewer({ parts, rotateY, scale, highlight }: PcViewerProps) {
 
             {/* storage (M.2) */}
             <Slot
+              explode={explode}
+              dx={-160}
+              dy={30}
               on={has('storage')}
               hot={highlight === 'storage'}
               ghost={
@@ -178,6 +206,9 @@ export function PcViewer({ parts, rotateY, scale, highlight }: PcViewerProps) {
 
             {/* graphics card */}
             <Slot
+              explode={explode}
+              dx={40}
+              dy={95}
               on={has('graphics')}
               hot={highlight === 'graphics'}
               ghost={
@@ -196,6 +227,9 @@ export function PcViewer({ parts, rotateY, scale, highlight }: PcViewerProps) {
 
             {/* PSU shroud */}
             <Slot
+              explode={explode}
+              dx={0}
+              dy={150}
               on={has('power')}
               hot={highlight === 'power'}
               ghost={
@@ -221,7 +255,7 @@ export function PcViewer({ parts, rotateY, scale, highlight }: PcViewerProps) {
               </>
             )}
             <path d="M40 6 L120 6 L20 300 L6 300 L6 60 Z" fill="#ffffff" opacity="0.04" />
-          </svg>
+          </motion.svg>
         </div>
       </motion.div>
       <div className="pcv-floor" />

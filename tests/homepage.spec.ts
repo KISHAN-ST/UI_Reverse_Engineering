@@ -441,9 +441,24 @@ test('PC Builder: categories, 4 option cards, live viewer, zoom/rotate, add buil
   await expect.poll(() => box.evaluate((el) => el.style.transform)).not.toBe(before)
   await expect(page.getByTestId('pc-viewer')).toContainText('115%')
 
-  await page.getByTestId('pc-add').click()
-  await expect(page.getByTestId('cart-line')).toHaveCount(2)
-  await expect(page.getByTestId('cart-subtotal')).toHaveText('₹34,998')
+  // Open-up slider spreads the parts apart (exploded view).
+  const cpuSlot = page.locator('.pcv-slot').nth(1)
+  const t0 = await cpuSlot.evaluate((el) => (el as HTMLElement).style.transform)
+  await page.getByTestId('pc-open').fill('100')
+  await expect.poll(() => cpuSlot.evaluate((el) => (el as HTMLElement).style.transform)).not.toBe(t0)
+
+  await expect(page.getByTestId('pc-power')).toContainText('W')
+  await page.getByTestId('pc-extra').first().check() // + ₹2,499 assembly
+  await expect(page.getByTestId('pc-total')).toHaveText('₹37,497')
+
+  await page.getByTestId('pc-add-bottom').click()
+  await expect(page.getByTestId('cart-line')).toHaveCount(3)
+  await expect(page.getByTestId('cart-subtotal')).toHaveText('₹37,497')
+  await page.keyboard.press('Escape')
+
+  await page.getByTestId('pc-restart').click()
+  await expect(page.getByTestId('pc-total')).toHaveText('₹0')
+  await expect(page.getByTestId('pc-slot-processor')).toContainText('Not selected')
 })
 
 test('Offers page: two promo cards, copy code, newsletter + footer; codes apply in the bag', async ({ page, context }) => {

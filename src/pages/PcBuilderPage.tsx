@@ -1,9 +1,9 @@
 import { motion, useMotionValue, useSpring } from 'framer-motion'
-import { Check, Minus, Plus, RotateCw, ShoppingBag, Trash2 } from 'lucide-react'
+import { Check, Minus, Plus, RotateCcw, RotateCw, ShoppingBag } from 'lucide-react'
 import { useState } from 'react'
 import { PcViewer } from '../components/PcBuilder/PcViewer'
 import { formatPrice } from '../data/config'
-import { partsForSlot, pcPartById, pcSlots, psuWatts, type PcPart, type PcSlot } from '../data/pcParts'
+import { buildAdjustments, partsForSlot, pcPartById, pcSlots, psuWatts, type PcPart, type PcSlot } from '../data/pcParts'
 import { usePcStore } from '../store/usePcStore'
 import { useShopStore } from '../store/useShopStore'
 import { useUiStore } from '../store/useUiStore'
@@ -19,6 +19,8 @@ export function PcBuilderPage() {
   const build = usePcStore((s) => s.build)
   const choose = usePcStore((s) => s.choose)
   const clear = usePcStore((s) => s.clear)
+  const extras = usePcStore((s) => s.extras)
+  const toggleExtra = usePcStore((s) => s.toggleExtra)
   const addToCart = useShopStore((s) => s.addToCart)
   const showToast = useUiStore((s) => s.showToast)
   const openCart = useUiStore((s) => s.openCart)
@@ -28,6 +30,9 @@ export function PcBuilderPage() {
   const rotateY = useSpring(angleTarget, { stiffness: 90, damping: 18 })
   const scaleTarget = useMotionValue(1)
   const scale = useSpring(scaleTarget, { stiffness: 160, damping: 22 })
+  const [openPct, setOpenPct] = useState(0)
+  const explodeTarget = useMotionValue(0)
+  const explode = useSpring(explodeTarget, { stiffness: 120, damping: 20 })
 
   const parts = Object.fromEntries(
     pcSlots.map(({ id }) => [id, pcPartById(build[id])]).filter(([, p]) => p),
@@ -36,6 +41,9 @@ export function PcBuilderPage() {
   const total = chosen.reduce((sum, { id }) => sum + (parts[id]?.price ?? 0), 0)
   const draw = chosen.reduce((sum, { id }) => sum + (parts[id]?.watts ?? 0), 0)
   const psu = psuWatts(parts.power)
+  const loadPct = psu ? Math.round((draw / psu) * 100) : Math.min(100, Math.round((draw / 1000) * 100))
+  const chosenExtras = buildAdjustments.filter((x) => extras.includes(x.id))
+  const extrasTotal = chosenExtras.reduce((sum, x) => sum + x.price, 0)
   const options = partsForSlot(slot)
   const slotLabel = pcSlots.find((s) => s.id === slot)!.label
 
@@ -48,8 +56,18 @@ export function PcBuilderPage() {
   const addBuild = () => {
     if (!chosen.length) return
     chosen.forEach(({ id }) => addToCart(parts[id]!.id))
-    showToast(`Build added: ${chosen.length} ${chosen.length === 1 ? 'part' : 'parts'} · ${formatPrice(total)}`)
+    chosenExtras.forEach((x) => addToCart(x.id))
+    showToast(`Build added: ${chosen.length} ${chosen.length === 1 ? 'part' : 'parts'} · ${formatPrice(total + extrasTotal)}`)
     openCart()
+  }
+
+  const startAgain = () => {
+    clear()
+    setSlot('processor')
+    setOpenPct(0)
+    explodeTarget.set(0)
+    setZoomTo(1)
+    angleTarget.set(-22)
   }
 
   const pick = (p: PcPart) => {
@@ -146,7 +164,7 @@ export function PcBuilderPage() {
         {/* ── Right: 3D viewer + controls, summary below ── */}
         <div className="pcb__right">
           <div className="pcb__viewer" data-testid="pc-viewer">
-            <PcViewer parts={parts} rotateY={rotateY} scale={scale} highlight={slot} />
+            <PcViewer parts={parts} rotateY={rotateY} scale={scale} highlight={slot} explode={explode} />
             <div className="pcb__controls">
               <button
                 type="button"
@@ -192,40 +210,144 @@ export function PcBuilderPage() {
           </div>
 
           <div className="pcb__summary" data-testid="pc-summary">
-            <div className="pcb__summary-head">
-              <h2>Your build</h2>
+            {/* 1 · Open up: exploded view of the case */}
+            <div className="pcb__block">
+              <label className="pcb__open" htmlFor="pc-open">
+                <span>Open up</span>
+                <span className="tabular">{openPct}%</span>
+              </label>
+              <input
+                id="pc-open"
+                type="range"
+                min={0}
+                max={100}
+                value={openPct}
+                onChange={(e) => {
+                  const v = Number(e.target.value)
+                  setOpenPct(v)
+                  explodeTarget.set(v / 100)
+                }}
+                className="pcb__range"
+                style={{ '--fill': `${openPct}%` } as React.CSSProperties}
+                aria-describedby="pc-open-hint"
+                data-testid="pc-open"
+              />
+              <p id="pc-open-hint" className="pcb__hint">
+                Slide to pull the parts apart and see how your build fits together.
+              </p>
+            </div>
+
+            {/* 2 · Power use */}
+            <div className="pcb__block" data-testid="pc-power">
+              <div className="pcb__block-head">
+                <h3>Power use</h3>
+                <span className="tabular">
+                  ~{draw}W{psu ? ` of ${psu}W` : ''}
+                </span>
+              </div>
+              <div className="pcb__meter" role="meter" aria-valuemin={0} aria-valuemax={psu || 1000} aria-valuenow={draw} aria-label="Estimated power draw">
+                <span
+                  className={`pcb__meter-fill ${loadPct > 80 ? 'is-warn' : ''}`}
+                  style={{ width: `${Math.min(100, loadPct)}%` }}
+                />
+              </div>
+              <p className="pcb__hint">
+                {psu
+                  ? loadPct > 80
+                    ? 'Tight: pick a bigger power supply for headroom.'
+                    : `${100 - loadPct}% headroom on your power supply.`
+                  : 'Choose a power supply to see headroom.'}
+              </p>
+            </div>
+
+            {/* 3 · Parts */}
+            <div className="pcb__block">
+              <div className="pcb__block-head">
+                <h3>Parts</h3>
+                <span>
+                  {chosen.length}/{pcSlots.length}
+                </span>
+              </div>
               {chosen.length ? (
-                <button type="button" className="pcb__reset" onClick={() => clear()}>
-                  <Trash2 size={14} aria-hidden="true" /> Reset
-                </button>
-              ) : null}
+                <ul className="pcb__lines">
+                  {chosen.map(({ id, label }) => (
+                    <li key={id}>
+                      <span>{label}</span>
+                      <span className="pcb__summary-name">{parts[id]!.name}</span>
+                      <span className="tabular">{formatPrice(parts[id]!.price)}</span>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="pcb__empty">Pick a component to start your build.</p>
+              )}
             </div>
-            {chosen.length ? (
-              <ul>
-                {chosen.map(({ id, label }) => (
-                  <li key={id}>
-                    <span>{label}</span>
-                    <span className="pcb__summary-name">{parts[id]!.name}</span>
-                    <span className="tabular">{formatPrice(parts[id]!.price)}</span>
-                  </li>
-                ))}
+
+            {/* 4 · Build adjustments */}
+            <div className="pcb__block">
+              <div className="pcb__block-head">
+                <h3>Build adjustments</h3>
+              </div>
+              <ul className="pcb__extras">
+                {buildAdjustments.map((x) => {
+                  const on = extras.includes(x.id)
+                  return (
+                    <li key={x.id}>
+                      <label className={`pcb__extra ${on ? 'is-on' : ''}`}>
+                        <input
+                          type="checkbox"
+                          checked={on}
+                          onChange={() => toggleExtra(x.id)}
+                          data-testid="pc-extra"
+                        />
+                        <span className="pcb__extra-text">
+                          <strong>{x.name}</strong>
+                          <small>{x.spec}</small>
+                        </span>
+                        <span className="tabular">+{formatPrice(x.price)}</span>
+                      </label>
+                    </li>
+                  )
+                })}
               </ul>
-            ) : (
-              <p className="pcb__empty">Pick a component to start your build.</p>
-            )}
-            <div className="pcb__total">
-              <span>
-                {chosen.length}/{pcSlots.length} parts
-                {draw ? (
-                  <em className={psu && draw > psu * 0.8 ? 'is-warn' : ''}>
-                    · ~{draw}W draw{psu ? ` / ${psu}W PSU` : ''}
-                  </em>
-                ) : null}
-              </span>
-              <strong className="tabular" data-testid="pc-total">
-                {formatPrice(total)}
-              </strong>
             </div>
+
+            {/* 5 · Price */}
+            <div className="pcb__block pcb__price">
+              <div>
+                <span>Parts</span>
+                <span className="tabular">{formatPrice(total)}</span>
+              </div>
+              <div>
+                <span>Adjustments</span>
+                <span className="tabular">{formatPrice(extrasTotal)}</span>
+              </div>
+              <div className="pcb__price-total">
+                <span>Total</span>
+                <strong className="tabular" data-testid="pc-total">
+                  {formatPrice(total + extrasTotal)}
+                </strong>
+              </div>
+            </div>
+
+            {/* 6 · Add to cart, 7 · Start again */}
+            <button
+              type="button"
+              className="pcb__cta"
+              onClick={addBuild}
+              disabled={!chosen.length}
+              data-testid="pc-add-bottom"
+            >
+              <ShoppingBag size={18} aria-hidden="true" /> Add to cart
+            </button>
+            <button
+              type="button"
+              className="pcb__restart"
+              onClick={startAgain}
+              data-testid="pc-restart"
+            >
+              <RotateCcw size={15} aria-hidden="true" /> Start again
+            </button>
           </div>
         </div>
       </div>

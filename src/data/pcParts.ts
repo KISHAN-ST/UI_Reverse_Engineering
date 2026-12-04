@@ -16,7 +16,8 @@ export type PcSlot =
   | 'storage'
 
 export interface PcPart extends Product {
-  slot: PcSlot
+  /** 'extra' = optional build adjustment (service), not a component slot. */
+  slot: PcSlot | 'extra'
   /** One-line spec shown under the name, e.g. "6 cores · Socket V7 · 65W". */
   spec: string
   /** Estimated draw (W) used for the PSU headroom hint. */
@@ -35,7 +36,7 @@ export const pcSlots: { id: PcSlot; label: string }[] = [
 ]
 
 let n = 0
-const part = (slot: PcSlot, brand: string, name: string, spec: string, price: number, stock: number, watts = 0): PcPart => ({
+const part = (slot: PcSlot | 'extra', brand: string, name: string, spec: string, price: number, stock: number, watts = 0): PcPart => ({
   id: `pc-${slot}-${++n}`,
   slug: `pc-${slot}-${n}`,
   slot,
@@ -96,6 +97,18 @@ export const pcParts: PcPart[] = [
   part('storage', 'Quanta', 'Quanta 2 TB NVMe', 'PCIe 5.0 · 10000 MB/s', 17999, 27, 9),
   part('storage', 'Quanta', 'Quanta 4 TB SATA SSD', 'SATA · 560 MB/s', 19999, 14, 5),
 ]
+
+/**
+ * Build adjustments — optional services added to a build (DEMONSTRATION data; the team's
+ * notes name the section but not its contents).
+ */
+export const buildAdjustments: PcPart[] = [
+  part('extra', 'nexora', 'Professional assembly & testing', 'Built, stress-tested and shipped assembled', 2499, 99),
+  part('extra', 'nexora', 'Cable management & RGB tuning', 'Sleeved routing, synced lighting profile', 999, 99),
+  part('extra', 'nexora', 'OS setup & driver install', 'Bring your own licence key', 499, 99),
+  part('extra', 'nexora', 'Extended warranty · 3 years', 'Covers parts and labour', 3999, 99),
+]
+pcParts.push(...buildAdjustments)
 
 export const partsForSlot = (slot: PcSlot) => pcParts.filter((p) => p.slot === slot)
 export const pcPartById = (id: string | undefined) => pcParts.find((p) => p.id === id)
