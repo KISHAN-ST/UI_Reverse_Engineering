@@ -1,0 +1,124 @@
+import { ArrowUpRight } from 'lucide-react'
+import { useLayoutEffect, useRef } from 'react'
+import { Link } from 'react-router-dom'
+import { productImages, spotlightImages } from '../../data/assets'
+import { categoryBySlug } from '../../data/categories'
+import { formatPrice } from '../../data/config'
+import { productById, spotlightProductIds } from '../../data/products'
+import type { Product } from '../../types'
+import { gsap, ScrollTrigger } from '../../utils/gsap'
+import { ProductImage } from '../common/ProductImage'
+import { StockBadge } from '../common/StockBadge'
+import './Spotlight.css'
+
+/**
+ * Full-width pinned horizontal scroll. The intro copy and the product cards share ONE
+ * track, so the copy scrolls out of view with the cards — there is no fixed sidebar.
+ */
+export function Spotlight() {
+  const pinRef = useRef<HTMLElement>(null)
+  const trackRef = useRef<HTMLDivElement>(null)
+  const items = spotlightProductIds.map(productById).filter((p): p is Product => Boolean(p))
+
+  useLayoutEffect(() => {
+    const pin = pinRef.current
+    const track = trackRef.current
+    if (!pin || !track) return
+
+    const distance = () => Math.max(0, track.scrollWidth - window.innerWidth)
+
+    const ctx = gsap.context(() => {
+      gsap.to(track, {
+        x: () => -distance(),
+        ease: 'none',
+        scrollTrigger: {
+          trigger: pin,
+          start: 'top top',
+          end: () => `+=${distance()}`,
+          pin: true,
+          scrub: 1,
+          invalidateOnRefresh: true,
+          anticipatePin: 1,
+        },
+      })
+    }, pin)
+
+    // Re-measure once images and web fonts have loaded (track width can change).
+    const refresh = () => ScrollTrigger.refresh()
+    const imgs = Array.from(track.querySelectorAll('img'))
+    imgs.forEach((img) => !img.complete && img.addEventListener('load', refresh, { once: true }))
+    document.fonts?.ready.then(refresh).catch(() => {})
+    window.addEventListener('load', refresh)
+
+    return () => {
+      window.removeEventListener('load', refresh)
+      imgs.forEach((img) => img.removeEventListener('load', refresh))
+      ctx.revert()
+    }
+  }, [])
+
+  return (
+    <div className="spotlight-wrap">
+      <section ref={pinRef} className="spotlight" aria-labelledby="spotlight-title" data-testid="spotlight">
+        <div ref={trackRef} className="spotlight__track" data-testid="spotlight-track">
+          <div className="spotlight__intro" data-testid="spotlight-intro">
+            <div>
+              <span className="eyebrow">Spotlight</span>
+              <h2 id="spotlight-title" className="spotlight__title">
+                Built to be <em>held.</em>
+              </h2>
+            </div>
+            <p className="spotlight__copy">
+              The devices our team reaches for first.
+              <br />
+              Scroll to move through them- each
+              <br />
+              opens with full specs and live stock.
+            </p>
+          </div>
+
+          {items.map((p, i) => {
+            const cat = categoryBySlug(p.category)
+            return (
+              <Link
+                key={p.id}
+                to={`/product/${p.id}`}
+                className="spot-card"
+                style={{ '--accent': cat?.accent } as React.CSSProperties}
+                data-testid="spotlight-card"
+              >
+                <div className="spot-card__top">
+                  <span className="tabular">{String(i + 1).padStart(2, '0')}</span>
+                  <span>{cat?.name}</span>
+                </div>
+                <div className="spot-card__media">
+                  <ProductImage
+                    src={spotlightImages[p.id] ?? productImages[p.id]}
+                    alt={p.name}
+                    kind={p.kind}
+                    finish={p.finish}
+                    accent={cat?.accent}
+                    className="spot-card__img"
+                  />
+                </div>
+                <div className="spot-card__info">
+                  <div>
+                    <small>{p.brand}</small>
+                    <h3>{p.name}</h3>
+                    <div className="spot-card__row">
+                      <span className="tabular">{formatPrice(p.price)}</span>
+                      <StockBadge stock={p.stock} tone="dark" />
+                    </div>
+                  </div>
+                  <span className="spot-card__arrow" aria-hidden="true">
+                    <ArrowUpRight size={20} />
+                  </span>
+                </div>
+              </Link>
+            )
+          })}
+        </div>
+      </section>
+    </div>
+  )
+}
