@@ -54,7 +54,7 @@ These are minimal, reversible decisions made where the written spec left gaps. E
 - **Departments, Featured, Launch Special, Assurances:** run nearly edge to edge with a 12 px inset (`--edge` in `tokens.css`; set it to 0 for literally no space). The department aside is now grey and right-aligned.
 - **The Edit** eyebrow added above "What people are actually buying".
 - **Launch Special:** background lightened from the darkest purple to `#4c1d95` (`--offer-bg`).
-- **Spotlight:** the navbar slides away while the horizontal scroll is pinned. Purple progress lines at the top and bottom fill left to right with scroll progress. The cards are square.
+- **Spotlight:** the navbar slides away while the horizontal scroll is pinned. Purple progress lines at the top and bottom fill left to right with scroll progress. The cards are square, and shorter (up to 520px, about 58% of the viewport height) and centred vertically.
 
 - **Hero ring:** bigger cards, plus a circular floor under the ring (a flat disc in the ring's 3D space, with a dot under each card) that rotates with it.
 
