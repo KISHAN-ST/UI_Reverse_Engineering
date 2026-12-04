@@ -1,0 +1,235 @@
+.newin__layout {
+  display: grid;
+  grid-template-columns: 270px minmax(0, 1fr);
+  gap: clamp(1.5rem, 3vw, 3rem);
+  align-items: start;
+}
+
+.newin__side {
+  position: sticky;
+  top: calc(var(--nav-height) + 1.5rem);
+}
+
+.newin__toggle {
+  display: none;
+}
+
+.newin__filters {
+  padding: 1.25rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  background: var(--color-white);
+}
+
+.newin__filters-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.newin__filters-head h2 {
+  font-size: 1.15rem;
+}
+
+.newin__reset {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.82rem;
+  font-weight: var(--weight-semibold);
+  color: var(--color-purple);
+}
+
+.newin__group {
+  margin: 0;
+  padding: 1rem 0;
+  border: 0;
+  border-bottom: 1px solid var(--color-border);
+  display: grid;
+  gap: 0.55rem;
+}
+
+.newin__group legend {
+  padding: 0;
+  margin-bottom: 0.6rem;
+  font-size: 0.78rem;
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.newin__check {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.92rem;
+  cursor: pointer;
+}
+
+.newin__check input {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--color-purple);
+  cursor: pointer;
+}
+
+.newin__check small {
+  margin-left: auto;
+  font-size: 0.75rem;
+  color: var(--color-muted);
+}
+
+.newin__star {
+  color: #f5b301;
+  fill: #f5b301;
+}
+
+.newin__price {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.newin__price label {
+  position: relative;
+  display: block;
+}
+
+.newin__rupee {
+  position: absolute;
+  left: 0.7rem;
+  top: 50%;
+  translate: 0 -50%;
+  font-size: 0.85rem;
+  color: var(--color-muted);
+}
+
+.newin__price input {
+  width: 100%;
+  height: 42px;
+  padding: 0 0.6rem 0 1.6rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+  font-size: 0.9rem;
+  -moz-appearance: textfield;
+}
+
+.newin__price input::-webkit-outer-spin-button,
+.newin__price input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.newin__price input:focus {
+  outline: none;
+  border-color: var(--color-purple);
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.14);
+}
+
+.newin__dash {
+  color: var(--color-muted);
+}
+
+.newin__error {
+  font-size: 0.78rem;
+  color: #dc2626;
+}
+
+.newin__apply {
+  width: 100%;
+  height: 48px;
+  margin-top: 1.1rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-black);
+  color: var(--color-white);
+  font-weight: var(--weight-semibold);
+  transition: background var(--dur-base), box-shadow var(--dur-base);
+}
+
+.newin__apply:hover,
+.newin__apply.is-dirty {
+  background: var(--color-purple);
+}
+
+.newin__apply.is-dirty {
+  box-shadow: 0 12px 26px -14px rgba(139, 92, 246, 0.9);
+}
+
+.newin__title {
+  margin-bottom: 0.4rem;
+}
+
+.newin__count {
+  margin-bottom: 2rem;
+  color: var(--color-muted);
+}
+
+.newin__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2.25rem clamp(1rem, 1.6vw, 1.75rem);
+}
+
+.newin__empty {
+  display: grid;
+  justify-items: start;
+  gap: 1rem;
+  padding: 2.5rem;
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text-soft);
+}
+
+.newin__empty button {
+  padding: 0.6rem 1.2rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-black);
+  color: var(--color-white);
+  font-weight: var(--weight-semibold);
+}
+
+@media (max-width: 1200px) {
+  .newin__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .newin__layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .newin__side {
+    position: static;
+    order: 2;
+  }
+  .newin__main {
+    order: 1;
+  }
+  .newin__toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+    padding: 0.6rem 1.1rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--color-border);
+    font-weight: var(--weight-semibold);
+  }
+  .newin__side:not(.is-open) .newin__filters {
+    display: none;
+  }
+  .newin__layout {
+    display: flex;
+    flex-direction: column;
+  }
+  .newin__side {
+    order: 1;
+  }
+  .newin__main {
+    order: 2;
+  }
+}

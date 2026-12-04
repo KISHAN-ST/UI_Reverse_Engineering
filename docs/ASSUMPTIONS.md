@@ -99,6 +99,13 @@ These are minimal, reversible decisions made where the written spec left gaps. E
   - The arrow points down, as observed. Its behaviour wasn't specified, so it scrolls back to the top and flips to point up on hover.
 - The footer appears on every page.
 
+## New in page (team spec, 4 Dec)
+
+- `/new-in` (navbar "New in") has the "—— ALL COLLECTION" eyebrow, an "Explore catalogue" heading and "Showing X of Y premium electronics".
+- **Left sidebar:** Filter + Reset, Categories (checkboxes with counts), Brand, Price range (₹ Min / ₹ Max, validated), Customer rating (4.5 & up / 4.0 & up / any), and Apply filters.
+- Filters are **staged**: nothing changes until Apply. The button highlights when there are unapplied changes. On mobile the sidebar folds behind a "Filters" button.
+- The collection is five demonstration items (the team's view showed "5 of 5"): Pixel 9 Pro, MacBook Pro 14" M4, Galaxy Watch7, Galaxy Buds3 Pro and Apple Pencil Pro.
+
 ## Offers page (team spec, 4 Dec)
 
 - `/offers` (the navbar and footer "Offers" links now go here) has a centred bold "Deals & Promotions" title, a small grey subtitle, then two rounded offer cards.

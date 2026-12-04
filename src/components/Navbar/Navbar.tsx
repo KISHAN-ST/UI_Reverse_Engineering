@@ -164,7 +164,7 @@ export function Navbar() {
               </AnimatePresence>
             </li>
             <li>
-              <NavLink to="/shop?filter=just-landed" className="navbar__link">
+              <NavLink to="/new-in" className="navbar__link">
                 New in
               </NavLink>
             </li>
@@ -241,7 +241,7 @@ export function Navbar() {
               </ul>
               <ul className="mobile-menu__links">
                 <li>
-                  <Link to="/shop?filter=just-landed">New in</Link>
+                  <Link to="/new-in">New in</Link>
                 </li>
                 <li>
                   <Link to="/pc-builder">PC Builder</Link>

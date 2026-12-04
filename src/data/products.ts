@@ -521,6 +521,15 @@ export const featuredCollections: Record<FeaturedFilter, string[]> = {
   'just-landed': ['google-pixel-9-pro', 'apple-macbook-pro-14-m4', 'samsung-galaxy-watch7', 'apple-pencil-pro'],
 }
 
+/** New in page collection — DEMONSTRATION selection (the team's view showed 5 items). */
+export const newArrivalIds = [
+  'google-pixel-9-pro',
+  'apple-macbook-pro-14-m4',
+  'samsung-galaxy-watch7',
+  'samsung-galaxy-buds3-pro',
+  'apple-pencil-pro',
+]
+
 export const featuredFilters: { id: FeaturedFilter; label: string }[] = [
   { id: 'editors-pick', label: "Editor's pick" },
   { id: 'trending', label: 'Trending' },

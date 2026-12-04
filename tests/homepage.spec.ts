@@ -506,3 +506,34 @@ test('Sign in page: centred card, validates, and never claims a real sign-in', a
   await expect(page.getByTestId('signin-notice')).toContainText("haven't been signed in")
   expect(await page.evaluate(() => JSON.stringify(localStorage))).not.toContain('secret123')
 })
+
+test('New in page: filter sidebar applies categories, brand, price and rating; reset restores', async ({ page }) => {
+  await page.getByRole('link', { name: 'New in', exact: true }).first().click()
+  await expect(page).toHaveURL(/\/new-in$/)
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Explore catalogue')
+  const count = page.getByTestId('newin-count')
+  await expect(count).toHaveText('Showing 5 of 5 premium electronics')
+  const cards = page.getByTestId('newin-grid').getByTestId('product-card')
+  await expect(cards).toHaveCount(5)
+
+  // Staged: nothing changes until Apply.
+  await page.getByTestId('newin-brand-samsung').check()
+  await expect(count).toHaveText('Showing 5 of 5 premium electronics')
+  await page.getByTestId('newin-apply').click()
+  await expect(count).toHaveText('Showing 2 of 5 premium electronics')
+
+  await page.getByTestId('newin-max').fill('25000')
+  await page.getByTestId('newin-apply').click()
+  await expect(count).toHaveText('Showing 1 of 5 premium electronics')
+  await expect(cards.first()).toContainText('Galaxy Buds3 Pro')
+
+  await page.getByTestId('newin-min').fill('90000')
+  await page.getByTestId('newin-apply').click()
+  await expect(page.getByText('Min price must be less than max price.')).toBeVisible()
+
+  await page.getByTestId('newin-reset').click()
+  await expect(count).toHaveText('Showing 5 of 5 premium electronics')
+  await page.getByTestId('newin-rating-4.5').check()
+  await page.getByTestId('newin-apply').click()
+  await expect(count).toHaveText('Showing 2 of 5 premium electronics') // MacBook Pro 4.9, Pixel 9 Pro 4.5
+})

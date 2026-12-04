@@ -6,6 +6,7 @@ import { Navbar } from './components/Navbar/Navbar'
 import { Toast } from './components/common/Toast'
 import { CataloguePage } from './pages/CataloguePage'
 import { HomePage } from './pages/HomePage'
+import { NewInPage } from './pages/NewInPage'
 import { NotFoundPage } from './pages/NotFoundPage'
 import { OffersPage } from './pages/OffersPage'
 import { PcBuilderPage } from './pages/PcBuilderPage'
@@ -48,6 +49,7 @@ export default function App() {
           <Route path="/signin" element={<SignInPage />} />
           <Route path="/pc-builder" element={<PcBuilderPage />} />
           <Route path="/offers" element={<OffersPage />} />
+          <Route path="/new-in" element={<NewInPage />} />
           <Route path="/info/:page" element={<InfoPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
