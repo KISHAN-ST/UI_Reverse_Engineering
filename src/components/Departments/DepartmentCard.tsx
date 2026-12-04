@@ -9,6 +9,9 @@ import { CategoryIcon } from '../common/CategoryIcon'
 /** Max tilt in degrees when a corner is pressed. */
 const MAX_TILT = 9
 const PRESS_DEPTH = -26
+/** Gentler tilt while merely hovering (team request: cards move backward on hover). */
+const HOVER_TILT = 5
+const HOVER_DEPTH = -14
 const NAV_DELAY_MS = 260
 
 export function DepartmentCard({ category, area }: { category: Category; area: string }) {
@@ -27,16 +30,26 @@ export function DepartmentCard({ category, area }: { category: Category; area: s
    * rotateY(+θ) pushes the right edge away; rotateX(+θ) pushes the top edge away,
    * so the pressed corner always tilts back into the screen.
    */
-  const press = (clientX: number, clientY: number) => {
+  const tiltTo = (clientX: number, clientY: number, tilt: number, depth: number) => {
     const el = ref.current
     if (!el) return
     const r = el.getBoundingClientRect()
-    const nx = ((clientX - r.left) / r.width) * 2 - 1
-    const ny = ((clientY - r.top) / r.height) * 2 - 1
-    rotateY.set(nx * MAX_TILT)
-    rotateX.set(-ny * MAX_TILT)
-    z.set(PRESS_DEPTH)
+    const nx = Math.max(-1, Math.min(1, ((clientX - r.left) / r.width) * 2 - 1))
+    const ny = Math.max(-1, Math.min(1, ((clientY - r.top) / r.height) * 2 - 1))
+    rotateY.set(nx * tilt)
+    rotateX.set(-ny * tilt)
+    z.set(depth)
+  }
+
+  const press = (clientX: number, clientY: number) => {
+    tiltTo(clientX, clientY, MAX_TILT, PRESS_DEPTH)
     pressed.current = true
+  }
+
+  /** Hover: the card eases back, leaning away under the cursor. */
+  const hover = (e: React.PointerEvent) => {
+    if (pressed.current || e.pointerType === 'touch') return
+    tiltTo(e.clientX, e.clientY, HOVER_TILT, HOVER_DEPTH)
   }
 
   const release = () => {
@@ -67,7 +80,12 @@ export function DepartmentCard({ category, area }: { category: Category; area: s
         e.currentTarget.setPointerCapture(e.pointerId)
         press(e.clientX, e.clientY)
       }}
-      onPointerUp={release}
+      onPointerMove={hover}
+      onPointerUp={(e) => {
+        release()
+        hover(e)
+      }}
+      onPointerLeave={() => !pressed.current && release()}
       onLostPointerCapture={() => pressed.current && release()}
       onPointerCancel={release}
       onKeyDown={(e) => {

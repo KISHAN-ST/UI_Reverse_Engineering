@@ -361,3 +361,20 @@ test('footer shows contact, link columns and wordmark; links work', async ({ pag
   await f2.getByRole('button', { name: 'Cart' }).click()
   await expect(page.getByRole('dialog', { name: 'Shopping bag' })).toBeVisible()
 })
+
+test('department card eases backward on hover, toward the cursor corner', async ({ page }) => {
+  const id = 'dept-headphones'
+  await page.getByTestId(id).scrollIntoViewIfNeeded()
+  await addProbes(page, id)
+  const t = (await page.getByTestId(id).boundingBox())!
+  const w = (n: string) =>
+    page.getByTestId(id).evaluate((el, k) => el.querySelector<HTMLElement>(`[data-probe=${k}]`)!.getBoundingClientRect().width, n)
+  await page.mouse.move(t.x + t.width - 30, t.y + t.height - 30)
+  await page.waitForTimeout(400)
+  expect(await w('br')).toBeLessThan(await w('tl'))
+  const zHover = await page.getByTestId(id).evaluate((el) => el.style.transform)
+  expect(zHover).toMatch(/translateZ\(-/)
+  await page.mouse.move(5, 5)
+  await page.waitForTimeout(600)
+  expect(await page.getByTestId(id).evaluate((el) => el.style.transform)).not.toMatch(/translateZ\(-1\d/)
+})

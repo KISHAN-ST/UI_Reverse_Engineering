@@ -66,7 +66,7 @@ Every width checked (1920, 1440, 1280, 1024, 768, 390) has 0 px horizontal overf
 
 - `npm run build`: passes (type-check + Vite build).
 - `npm run lint`: 0 errors, 0 warnings.
-- `npx playwright test` against `vite preview` at 1440×900 in Chrome: **31 passed**. Coverage includes:
+- `npx playwright test` against `vite preview` at 1440×900 in Chrome: **32 passed**. Coverage includes:
   - section presence, no console errors, no broken images, no watermark
   - navbar transparency and scroll change
   - hero strip sync (label, heading, description, CTA, arrow colour, selected state) and ring drag

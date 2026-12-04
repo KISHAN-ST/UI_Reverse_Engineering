@@ -90,5 +90,5 @@
 - ✅ Responsive at 1920 / 1440 / 1280 / 1024 / 768 / 390 with 0 px horizontal overflow
 - ✅ `prefers-reduced-motion` respected (marquee stops, reveal shows final state, springs snap)
 - ✅ Semantic landmarks, labelled buttons, visible focus rings, keyboard support
-- ✅ ESLint clean; production build passes; 31 Playwright tests pass
+- ✅ ESLint clean; production build passes; 32 Playwright tests pass
 - ⏳ Vercel deployment needs an authorised account (see the implementation report)
