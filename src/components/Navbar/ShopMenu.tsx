@@ -45,8 +45,10 @@ export function ShopMenu() {
                 <span className="shop-menu__icon" style={{ color: c.accent }}>
                   <CategoryIcon slug={c.slug} size={18} />
                 </span>
-                <span className="shop-menu__num">{c.number}</span>
-                {c.name}
+                <span className="shop-menu__text">
+                  <span className="shop-menu__label">{c.name}</span>
+                  <span className="shop-menu__desc">{c.hero.description}</span>
+                </span>
               </button>
             </li>
           ))}
@@ -86,7 +88,7 @@ export function ShopMenu() {
                 </span>
                 <strong className="shop-menu__name">{cat.name}</strong>
                 <span className="shop-menu__browse" data-testid="shop-menu-go">
-                  Browse collection <ArrowRight size={16} aria-hidden="true" />
+                  Browse collection <ArrowRight size={14} aria-hidden="true" />
                 </span>
               </span>
             </Link>

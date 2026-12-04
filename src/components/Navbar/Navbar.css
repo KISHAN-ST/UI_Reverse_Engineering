@@ -135,7 +135,7 @@
   top: calc(100% + 0.9rem);
   left: -1rem;
   display: grid;
-  grid-template-columns: 250px 400px;
+  grid-template-columns: 320px 420px;
   gap: 0.5rem;
   padding: 0.6rem;
   border-radius: var(--radius-lg);
@@ -156,9 +156,8 @@
   align-items: center;
   gap: 0.75rem;
   width: 100%;
-  padding: 0.6rem 0.75rem;
+  padding: 0.5rem 0.75rem;
   border-radius: var(--radius-sm);
-  font-weight: var(--weight-medium);
   text-align: left;
   color: var(--color-black);
   transition: background var(--dur-fast);
@@ -170,8 +169,26 @@
   background: var(--color-surface);
 }
 
-.shop-menu__item.is-active {
-  font-weight: var(--weight-semibold);
+.shop-menu__text {
+  display: grid;
+  min-width: 0;
+}
+
+.shop-menu__label {
+  font-weight: var(--weight-medium);
+  line-height: 1.25;
+}
+
+.shop-menu__item.is-active .shop-menu__label {
+  font-weight: var(--weight-bold);
+}
+
+/* Department tagline under each name (team request). */
+.shop-menu__desc {
+  font-size: 0.74rem;
+  font-weight: var(--weight-regular);
+  line-height: 1.3;
+  color: var(--color-muted);
 }
 
 .shop-menu__icon {
@@ -273,30 +290,27 @@
 }
 
 .shop-menu__name {
-  font-size: 1.9rem;
-  font-weight: var(--weight-black);
-  letter-spacing: var(--tracking-tight);
-  line-height: 1.05;
+  font-family: var(--font-tight);
+  font-size: 2.6rem;
+  font-weight: 900;
+  letter-spacing: -0.055em;
+  line-height: 0.92;
 }
 
 .shop-menu__browse {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
-  margin-top: 0.5rem;
-  padding: 0.5rem 0.95rem;
-  border-radius: var(--radius-pill);
-  background: var(--color-white);
-  color: var(--color-black);
-  font-size: 0.85rem;
-  font-weight: var(--weight-semibold);
-  transition: background var(--dur-base), color var(--dur-base), gap var(--dur-base) var(--ease-out);
+  gap: 0.3rem;
+  margin-top: 0.45rem;
+  font-size: 0.8rem;
+  font-weight: var(--weight-medium);
+  color: #b4b1c2;
+  transition: color var(--dur-base), gap var(--dur-base) var(--ease-out);
 }
 
 .shop-menu__cover:hover .shop-menu__browse {
-  background: var(--color-purple);
   color: var(--color-white);
-  gap: 0.65rem;
+  gap: 0.5rem;
 }
 
 .navbar__right {

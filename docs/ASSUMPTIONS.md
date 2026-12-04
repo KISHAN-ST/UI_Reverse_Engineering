@@ -119,7 +119,7 @@ These are minimal, reversible decisions made where the written spec left gaps. E
 ## Shop menu (team request, 4 Dec)
 
 - The Shop dropdown is a larger panel: the six departments on the left, and a **square preview** on the right.
-- Clicking, hovering or focusing a department fills the right panel with **one full-bleed cover image** (team request). It's overlaid at the bottom with "01/06", the department name in bold, and a "Browse collection →" pill. The whole cover opens the department. Smartphones uses the sharper iPhone 16 Pro Max shot for this cover.
+- Clicking, hovering or focusing a department fills the right panel with **one full-bleed cover image** (team request). It's overlaid at the bottom with "01/06", the department name in a squeezed heavy face (Inter Tight 900, tight tracking), and "Browse collection →" as small grey text. The left list has no numbers; each department shows its tagline in small grey text under the name. The whole cover opens the department. Smartphones uses the sharper iPhone 16 Pro Max shot for this cover.
 
 ## Team product images (4 Dec)
 
