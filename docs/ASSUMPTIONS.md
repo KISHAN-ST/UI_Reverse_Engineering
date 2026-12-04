@@ -56,6 +56,8 @@ These are minimal, reversible decisions made where the written spec left gaps. E
 - **Launch Special:** background lightened from the darkest purple to `#4c1d95` (`--offer-bg`).
 - **Spotlight:** the navbar slides away while the horizontal scroll is pinned. Purple progress lines at the top and bottom fill left to right with scroll progress. The cards are square.
 
+- **Hero ring:** bigger cards, plus a circular floor under the ring (a flat disc in the ring's 3D space, with a dot under each card) that rotates with it.
+
 ## Not included (per instructions)
 
 - No TEAM-001 watermark or timestamp background.

@@ -1,5 +1,5 @@
 .hero {
-  --ring-card-w: clamp(170px, 7rem + 12vw, 330px);
+  --ring-card-w: clamp(180px, 8rem + 16vw, 420px);
   --ring-card-h: calc(var(--ring-card-w) * 1.28);
   /* R = (w/2)/tan(30°) plus breathing room between cards */
   --ring-radius: calc(var(--ring-card-w) * 1.02);
@@ -148,7 +148,7 @@
 /* ── 3D ring ─────────────────────────────────────── */
 .hero__visual {
   position: relative;
-  height: calc(var(--ring-card-h) * 1.35);
+  height: calc(var(--ring-card-h) * 1.45);
   display: grid;
   place-items: center;
 }
@@ -158,7 +158,7 @@
   width: 100%;
   height: 100%;
   perspective: 1700px;
-  perspective-origin: 50% 42%;
+  perspective-origin: 50% 18%;
   cursor: grab;
   touch-action: pan-y;
   user-select: none;
@@ -180,10 +180,41 @@
 
 .ring {
   position: relative;
+  margin-top: calc(var(--ring-card-w) * -0.1);
   width: var(--ring-card-w);
   height: var(--ring-card-h);
   transform-style: preserve-3d;
   will-change: transform;
+}
+
+.ring-floor {
+  position: absolute;
+  left: 50%;
+  top: calc(100% + var(--ring-card-w) * 0.06);
+  width: calc(var(--ring-radius) * 2 + var(--ring-card-w) * 0.3);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  transform: translate(-50%, -50%) rotateX(90deg);
+  border: 1.5px solid rgba(17, 17, 17, 0.14);
+  background:
+    radial-gradient(circle, color-mix(in srgb, var(--hero-accent) 22%, transparent) 0%, transparent 62%),
+    radial-gradient(circle, transparent 66%, rgba(17, 17, 17, 0.05) 67%, transparent 69%);
+  pointer-events: none;
+  transition: background 0.8s var(--ease-out);
+}
+
+.ring-floor__dot {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  border-radius: 50%;
+  background: var(--color-white);
+  border: 2px solid rgba(17, 17, 17, 0.25);
+  /* One dot under each card, on the floor's rim. */
+  transform: rotate(calc(var(--i) * -60deg)) translateY(calc(var(--ring-radius) + var(--ring-card-w) * 0.15 - 2px));
 }
 
 .ring-card {
