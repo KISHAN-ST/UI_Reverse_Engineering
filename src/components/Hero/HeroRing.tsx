@@ -237,16 +237,17 @@ function RingCard({ category, index, rotation, px, py, hovering, isActive }: Rin
     >
       <motion.div
         className="ring-card__float"
+        // Always drifting gently at rest; a livelier bob while the ring is hovered (team request).
         animate={
           hovering
-            ? { y: [0, -10, 0], rotateZ: [0, -1.4, 1.1, -0.6, 0] }
-            : { y: 0, rotateZ: 0 }
+            ? { y: [0, -12, 0], rotateZ: [0, -1.4, 1.1, -0.6, 0] }
+            : { y: [0, -6, 0], rotateZ: [0, -0.5, 0.4, 0] }
         }
         transition={{
-          y: hovering
-            ? { duration: 2.6 + (index % 3) * 0.35, repeat: Infinity, ease: 'easeInOut', delay: index * 0.12 }
-            : { type: 'spring', stiffness: 200, damping: 20 },
-          rotateZ: hovering ? { duration: 0.9, ease: 'easeOut', delay: index * 0.05 } : { duration: 0.3 },
+          y: { duration: (hovering ? 2.6 : 4.2) + (index % 3) * 0.35, repeat: Infinity, ease: 'easeInOut', delay: index * 0.18 },
+          rotateZ: hovering
+            ? { duration: 0.9, ease: 'easeOut', delay: index * 0.05 }
+            : { duration: 6 + (index % 2), repeat: Infinity, ease: 'easeInOut', delay: index * 0.3 },
         }}
       >
         <motion.div
@@ -263,10 +264,6 @@ function RingCard({ category, index, rotation, px, py, hovering, isActive }: Rin
             className="ring-card__img"
             priority={index === 0}
           />
-          <div className="ring-card__label">
-            <span className="tabular">{category.number}</span>
-            {category.name}
-          </div>
         </motion.div>
       </motion.div>
     </motion.div>

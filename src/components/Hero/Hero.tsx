@@ -21,31 +21,35 @@ export function Hero() {
   const cat = categories[active]
 
   const openCategory = useCallback((i: number) => navigate(`/shop/${categories[i].slug}`), [navigate])
-  const lastInteraction = useRef(0)
-  const activeRef = useRef(active)
-  useEffect(() => {
-    activeRef.current = active
-  }, [active])
+  /** Autoplay pauses while the visitor drives the ring and resumes after a quiet spell. */
+  const [paused, setPaused] = useState(false)
+  const [cycle, setCycle] = useState(0)
+  const resumeTimer = useRef<number | undefined>(undefined)
+  const inView = useRef(true)
   const sectionRef = useRef<HTMLElement>(null)
   const markInteraction = useCallback(() => {
-    lastInteraction.current = Date.now()
+    setPaused(true)
+    window.clearTimeout(resumeTimer.current)
+    resumeTimer.current = window.setTimeout(() => setPaused(false), RESUME_AFTER_MS)
   }, [])
+  useEffect(() => () => window.clearTimeout(resumeTimer.current), [])
 
   useEffect(() => {
-    if (reduced) return
-    let inView = true
-    const io = new IntersectionObserver(([e]) => (inView = e.isIntersecting))
+    const io = new IntersectionObserver(([e]) => (inView.current = e.isIntersecting))
     if (sectionRef.current) io.observe(sectionRef.current)
-    const id = window.setInterval(() => {
-      if (!inView || document.hidden) return
-      if (Date.now() - lastInteraction.current < RESUME_AFTER_MS) return
-      ringRef.current?.goTo((activeRef.current + 1) % categories.length)
+    return () => io.disconnect()
+  }, [])
+
+  // One timer per slide, so the strip's loader bar and the switch stay in step.
+  useEffect(() => {
+    if (reduced || paused) return
+    const id = window.setTimeout(() => {
+      if (!inView.current || document.hidden) setCycle((c) => c + 1)
+      else ringRef.current?.goTo((active + 1) % categories.length)
     }, AUTOPLAY_MS)
-    return () => {
-      window.clearInterval(id)
-      io.disconnect()
-    }
-  }, [reduced])
+    return () => window.clearTimeout(id)
+  }, [active, paused, reduced, cycle])
+  const loading = !reduced && !paused
 
   const textMotion = reduced
     ? { initial: { opacity: 0 }, animate: { opacity: 1 }, exit: { opacity: 0 } }
@@ -126,6 +130,9 @@ export function Hero() {
         </div>
 
         <div className="hero__visual">
+          <span className="hero__outline" aria-hidden="true">
+            nexora
+          </span>
           <HeroRing
             ref={ringRef}
             active={active}
@@ -155,6 +162,15 @@ export function Hero() {
               >
                 <span className="hero-strip__num tabular">{c.number}</span>
                 <span className="hero-strip__name">{c.name}</span>
+                {i === active ? (
+                  <span
+                    key={`${active}-${cycle}-${loading}`}
+                    className={`hero-strip__loader ${loading ? 'is-loading' : ''}`}
+                    style={{ '--autoplay': `${AUTOPLAY_MS}ms` } as React.CSSProperties}
+                    aria-hidden="true"
+                    data-testid="hero-loader"
+                  />
+                ) : null}
               </button>
             </li>
           ))}
