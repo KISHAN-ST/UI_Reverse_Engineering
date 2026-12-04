@@ -6,8 +6,6 @@
 }
 
 .statement__label {
-  align-self: start;
-  padding-top: 0.9em;
   white-space: nowrap;
 }
 
@@ -33,6 +31,8 @@
   .statement {
     grid-template-columns: 13rem minmax(0, 1fr);
     gap: 2.5rem;
+    /* Label sits on the same line as "We carry…" (team request). */
+    align-items: first baseline;
   }
   .statement__line {
     display: block;

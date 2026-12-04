@@ -46,7 +46,7 @@ export function BrandStatement() {
 
   let wordIndex = 0
   return (
-    <section className="statement container" aria-labelledby="statement-label">
+    <section className="statement container container--bleed" aria-labelledby="statement-label">
       <span id="statement-label" className="eyebrow statement__label">
         Why nexora
       </span>

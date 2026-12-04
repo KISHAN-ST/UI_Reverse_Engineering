@@ -70,7 +70,7 @@ These are minimal, reversible decisions made where the written spec left gaps. E
 
 ## Live-review changes (team requests, 4 Dec)
 
-- **Why nexora** eyebrow added to the left of the brand statement. It sits beside the paragraph at 1280 px and above, and above it on narrower screens. The statement type was reduced slightly so the observed line breaks still fit.
+- **Why nexora** eyebrow added to the left of the brand statement, at the far-left edge (aligned with THE DEPARTMENTS) and on the same baseline as "We carry…" at 1280 px and above. It sits above the paragraph on narrower screens. The statistics row also runs full width. The statement type was reduced slightly so the observed line breaks still fit.
 - **Statistics:** a full-width top rule, with the three dividers starting on it.
 - **Departments, Featured, Launch Special, Assurances:** run nearly edge to edge with a 12 px inset (`--edge` in `tokens.css`; set it to 0 for literally no space). The department aside is now grey and right-aligned.
 - **The Edit** eyebrow added above "What people are actually buying".
