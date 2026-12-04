@@ -63,6 +63,9 @@
 - ✅ Countdown: OFFER CLOSES IN, DAYS / HRS / MIN / SEC, ticks each second, leading zeros, tabular numerals, fixed deadline (survives refresh), stops at zero with an "ended" state
 - 🟡 Deadline is a documented demonstration value
 
+## Assurances box
+- ✅ Rounded box, four equal panels with dividers, circled icon top-left, title below (2×2 below 900 px)
+
 ## Functional
 - ✅ Catalogue (all / department / search / collection), product detail, wishlist page
 - ✅ Cart drawer: quantity +/− (capped at stock), remove, subtotal; persisted in localStorage
@@ -72,5 +75,5 @@
 - ✅ Responsive at 1920 / 1440 / 1280 / 1024 / 768 / 390 with 0 px horizontal overflow
 - ✅ `prefers-reduced-motion` respected (marquee stops, reveal shows final state, springs snap)
 - ✅ Semantic landmarks, labelled buttons, visible focus rings, keyboard support
-- ✅ ESLint clean; production build passes; 26 Playwright tests pass
+- ✅ ESLint clean; production build passes; 27 Playwright tests pass
 - ⏳ Vercel deployment needs an authorised account (see the implementation report)

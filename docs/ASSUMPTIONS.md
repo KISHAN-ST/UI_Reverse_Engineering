@@ -41,7 +41,13 @@ These are minimal, reversible decisions made where the written spec left gaps. E
 - **Offers** scrolls to the Launch Special banner (`/#offers`).
 - **Checkout** is disabled. No payment or personal data is collected.
 
+## Assurances box (added after the Launch Special, per team request)
+
+- One rounded box split into four equal panels: *Sealed & genuine*, *Express by default*, *7-day replacement*, *Humans on call*.
+- Icons (assumed): shield-check, truck, rotate-ccw, headset, each in a white circle top-left. Titles sit straight below the icons.
+- No sub-copy was given, so none was invented. Background is the light surface grey with thin dividers.
+
 ## Not included (per instructions)
 
 - No TEAM-001 watermark or timestamp background.
-- No footer or extra homepage sections after the Launch Special banner.
+- No footer. The only section after the Launch Special is the Assurances box the team requested.

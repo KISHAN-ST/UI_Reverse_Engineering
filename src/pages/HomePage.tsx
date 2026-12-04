@@ -1,3 +1,4 @@
+import { Assurances } from '../components/Assurances/Assurances'
 import { BenefitsMarquee } from '../components/BenefitsMarquee/BenefitsMarquee'
 import { BrandStatement } from '../components/BrandStatement/BrandStatement'
 import { Departments } from '../components/Departments/Departments'
@@ -22,6 +23,7 @@ export function HomePage() {
       <FeaturedProducts />
       <Spotlight />
       <LaunchOffer />
+      <Assurances />
     </>
   )
 }

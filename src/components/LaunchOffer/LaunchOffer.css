@@ -1,6 +1,6 @@
 .offer {
   padding-top: var(--section-gap);
-  padding-bottom: var(--section-gap);
+  padding-bottom: clamp(1.5rem, 3vw, 2.5rem);
 }
 
 .offer__box {

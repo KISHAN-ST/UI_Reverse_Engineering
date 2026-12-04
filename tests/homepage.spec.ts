@@ -293,3 +293,18 @@ for (const width of [1920, 1280, 1024, 768, 390]) {
     expect(cols).toBe(width > 1024 ? 4 : 2)
   })
 }
+
+test('assurances box sits after the launch offer with four equal panels', async ({ page }) => {
+  const box = page.getByTestId('assurances')
+  await box.scrollIntoViewIfNeeded()
+  const items = box.locator('.assurances__item')
+  await expect(items).toHaveCount(4)
+  await expect(items.nth(0)).toContainText('Sealed & genuine')
+  await expect(items.nth(1)).toContainText('Express by default')
+  await expect(items.nth(2)).toContainText('7-day replacement')
+  await expect(items.nth(3)).toContainText('Humans on call')
+  const widths = await items.evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().width)))
+  expect(Math.max(...widths) - Math.min(...widths)).toBeLessThanOrEqual(1)
+  const offerBottom = await page.locator('#offers').evaluate((el) => el.getBoundingClientRect().bottom)
+  expect((await box.boundingBox())!.y).toBeGreaterThan(offerBottom - 1)
+})
