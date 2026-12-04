@@ -1,0 +1,47 @@
+# Assumptions & unresolved details
+
+These are minimal, reversible decisions made where the written spec left gaps. Every value lives in a config, data or token file so it can be corrected without touching component logic.
+
+## Data
+
+| Item | Assumption | Where to change |
+|---|---|---|
+| Products beyond the 4 observed | 20 **demonstration** products were added (`confirmed: false`) so the departments match the observed counts 6/2/5/2/2/7 = 24. Their names, prices, ratings and stock are mock data. | `src/data/products.ts` |
+| Original (strikethrough) prices | None were observed, so none are set. The UI supports them via `originalPrice`. | `src/data/products.ts` |
+| Trending / Just landed collections | Demonstration selections from the dataset. | `featuredCollections` in `products.ts` |
+| Spotlight products | Demonstration selection of 6. | `spotlightProductIds` in `products.ts` |
+| Stock levels | Simulated per product (`stock`). "Only N left" shows at ≤5. | `products.ts`, `StockBadge.tsx` |
+| Spec sheets | Demonstration data for every product. This is stated on the product page. | `products.ts` |
+| Countdown deadline | **Demonstration** fixed timestamp `2026-12-31T23:59:59+05:30`. It is not official. | `OFFER_DEADLINE_ISO` in `src/data/config.ts` |
+
+## Copy
+
+- *"Quite when you want it. Detail when you need it"* (Headphones) is kept exactly as observed, pending confirmation. It is probably "Quiet".
+- *"marketplace- on purpose"* and *"them- each"* keep the observed hyphen-space. These may be em dashes on the reference site.
+- Hero heading words not explicitly marked italic or bold ("The … that" in Accessories) are set bold.
+
+## Visual estimates
+
+- **Font:** Inter Variable, self-hosted via `@fontsource-variable/inter`. Italic emphasis uses Inter Italic at medium weight. If the reference uses a separate italic display face, swap `--font-italic` in `tokens.css`.
+- **Hero background:** a light warm grey (`#f3f2f0`) with a soft radial glow in the active category colour. This was inferred because a *white* CTA pill must be visible against it and the navbar must start transparent.
+- **Category accents:** purple `#8b5cf6`, blue `#2563eb`, yellow `#f5c518`, green `#22c55e`, pink `#ec4899`, sky `#38bdf8`.
+- **Ring cards:** soft white rounded cards with the device art. Back-facing cards are dimmed rather than hidden, so the ring reads as a ring.
+- **Department card backgrounds:** temporary soft category-tinted gradients (marked *not confirmed* in the spec). No department imagery yet.
+- **Featured "Editor's picks" CTA:** a black pill with a shimmer sweep and a purple fill on hover (the exact animation is unconfirmed).
+- **"Start Shopping":** the same pill treatment in its light variant.
+- **Marquee speed:** 38 s per loop (`--marquee-duration`).
+- **"DRAG THE RING | SCROLL":** treated as a hint only. Mouse-wheel scrolling is not hijacked to rotate the ring.
+- **No automatic carousel rotation**, as specified.
+- **Spotlight cards:** dark rounded cards with brand, name, price, live-stock badge and an arrow button. Each opens the product detail page.
+
+## Routes without a spec
+
+- **Sign in** and **PC Builder** use a minimal, clearly labelled placeholder screen.
+- **New in** links to the catalogue filtered to the *Just landed* collection.
+- **Offers** scrolls to the Launch Special banner (`/#offers`).
+- **Checkout** is disabled. No payment or personal data is collected.
+
+## Not included (per instructions)
+
+- No TEAM-001 watermark or timestamp background.
+- No footer or extra homepage sections after the Launch Special banner.
