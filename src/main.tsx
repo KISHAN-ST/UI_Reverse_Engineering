@@ -7,6 +7,7 @@ import './styles/global.css'
 import App from './App'
 
 // Hosted previews (claude.ai artifacts) can't use path-based URLs, so that build uses hash routing.
+// eslint-disable-next-line react-refresh/only-export-components -- entry file, not a component module
 const Router = import.meta.env.VITE_ROUTER === 'hash' ? HashRouter : BrowserRouter
 
 createRoot(document.getElementById('root')!).render(
