@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { Route, Routes, useLocation } from 'react-router-dom'
 import { CartDrawer } from './components/CartDrawer/CartDrawer'
+import { Footer } from './components/Footer/Footer'
 import { Navbar } from './components/Navbar/Navbar'
 import { Toast } from './components/common/Toast'
 import { CataloguePage } from './pages/CataloguePage'
@@ -8,6 +9,7 @@ import { HomePage } from './pages/HomePage'
 import { NotFoundPage } from './pages/NotFoundPage'
 import { PlaceholderPage } from './pages/PlaceholderPage'
 import { ProductPage } from './pages/ProductPage'
+import { InfoPage } from './pages/InfoPage'
 import { WishlistPage } from './pages/WishlistPage'
 
 function ScrollManager() {
@@ -61,9 +63,11 @@ export default function App() {
               />
             }
           />
+          <Route path="/info/:page" element={<InfoPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </main>
+      <Footer />
       <CartDrawer />
       <Toast />
     </>

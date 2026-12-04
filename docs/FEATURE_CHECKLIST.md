@@ -72,6 +72,15 @@
 ## Customers
 - ✅ Eyebrow, avatar list with purple active state, outlined purple quote mark, quote + name + BOUGHT line, click to switch
 
+## The Drop newsletter
+- ✅ Two-column black band, purple eyebrow, white heading + grey italic line, bottom-border input, white circle arrow submit
+- ✅ Email validation, inline error, confirmation state
+- 🟡 No subscription backend (address not stored or sent)
+
+## Footer
+- ✅ Contact rows with purple icons, social icons, Shop / Account / Company columns, gradient wordmark, round arrow button
+- 🟡 Social links and Profile/Orders/About/Contact/FAQ pages are placeholders
+
 ## Functional
 - ✅ Catalogue (all / department / search / collection), product detail, wishlist page
 - ✅ Cart drawer: quantity +/− (capped at stock), remove, subtotal; persisted in localStorage
@@ -81,5 +90,5 @@
 - ✅ Responsive at 1920 / 1440 / 1280 / 1024 / 768 / 390 with 0 px horizontal overflow
 - ✅ `prefers-reduced-motion` respected (marquee stops, reveal shows final state, springs snap)
 - ✅ Semantic landmarks, labelled buttons, visible focus rings, keyboard support
-- ✅ ESLint clean; production build passes; 29 Playwright tests pass
+- ✅ ESLint clean; production build passes; 31 Playwright tests pass
 - ⏳ Vercel deployment needs an authorised account (see the implementation report)

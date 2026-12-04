@@ -1,0 +1,164 @@
+/* Continues the newsletter's black background. */
+.footer {
+  background: #0a0a0a;
+  color: #b8b8b8;
+  overflow: hidden;
+}
+
+.footer__inner {
+  padding-top: 0;
+}
+
+.footer__top {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr));
+  gap: 2.5rem clamp(1.5rem, 3vw, 3rem);
+  padding-top: clamp(1rem, 0.5rem + 1.5vw, 2rem);
+}
+
+.footer__contact {
+  font-style: normal;
+  display: grid;
+  gap: 1.1rem;
+  align-content: start;
+  font-size: 0.95rem;
+}
+
+.footer__contact p {
+  display: flex;
+  gap: 0.8rem;
+  align-items: flex-start;
+  max-width: 30ch;
+}
+
+.footer__contact svg {
+  flex-shrink: 0;
+  color: var(--color-light-purple);
+  margin-top: 0.15rem;
+}
+
+.footer__socials {
+  display: flex;
+  gap: 1rem;
+  margin-top: 0.25rem;
+}
+
+.footer__social {
+  display: grid;
+  place-items: center;
+  color: var(--color-white);
+  opacity: 0.85;
+  transition: color var(--dur-fast), opacity var(--dur-fast), transform var(--dur-fast);
+}
+
+.footer__contact .footer__social svg {
+  color: inherit;
+  margin-top: 0;
+}
+
+.footer__social:hover {
+  color: var(--color-light-purple);
+  opacity: 1;
+  transform: translateY(-2px);
+}
+
+.footer__col h3 {
+  margin-bottom: 1.1rem;
+  font-size: 0.95rem;
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--color-white);
+}
+
+.footer__col ul {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.footer__col a,
+.footer__col button {
+  font-size: 0.92rem;
+  color: #b8b8b8;
+  transition: color var(--dur-fast);
+}
+
+.footer__col a:hover,
+.footer__col button:hover {
+  color: var(--color-white);
+}
+
+/* Giant wordmark with a light-to-dark grey gradient. */
+.footer__brand {
+  position: relative;
+  margin-top: clamp(3rem, 2rem + 4vw, 5.5rem);
+  padding-bottom: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.footer__wordmark {
+  font-size: clamp(5rem, 30vw, 34rem);
+  font-weight: 900;
+  line-height: 0.8;
+  letter-spacing: -0.065em;
+  /* Optical centring: tight tracking leaves trailing space after the last letter. */
+  padding-right: 0.04em;
+  white-space: nowrap;
+  text-align: center;
+  background: linear-gradient(180deg, #d6d6d6 0%, #8c8c8c 45%, #2e2e2e 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  user-select: none;
+}
+
+.footer__top-btn {
+  position: absolute;
+  left: 50%;
+  bottom: 0.75rem;
+  translate: -50% 0;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #1e1e1e;
+  color: var(--color-white);
+  border: 1px solid #2c2c2c;
+  animation: footer-bob 2.4s var(--ease-in-out) infinite;
+  transition: background var(--dur-base);
+}
+
+.footer__top-btn:hover {
+  background: var(--color-purple);
+  animation-play-state: paused;
+}
+
+.footer__top-btn svg {
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+/* Points down at rest (as observed); flips up on hover to show it returns to the top. */
+.footer__top-btn:hover svg {
+  transform: rotate(180deg);
+}
+
+@keyframes footer-bob {
+  50% {
+    transform: translateY(4px);
+  }
+}
+
+@media (max-width: 900px) {
+  .footer__top {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .footer__contact {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 480px) {
+  .footer__top {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

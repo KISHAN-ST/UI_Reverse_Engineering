@@ -1,5 +1,6 @@
 import { Assurances } from '../components/Assurances/Assurances'
 import { BrandMarquee } from '../components/BrandMarquee/BrandMarquee'
+import { Newsletter } from '../components/Newsletter/Newsletter'
 import { BenefitsMarquee } from '../components/BenefitsMarquee/BenefitsMarquee'
 import { BrandStatement } from '../components/BrandStatement/BrandStatement'
 import { Departments } from '../components/Departments/Departments'
@@ -28,6 +29,7 @@ export function HomePage() {
       <Assurances />
       <BrandMarquee />
       <Testimonials />
+      <Newsletter />
     </>
   )
 }

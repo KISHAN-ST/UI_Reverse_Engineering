@@ -64,7 +64,21 @@ These are minimal, reversible decisions made where the written spec left gaps. E
 - **Customers:** a "—— CUSTOMERS" eyebrow, three people with initial avatars (the active one has a purple circle and bold name), and an outlined purple "99" quote mark, the quote, and the name with "BOUGHT …". Clicking a person swaps the quote. There is no auto-rotation, because none was confirmed.
 - **Quotes:** transcribed exactly as observed, including "overskill", "didnt" and "--". They are the fictional store's demo copy, not real reviews.
 
+## The Drop newsletter and footer (added from screenshot, 4 Dec)
+
+- **The Drop:** black two-column band with a purple "THE DROP" eyebrow, the bold white heading "One email a week.", and "Only when it's worth it." in faded grey italic. The email field has only a long bottom border, with a white circular submit button holding a black arrow, and the observed helper text below.
+  - The email is validated in the browser. A valid address shows a confirmation and an invalid one shows an inline error.
+  - **No subscription service is connected and the address is not stored or sent anywhere.**
+- **Footer:** the same black continues from the newsletter.
+  - Contact rows with purple icons: NEXORA HQ, Koramangala, Bangalore 560034 · +91 1800-NEXORA · support@nexora.com.
+  - Four white outline social icons, drawn locally because Lucide removed brand icons. They don't link anywhere yet, because no accounts were given.
+  - SHOP, ACCOUNT and COMPANY columns. The six departments link to the catalogue, Wishlist goes to the wishlist, Cart opens the bag, Sign in goes to its placeholder, and Offers scrolls to the banner.
+  - Profile, Orders, Create account, About, Contact and FAQ open minimal placeholder pages at `/info/...`.
+- **Wordmark:** a giant lowercase "nexora" with a light-to-dark grey gradient, about 92% of the width, plus a small round arrow button overlapping its bottom edge.
+  - The arrow points down, as observed. Its behaviour wasn't specified, so it scrolls back to the top and flips to point up on hover.
+- The footer appears on every page.
+
 ## Not included (per instructions)
 
 - No TEAM-001 watermark or timestamp background.
-- No footer. The only section after the Launch Special is the Assurances box the team requested.
+- Sections after the Launch Special are only those the team supplied: Assurances, brand strip, Customers, The Drop and the footer.

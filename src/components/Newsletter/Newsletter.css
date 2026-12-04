@@ -1,0 +1,120 @@
+.drop {
+  background: var(--color-black-deep, #0a0a0a);
+  color: var(--color-white);
+  padding-top: clamp(3rem, 2rem + 4vw, 5.5rem);
+  padding-bottom: clamp(2.5rem, 1.5rem + 3vw, 4.5rem);
+}
+
+.drop__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 2rem clamp(2rem, 5vw, 6rem);
+  align-items: start;
+}
+
+.drop__title {
+  margin-top: 1rem;
+  font-size: clamp(2.2rem, 1.3rem + 3vw, 4.2rem);
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking-tight);
+  line-height: 1.05;
+}
+
+.drop__title em {
+  display: block;
+  margin-top: 0.3rem;
+  font-weight: var(--weight-semibold);
+  color: #8a8a8a;
+  font-size: 0.82em;
+}
+
+.drop__form-wrap {
+  padding-top: clamp(0.5rem, 2vw, 2rem);
+}
+
+.drop__form {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  border-bottom: 1px solid #5a5a5a;
+  padding-bottom: 1rem;
+  transition: border-color var(--dur-base);
+}
+
+.drop__form:focus-within {
+  border-color: var(--color-white);
+}
+
+.drop__form input {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--color-white);
+  font-size: 1.05rem;
+}
+
+.drop__form input::placeholder {
+  color: #8a8a8a;
+}
+
+.drop__form input[aria-invalid='true'] {
+  color: #fca5a5;
+}
+
+.drop__submit {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--color-white);
+  color: var(--color-black);
+  transition: background var(--dur-base), color var(--dur-base), transform var(--dur-base) var(--ease-out);
+}
+
+.drop__submit:hover {
+  background: var(--color-purple);
+  color: var(--color-white);
+  transform: translateX(3px);
+}
+
+.drop__note {
+  margin-top: 1.25rem;
+  max-width: 44ch;
+  font-size: 0.88rem;
+  color: #9a9a9a;
+}
+
+.drop__note.is-error {
+  color: #fca5a5;
+}
+
+.drop__done {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  min-height: 62px;
+  border-bottom: 1px solid #5a5a5a;
+  padding-bottom: 1rem;
+  font-size: 1.1rem;
+  font-weight: var(--weight-medium);
+}
+
+.drop__done-icon {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--color-purple);
+}
+
+@media (max-width: 768px) {
+  .drop__inner {
+    grid-template-columns: 1fr;
+  }
+}
