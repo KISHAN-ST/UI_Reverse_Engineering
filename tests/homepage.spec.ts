@@ -459,14 +459,31 @@ test('PC Builder: categories, 4 option cards, live viewer, zoom/rotate, add buil
   await page.getByTestId('pc-open').fill('100')
   await expect.poll(() => cpuSlot.evaluate((el) => (el as HTMLElement).style.transform)).not.toBe(t0)
 
-  await expect(page.getByTestId('pc-power')).toContainText('W')
-  await page.getByTestId('pc-extra').first().check() // + ₹2,499 assembly
-  await expect(page.getByTestId('pc-total')).toHaveText('₹37,497')
+  await expect(page.getByTestId('pc-power')).toContainText('105 W') // 65W CPU + 40W board
+  await expect(page.getByTestId('pc-chips')).toContainText('Arcline B760 Wave')
+  await expect(page.getByText('Choose a part for every slot.')).toBeVisible()
+  await expect(page.getByTestId('pc-add-bottom')).toBeDisabled() // incomplete build
 
+  // Fill the remaining slots with the first option each.
+  for (const s of ['memory', 'graphics', 'cooler', 'power', 'case', 'storage']) {
+    await page.getByTestId(`pc-slot-${s}`).click()
+    await page.getByTestId('pc-card').first().click()
+  }
+  await expect(page.getByTestId('pc-caution')).toHaveCount(0)
+  await expect(page.getByText('Choose a part for every slot.')).toHaveCount(0)
+  await expect(page.getByTestId('pc-total')).toHaveText('₹1,06,992')
   await page.getByTestId('pc-add-bottom').click()
-  await expect(page.getByTestId('cart-line')).toHaveCount(3)
-  await expect(page.getByTestId('cart-subtotal')).toHaveText('₹37,497')
+  await expect(page.getByTestId('cart-line')).toHaveCount(8)
+  await expect(page.getByTestId('cart-subtotal')).toHaveText('₹1,06,992')
   await page.keyboard.press('Escape')
+
+  // A Socket C9 board with a Socket V7 processor is flagged in red with details.
+  await page.getByTestId('pc-slot-motherboard').click()
+  await page.getByTestId('pc-card').nth(2).click()
+  await expect(page.getByTestId('pc-caution')).toContainText('Socket V7')
+  await expect(page.getByTestId('pc-slot-processor')).toHaveClass(/is-clash/)
+  await expect(page.getByTestId('pc-slot-motherboard')).toHaveCSS('border-color', 'rgb(239, 68, 68)')
+  await expect(page.getByTestId('pc-add-bottom')).toBeDisabled()
 
   await page.getByTestId('pc-restart').click()
   await expect(page.getByTestId('pc-total')).toHaveText('₹0')

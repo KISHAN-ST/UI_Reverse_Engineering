@@ -1,9 +1,9 @@
 import { motion, useMotionValue, useSpring } from 'framer-motion'
-import { Check, Minus, Plus, RotateCcw, RotateCw, ShoppingBag } from 'lucide-react'
+import { AlertTriangle, Check, Minus, Plus, RotateCw, ShoppingBag, ShoppingCart, Zap } from 'lucide-react'
 import { useState } from 'react'
 import { PcViewer } from '../components/PcBuilder/PcViewer'
 import { formatPrice } from '../data/config'
-import { buildAdjustments, partsForSlot, pcPartById, pcSlots, psuWatts, type PcPart, type PcSlot } from '../data/pcParts'
+import { checkBuild, partsForSlot, pcPartById, pcSlots, type PcPart, type PcSlot } from '../data/pcParts'
 import { usePcStore } from '../store/usePcStore'
 import { useShopStore } from '../store/useShopStore'
 import { useUiStore } from '../store/useUiStore'
@@ -19,8 +19,6 @@ export function PcBuilderPage() {
   const build = usePcStore((s) => s.build)
   const choose = usePcStore((s) => s.choose)
   const clear = usePcStore((s) => s.clear)
-  const extras = usePcStore((s) => s.extras)
-  const toggleExtra = usePcStore((s) => s.toggleExtra)
   const addToCart = useShopStore((s) => s.addToCart)
   const showToast = useUiStore((s) => s.showToast)
   const openCart = useUiStore((s) => s.openCart)
@@ -40,10 +38,10 @@ export function PcBuilderPage() {
   const chosen = pcSlots.filter(({ id }) => parts[id])
   const total = chosen.reduce((sum, { id }) => sum + (parts[id]?.price ?? 0), 0)
   const draw = chosen.reduce((sum, { id }) => sum + (parts[id]?.watts ?? 0), 0)
-  const psu = psuWatts(parts.power)
-  const loadPct = psu ? Math.round((draw / psu) * 100) : Math.min(100, Math.round((draw / 1000) * 100))
-  const chosenExtras = buildAdjustments.filter((x) => extras.includes(x.id))
-  const extrasTotal = chosenExtras.reduce((sum, x) => sum + x.price, 0)
+  const issues = checkBuild(parts)
+  const flagged = new Set(issues.flatMap((x) => x.slots))
+  const complete = chosen.length === pcSlots.length
+  const canAdd = complete && issues.length === 0
   const options = partsForSlot(slot)
   const slotLabel = pcSlots.find((s) => s.id === slot)!.label
 
@@ -54,10 +52,9 @@ export function PcBuilderPage() {
   }
 
   const addBuild = () => {
-    if (!chosen.length) return
+    if (!canAdd) return
     chosen.forEach(({ id }) => addToCart(parts[id]!.id))
-    chosenExtras.forEach((x) => addToCart(x.id))
-    showToast(`Build added: ${chosen.length} ${chosen.length === 1 ? 'part' : 'parts'} · ${formatPrice(total + extrasTotal)}`)
+    showToast(`PC added: ${chosen.length} parts · ${formatPrice(total)}`)
     openCart()
   }
 
@@ -94,7 +91,8 @@ export function PcBuilderPage() {
                 <li key={s.id}>
                   <button
                     type="button"
-                    className={`pcb-slot ${slot === s.id ? 'is-active' : ''} ${p ? 'is-done' : ''}`}
+                    className={`pcb-slot ${slot === s.id ? 'is-active' : ''} ${p ? 'is-done' : ''} ${flagged.has(s.id) ? 'is-clash' : ''}`}
+                    aria-invalid={flagged.has(s.id) || undefined}
                     aria-current={slot === s.id ? 'step' : undefined}
                     onClick={() => setSlot(s.id)}
                     data-testid={`pc-slot-${s.id}`}
@@ -104,8 +102,12 @@ export function PcBuilderPage() {
                       <span className="pcb-slot__pick">{p ? p.name : 'Not selected'}</span>
                     </span>
                     {p ? (
-                      <span className="pcb-slot__tick" aria-label="Selected" data-testid="pc-slot-tick">
-                        <Check size={12} strokeWidth={3.5} />
+                      <span
+                        className="pcb-slot__tick"
+                        aria-label={flagged.has(s.id) ? 'Selected, not compatible' : 'Selected'}
+                        data-testid="pc-slot-tick"
+                      >
+                        {flagged.has(s.id) ? <span aria-hidden="true">!</span> : <Check size={12} strokeWidth={3.5} />}
                       </span>
                     ) : null}
                   </button>
@@ -172,7 +174,7 @@ export function PcBuilderPage() {
                 type="button"
                 className="pcb__add"
                 onClick={addBuild}
-                disabled={!chosen.length}
+                disabled={!canAdd}
                 data-testid="pc-add"
               >
                 <ShoppingBag size={16} aria-hidden="true" />
@@ -239,124 +241,75 @@ export function PcBuilderPage() {
               </p>
             </div>
 
-            {/* 2 · Power use */}
-            <div className="pcb__block" data-testid="pc-power">
-              <div className="pcb__block-head">
-                <h3>Power use</h3>
-                <span className="tabular">
-                  ~{draw}W{psu ? ` of ${psu}W` : ''}
-                </span>
-              </div>
-              {chosen.some(({ id }) => parts[id]!.watts > 0) ? (
-                <ul className="pcb__watts">
-                  {chosen
-                    .filter(({ id }) => parts[id]!.watts > 0)
-                    .map(({ id, label }) => (
-                      <li key={id}>
-                        <span>{label}</span>
-                        <span className="tabular">{parts[id]!.watts}W</span>
+            {/* Compatibility caution */}
+            {issues.length ? (
+              <div className="pcb__caution" role="alert" data-testid="pc-caution">
+                <AlertTriangle size={18} aria-hidden="true" />
+                <div>
+                  <strong>
+                    {issues.length === 1 ? 'Compatibility issue' : `${issues.length} compatibility issues`}
+                  </strong>
+                  <ul>
+                    {issues.map((x) => (
+                      <li key={x.title}>
+                        <b>{x.title}.</b> {x.detail}
                       </li>
                     ))}
-                </ul>
-              ) : null}
-              <p className="pcb__power-note" data-testid="pc-power-note">
-                {draw === 0
-                  ? 'Pick parts to see how much power your build draws.'
-                  : psu
-                    ? loadPct > 80
-                      ? `Your parts draw about ${draw}W, which is ${loadPct}% of the ${psu}W power supply. That's tight, so a bigger supply is safer.`
-                      : `Your parts draw about ${draw}W at full load, which is ${loadPct}% of the ${psu}W power supply. That leaves ${psu - draw}W spare.`
-                    : `Your parts draw about ${draw}W at full load. Choose a power supply of at least ${Math.ceil((draw * 1.3) / 50) * 50}W.`}
-              </p>
-            </div>
-
-            {/* 3 · Parts */}
-            <div className="pcb__block">
-              <div className="pcb__block-head">
-                <h3>Parts</h3>
-                <span>
-                  {chosen.length}/{pcSlots.length}
-                </span>
+                  </ul>
+                </div>
               </div>
-              {chosen.length ? (
-                <ul className="pcb__lines">
-                  {chosen.map(({ id, label }) => (
-                    <li key={id}>
-                      <span>{label}</span>
-                      <span className="pcb__summary-name">{parts[id]!.name}</span>
-                      <span className="tabular">{formatPrice(parts[id]!.price)}</span>
-                    </li>
-                  ))}
-                </ul>
-              ) : (
-                <p className="pcb__empty">Pick a component to start your build.</p>
-              )}
-            </div>
+            ) : null}
 
-            {/* 4 · Build adjustments */}
-            <div className="pcb__block">
-              <div className="pcb__block-head">
-                <h3>Build adjustments</h3>
-              </div>
-              <ul className="pcb__extras">
-                {buildAdjustments.map((x) => {
-                  const on = extras.includes(x.id)
-                  return (
-                    <li key={x.id}>
-                      <label className={`pcb__extra ${on ? 'is-on' : ''}`}>
-                        <input
-                          type="checkbox"
-                          checked={on}
-                          onChange={() => toggleExtra(x.id)}
-                          data-testid="pc-extra"
-                        />
-                        <span className="pcb__extra-text">
-                          <strong>{x.name}</strong>
-                          <small>{x.spec}</small>
-                        </span>
-                        <span className="tabular">+{formatPrice(x.price)}</span>
-                      </label>
-                    </li>
-                  )
-                })}
+            {/* Selected parts, one pill after another */}
+            {chosen.length ? (
+              <ul className="pcb__chips" aria-label="Selected parts" data-testid="pc-chips">
+                {chosen.map(({ id }) => (
+                  <li key={id} className={flagged.has(id) ? 'is-clash' : ''}>
+                    {parts[id]!.name}
+                  </li>
+                ))}
               </ul>
-            </div>
+            ) : null}
 
-            {/* 5 · Price */}
-            <div className="pcb__block pcb__price">
-              <div>
-                <span>Parts</span>
-                <span className="tabular">{formatPrice(total)}</span>
+            <dl className="pcb__rows">
+              <div data-testid="pc-power">
+                <dt>
+                  <Zap size={16} aria-hidden="true" /> Power
+                </dt>
+                <dd className="tabular">{draw} W</dd>
               </div>
               <div>
-                <span>Adjustments</span>
-                <span className="tabular">{formatPrice(extrasTotal)}</span>
+                <dt>
+                  Parts{' '}
+                  <span className="pcb__count">
+                    {chosen.length}/{pcSlots.length}
+                  </span>
+                </dt>
+                <dd className="tabular" data-testid="pc-parts-total">
+                  {formatPrice(total)}
+                </dd>
               </div>
               <div className="pcb__price-total">
-                <span>Total</span>
-                <strong className="tabular" data-testid="pc-total">
-                  {formatPrice(total + extrasTotal)}
-                </strong>
+                <dt>Price</dt>
+                <dd className="tabular" data-testid="pc-total">
+                  {formatPrice(total)}
+                </dd>
               </div>
-            </div>
+            </dl>
 
-            {/* 6 · Add to cart, 7 · Start again */}
+            {!complete ? <p className="pcb__need">Choose a part for every slot.</p> : null}
+
             <button
               type="button"
               className="pcb__cta"
               onClick={addBuild}
-              disabled={!chosen.length}
+              disabled={!canAdd}
               data-testid="pc-add-bottom"
             >
-              <ShoppingBag size={18} aria-hidden="true" /> Add to cart
+              <ShoppingCart size={18} aria-hidden="true" /> Add PC to cart
             </button>
-            <button
-              type="button"
-              className="pcb__restart"
-              onClick={startAgain}
-              data-testid="pc-restart"
-            >
-              <RotateCcw size={15} aria-hidden="true" /> Start again
+            <button type="button" className="pcb__restart" onClick={startAgain} data-testid="pc-restart">
+              Start again
             </button>
           </div>
         </div>

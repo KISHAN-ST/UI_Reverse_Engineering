@@ -115,3 +115,63 @@ export const pcPartById = (id: string | undefined) => pcParts.find((p) => p.id =
 
 /** PSU rated wattage parsed from its spec ("850W · …"). */
 export const psuWatts = (p: PcPart | undefined) => (p ? Number(/(\d+)W/.exec(p.spec)?.[1] ?? 0) : 0)
+
+/** A clash between chosen parts, with the slots to outline in red. */
+export interface BuildIssue {
+  slots: PcSlot[]
+  title: string
+  detail: string
+}
+
+const socketOf = (p: PcPart | undefined) => /Socket (\w+)/.exec(p?.spec ?? '')?.[1]
+const formOf = (p: PcPart | undefined) => /(Mini-ITX|ATX)/.exec(p?.spec ?? '')?.[1]
+const coolerLimit = (p: PcPart | undefined) => Number(/(\d+)W TDP/.exec(p?.spec ?? '')?.[1] ?? 0)
+
+/**
+ * Compatibility rules for the demo catalogue, read from each part's spec line:
+ * processor ↔ motherboard socket, motherboard ↔ case size, air-cooler rating ↔ processor
+ * draw, and power-supply headroom (at least 20% above the estimated draw).
+ */
+export function checkBuild(parts: Partial<Record<PcSlot, PcPart>>): BuildIssue[] {
+  const issues: BuildIssue[] = []
+  const { processor: cpu, motherboard: board, cooler, power, case: box } = parts
+
+  const cpuSocket = socketOf(cpu)
+  const boardSocket = socketOf(board)
+  if (cpu && board && cpuSocket && boardSocket && cpuSocket !== boardSocket) {
+    issues.push({
+      slots: ['processor', 'motherboard'],
+      title: 'Processor and motherboard don’t fit',
+      detail: `${cpu.name} uses Socket ${cpuSocket}, but ${board.name} has Socket ${boardSocket}. Pick a board with Socket ${cpuSocket}.`,
+    })
+  }
+
+  if (board && box && formOf(board) === 'ATX' && /Mini-ITX/.test(box.spec)) {
+    issues.push({
+      slots: ['motherboard', 'case'],
+      title: 'Motherboard is too big for the case',
+      detail: `${board.name} is an ATX board; ${box.name} only takes Mini-ITX. Choose a mid or full tower.`,
+    })
+  }
+
+  const limit = coolerLimit(cooler)
+  if (cpu && cooler && limit && cpu.watts > limit) {
+    issues.push({
+      slots: ['processor', 'cooler'],
+      title: 'Cooler can’t keep up',
+      detail: `${cpu.name} draws up to ${cpu.watts}W; ${cooler.name} is rated for ${limit}W. Pick a stronger cooler.`,
+    })
+  }
+
+  const draw = Object.values(parts).reduce((sum, p) => sum + (p?.watts ?? 0), 0)
+  const rated = psuWatts(power)
+  if (power && rated && draw * 1.2 > rated) {
+    issues.push({
+      slots: ['power', 'graphics'],
+      title: 'Power supply is too small',
+      detail: `Your parts draw about ${draw}W; ${power.name} gives ${rated}W. Choose at least ${Math.ceil((draw * 1.2) / 50) * 50}W.`,
+    })
+  }
+
+  return issues
+}
