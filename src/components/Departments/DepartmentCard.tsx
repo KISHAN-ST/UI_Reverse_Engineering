@@ -1,5 +1,5 @@
 import { motion, useSpring } from 'framer-motion'
-import { useRef } from 'react'
+import { useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { departmentImages } from '../../data/assets'
 import { categoryCount } from '../../data/products'
@@ -23,7 +23,8 @@ export function DepartmentCard({ category, area }: { category: Category; area: s
   const rotateY = useSpring(0, spring)
   const z = useSpring(0, spring)
   const count = categoryCount(category.slug)
-  const image = departmentImages[category.slug]
+  const [imgFailed, setImgFailed] = useState(false)
+  const image = imgFailed ? undefined : departmentImages[category.slug]
 
   /**
    * Pointer position relative to the card centre, normalised to -1..1.
@@ -63,7 +64,7 @@ export function DepartmentCard({ category, area }: { category: Category; area: s
     <motion.a
       ref={ref}
       href={`/shop/${category.slug}`}
-      className={`dept-card dept-card--${area}`}
+      className={`dept-card dept-card--${area} ${image ? 'dept-card--photo' : ''}`}
       style={
         {
           gridArea: area,
@@ -104,7 +105,12 @@ export function DepartmentCard({ category, area }: { category: Category; area: s
       data-testid={`dept-${category.slug}`}
       aria-label={`${category.name}, ${count} devices`}
     >
-      {image ? <img className="dept-card__img" src={image} alt="" loading="lazy" /> : null}
+      {image ? (
+        <>
+          <img className="dept-card__img" src={image} alt="" loading="lazy" onError={() => setImgFailed(true)} />
+          <span className="dept-card__scrim" aria-hidden="true" />
+        </>
+      ) : null}
       <div className="dept-card__top">
         <span className="dept-card__icon">
           <CategoryIcon slug={category.slug} size={22} strokeWidth={1.7} />

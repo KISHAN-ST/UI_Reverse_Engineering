@@ -88,7 +88,7 @@ export function PcBuilderPage() {
         {/* ── Left: component categories ── */}
         <nav className="pcb__slots" aria-label="Components">
           <ol>
-            {pcSlots.map((s, i) => {
+            {pcSlots.map((s) => {
               const p = parts[s.id]
               return (
                 <li key={s.id}>
@@ -99,13 +99,15 @@ export function PcBuilderPage() {
                     onClick={() => setSlot(s.id)}
                     data-testid={`pc-slot-${s.id}`}
                   >
-                    <span className="pcb-slot__num" aria-hidden="true">
-                      {p ? <Check size={14} strokeWidth={3} /> : String(i + 1).padStart(2, '0')}
-                    </span>
                     <span className="pcb-slot__text">
                       <span className="pcb-slot__label">{s.label}</span>
                       <span className="pcb-slot__pick">{p ? p.name : 'Not selected'}</span>
                     </span>
+                    {p ? (
+                      <span className="pcb-slot__tick" aria-label="Selected" data-testid="pc-slot-tick">
+                        <Check size={12} strokeWidth={3.5} />
+                      </span>
+                    ) : null}
                   </button>
                 </li>
               )
@@ -245,18 +247,26 @@ export function PcBuilderPage() {
                   ~{draw}W{psu ? ` of ${psu}W` : ''}
                 </span>
               </div>
-              <div className="pcb__meter" role="meter" aria-valuemin={0} aria-valuemax={psu || 1000} aria-valuenow={draw} aria-label="Estimated power draw">
-                <span
-                  className={`pcb__meter-fill ${loadPct > 80 ? 'is-warn' : ''}`}
-                  style={{ width: `${Math.min(100, loadPct)}%` }}
-                />
-              </div>
-              <p className="pcb__hint">
-                {psu
-                  ? loadPct > 80
-                    ? 'Tight: pick a bigger power supply for headroom.'
-                    : `${100 - loadPct}% headroom on your power supply.`
-                  : 'Choose a power supply to see headroom.'}
+              {chosen.some(({ id }) => parts[id]!.watts > 0) ? (
+                <ul className="pcb__watts">
+                  {chosen
+                    .filter(({ id }) => parts[id]!.watts > 0)
+                    .map(({ id, label }) => (
+                      <li key={id}>
+                        <span>{label}</span>
+                        <span className="tabular">{parts[id]!.watts}W</span>
+                      </li>
+                    ))}
+                </ul>
+              ) : null}
+              <p className="pcb__power-note" data-testid="pc-power-note">
+                {draw === 0
+                  ? 'Pick parts to see how much power your build draws.'
+                  : psu
+                    ? loadPct > 80
+                      ? `Your parts draw about ${draw}W, which is ${loadPct}% of the ${psu}W power supply. That's tight, so a bigger supply is safer.`
+                      : `Your parts draw about ${draw}W at full load, which is ${loadPct}% of the ${psu}W power supply. That leaves ${psu - draw}W spare.`
+                    : `Your parts draw about ${draw}W at full load. Choose a power supply of at least ${Math.ceil((draw * 1.3) / 50) * 50}W.`}
               </p>
             </div>
 

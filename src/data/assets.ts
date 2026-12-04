@@ -43,13 +43,14 @@ export const menuCoverImages: Record<string, string | undefined> = {
   smartphones: local('apple-iphone-16-pro-max'),
 }
 
+/** Department bento covers (photo fills the card, text sits on a dark scrim). */
 export const departmentImages: Record<string, string | undefined> = {
-  smartphones: undefined, // '/images/departments/department-smartphones.webp'
-  laptops: undefined,
-  headphones: undefined,
-  smartwatches: undefined,
-  tablets: undefined,
-  accessories: undefined,
+  smartphones: local('apple-iphone-16-pro-max'),
+  laptops: local('apple-macbook-pro-14-m4'),
+  headphones: local('sony-wh-1000xm5'),
+  smartwatches: unsplash(PHOTO.appleWatch, 1000),
+  tablets: unsplash(PHOTO.ipadPro, 1000),
+  accessories: local('apple-airpods-pro-2'),
 }
 
 /** Products without an entry keep the drawn illustration. */

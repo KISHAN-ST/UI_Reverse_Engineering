@@ -141,3 +141,11 @@ These are minimal, reversible decisions made where the written spec left gaps. E
 
 - No TEAM-001 watermark or timestamp background.
 - Sections after the Launch Special are only those the team supplied: Assurances, brand strip, Customers, The Drop and the footer.
+
+## Team-requested tweaks (4 Dec 2026)
+
+- **PC Builder:** the panel under the viewer is white. Power use is a plain per-part wattage list with one sentence explaining the draw against the chosen power supply; there's no meter. Chosen categories show a small green tick in the top-right corner (no numbered circles). Wattages are sample estimates, not manufacturer TDP figures.
+- **Navbar off the homepage:** on every page except `/`, the navbar tucks away once you scroll past ~80px, and a thin purple progress line at the top shows how far down the page you are. It comes back when you return to the top.
+- **Departments bento:** cards use product photos with a dark scrim and white text. Smartwatches and Tablets use hotlinked Unsplash photos; where those are blocked (the claude.ai preview), those two cards keep their pastel gradient.
+- **Offers:** the "Special offer" tag uses a tag icon and sits top-left; "Copy code" is a purple button aligned right.
+- **Shop menu:** "View all devices" was removed; cover titles scale to fit the cover.

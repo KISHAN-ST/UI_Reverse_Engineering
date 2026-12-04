@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from 'framer-motion'
-import { Check, Copy, IndianRupee, Sparkles } from 'lucide-react'
+import { Check, Copy, IndianRupee, Tag } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { Newsletter } from '../components/Newsletter/Newsletter'
 import { coupons, type Coupon } from '../data/coupons'
@@ -29,7 +29,7 @@ function OfferCard({ coupon, index }: { coupon: Coupon; index: number }) {
       data-testid="offer-card"
     >
       <span className="offer-card__badge">
-        <Sparkles size={14} aria-hidden="true" />
+        <Tag size={14} aria-hidden="true" />
         Special offer
       </span>
       <h2 className="offer-card__title">{coupon.title}</h2>

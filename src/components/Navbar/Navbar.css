@@ -224,6 +224,7 @@
 .shop-menu__preview {
   position: relative;
   aspect-ratio: 1 / 1;
+  container-type: inline-size;
   border-radius: var(--radius-md);
   overflow: hidden;
   background: #121019;
@@ -291,7 +292,8 @@
 
 .shop-menu__name {
   font-family: var(--font-tight);
-  font-size: 2.6rem;
+  /* Scales with the cover so long names (Smartwatches, Accessories) never clip. */
+  font-size: min(2.6rem, 11.5cqi);
   font-weight: 900;
   letter-spacing: -0.055em;
   line-height: 0.92;
@@ -533,4 +535,21 @@
   .logo__word {
     font-size: 1.3rem;
   }
+}
+
+/* Reading progress, shown off the homepage while the navbar is tucked away. */
+.scroll-progress {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 60;
+  height: 4px;
+  background: linear-gradient(90deg, #a78bfa, var(--color-purple), #6d28d9);
+  transform-origin: 0 50%;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-base);
+}
+
+.scroll-progress.is-visible {
+  opacity: 1;
 }

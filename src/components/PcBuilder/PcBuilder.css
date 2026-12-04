@@ -36,6 +36,8 @@
   border-radius: var(--radius-sm);
   text-align: left;
   border: 1px solid transparent;
+  position: relative;
+  padding-right: 2rem;
   transition: background var(--dur-fast), border-color var(--dur-fast);
 }
 
@@ -48,21 +50,17 @@
   border-color: var(--color-purple);
 }
 
-.pcb-slot__num {
-  flex-shrink: 0;
+/* Green tick in the top-right corner once a part is chosen (team request). */
+.pcb-slot__tick {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.55rem;
   display: grid;
   place-items: center;
-  width: 30px;
-  height: 30px;
+  width: 18px;
+  height: 18px;
   border-radius: 50%;
-  background: var(--color-surface-2);
-  font-size: 0.72rem;
-  font-weight: var(--weight-semibold);
-  color: var(--color-muted);
-}
-
-.pcb-slot.is-done .pcb-slot__num {
-  background: var(--color-purple);
+  background: #16a34a;
   color: var(--color-white);
 }
 
@@ -389,7 +387,8 @@
   margin-top: 1rem;
   padding: 0.4rem 1.25rem 1.25rem;
   border-radius: var(--radius-md);
-  background: var(--color-surface);
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
 }
 
 .pcb__block {
@@ -457,23 +456,28 @@
   border: 3px solid var(--color-purple);
 }
 
-.pcb__meter {
-  height: 10px;
-  border-radius: 999px;
-  background: #dcdbe3;
-  overflow: hidden;
+.pcb__watts {
+  display: grid;
+  gap: 0.3rem;
+  font-size: 0.85rem;
 }
 
-.pcb__meter-fill {
-  display: block;
-  height: 100%;
-  border-radius: inherit;
-  background: linear-gradient(90deg, #22c55e, var(--color-purple));
-  transition: width 0.5s var(--ease-out);
+.pcb__watts li {
+  display: flex;
+  justify-content: space-between;
+  color: var(--color-muted);
 }
 
-.pcb__meter-fill.is-warn {
-  background: linear-gradient(90deg, #f59e0b, #ef4444);
+.pcb__watts li span:last-child {
+  color: var(--color-black);
+  font-weight: var(--weight-medium);
+}
+
+.pcb__power-note {
+  margin-top: 0.6rem;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: var(--color-black);
 }
 
 .pcb__lines,

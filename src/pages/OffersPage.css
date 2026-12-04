@@ -47,9 +47,9 @@
 }
 
 .offer-card__badge {
-  position: absolute;
-  top: clamp(1.2rem, 2.5vw, 1.8rem);
-  right: clamp(1.2rem, 2.5vw, 1.8rem);
+  align-self: flex-start;
+  width: fit-content;
+  margin-bottom: 1rem;
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
@@ -101,6 +101,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: space-between;
   gap: 1rem;
 }
 
@@ -119,7 +120,7 @@
   height: 46px;
   padding: 0 1.1rem;
   border-radius: var(--radius-pill);
-  background: var(--color-black);
+  background: var(--color-purple);
   color: var(--color-white);
   font-size: 0.9rem;
   font-weight: var(--weight-semibold);
@@ -127,7 +128,7 @@
 }
 
 .offer-card__copy:hover {
-  background: var(--color-purple);
+  background: #6d28d9;
 }
 
 .offer-card__copy.is-copied {

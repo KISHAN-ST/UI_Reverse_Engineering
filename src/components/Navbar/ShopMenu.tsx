@@ -53,9 +53,6 @@ export function ShopMenu() {
             </li>
           ))}
         </ul>
-        <Link to="/shop" className="shop-menu__all">
-          View all devices
-        </Link>
       </div>
 
       <div className="shop-menu__preview" role="tabpanel" aria-label={`${cat.name} devices`}>
