@@ -57,9 +57,9 @@ function Slot({
   )
 }
 
-const dash = { fill: 'none', stroke: '#d3cfe2', strokeDasharray: '5 5', strokeWidth: 1.5 }
+const dash = { fill: 'none', stroke: 'rgba(255,255,255,0.22)', strokeDasharray: '5 5', strokeWidth: 1.5 }
 const label = (x: number, y: number, t: string) => (
-  <text x={x} y={y} textAnchor="middle" fontSize="9" fill="#9a97ad" fontFamily="Inter, sans-serif">
+  <text x={x} y={y} textAnchor="middle" fontSize="9" fill="rgba(255,255,255,0.42)" fontFamily="Inter, sans-serif">
     {t}
   </text>
 )
@@ -67,7 +67,7 @@ const label = (x: number, y: number, t: string) => (
 function Fan({ cx, cy, r, spin }: { cx: number; cy: number; r: number; spin?: boolean }) {
   return (
     <g>
-      <circle cx={cx} cy={cy} r={r} fill="#ffffff" stroke="#d6d1e6" strokeWidth="2" />
+      <circle cx={cx} cy={cy} r={r} fill="#101016" stroke={ACCENT} strokeOpacity="0.75" strokeWidth="2" className="pcv-rgb" />
       <g className={spin ? 'pcv-spin' : undefined} style={{ transformOrigin: `${cx}px ${cy}px` }}>
         {[0, 72, 144, 216, 288].map((a) => (
           <path
@@ -82,15 +82,16 @@ function Fan({ cx, cy, r, spin }: { cx: number; cy: number; r: number; spin?: bo
           />
         ))}
       </g>
-      <circle cx={cx} cy={cy} r={r * 0.18} fill="#e9e5f6" />
+      <circle cx={cx} cy={cy} r={r * 0.18} fill="#23232c" />
     </g>
   )
 }
 
 /**
- * Simple component view (team request): just the parts, drawn flat on the white stage with
- * light fills, laid out where they sit in a case. The layer still turns (rotateY), zooms and
- * opens up; chosen parts appear in place of their dashed outlines.
+ * A black mid-tower (team reference photo): a CSS 3D box whose side is a tinted glass panel
+ * showing the interior SVG, a front panel with two triangular mesh sections and an RGB strip,
+ * a mesh top and feet. It turns (rotateY), zooms, floats gently and "opens up": chosen parts
+ * light up inside, fans spin, and the exploded view pulls them out through the glass.
  */
 export function PcViewer({ parts, rotateY, scale, highlight, explode }: PcViewerProps) {
   // Shrink the case a little as it opens so the spread-out parts stay in frame.
@@ -99,8 +100,29 @@ export function PcViewer({ parts, rotateY, scale, highlight, explode }: PcViewer
 
   return (
     <div className="pcv-stage">
-      <motion.div className="pcv-box" style={{ rotateY, scale }}>
+      <motion.div className={`pcv-box ${has('case') ? 'has-case' : ''}`} style={{ rotateY, scale }}>
+        <div className="pcv-face pcv-face--back" />
+        <div className="pcv-face pcv-face--left" />
+        <div className="pcv-face pcv-face--top">
+          <span className="pcv-top-mesh" />
+        </div>
+        <div className="pcv-face pcv-face--bottom" />
+        {/* Case front: two triangular mesh sections, power button and an RGB strip. */}
+        <div className="pcv-face pcv-face--right">
+          <span className="pcv-mesh pcv-mesh--upper" />
+          <span className="pcv-mesh pcv-mesh--lower" />
+          <span className="pcv-rgb-strip" />
+          <span className="pcv-power" />
+        </div>
+        {/* Side: tempered glass over the interior. */}
+        <div className="pcv-face pcv-face--front">
           <motion.svg viewBox="0 0 300 420" className="pcv-svg" role="img" aria-label="Your PC build preview" style={{ scale: openScale }}>
+            {/* interior: back plate, cable grommets, rear fan, PSU shroud */}
+            <rect x="0" y="0" width="300" height="420" rx="6" fill="#0a0a0e" />
+            {[70, 120, 170].map((y) => (
+              <rect key={y} x="246" y={y} width="10" height="34" rx="5" fill="#15151b" />
+            ))}
+            <rect x="12" y="300" width="276" height="112" rx="6" fill="#111116" />
             {/* motherboard */}
             <Slot
               explode={explode}
@@ -115,7 +137,11 @@ export function PcViewer({ parts, rotateY, scale, highlight, explode }: PcViewer
                 </>
               }
             >
-              <rect x="34" y="34" width="200" height="250" rx="8" fill="#f5f2ff" stroke="#ddd3fb" strokeWidth="1.5" />
+              <rect x="34" y="34" width="200" height="250" rx="6" fill="#16161d" stroke="#2c2c38" strokeWidth="1.5" />
+              {[64, 96, 128, 160, 192, 224, 256].map((y) => (
+                <path key={y} d={`M44 ${y} H96 l10 8 H224`} stroke="#262633" strokeWidth="1" fill="none" />
+              ))}
+              <rect x="44" y="44" width="30" height="56" rx="3" fill="#22222b" />
             </Slot>
 
             {/* processor */}
@@ -132,8 +158,8 @@ export function PcViewer({ parts, rotateY, scale, highlight, explode }: PcViewer
                 </>
               }
             >
-              <rect x="104" y="70" width="56" height="56" rx="6" fill="#e6e6ec" stroke="#cfcfd9" />
-              <rect x="116" y="82" width="32" height="32" rx="4" fill="#d2d2dc" />
+              <rect x="104" y="70" width="56" height="56" rx="4" fill="#3a3a44" stroke="#55555f" />
+              <rect x="116" y="82" width="32" height="32" rx="3" fill="#9a9aa6" />
             </Slot>
 
             {/* cooler sits over the CPU */}
@@ -168,7 +194,10 @@ export function PcViewer({ parts, rotateY, scale, highlight, explode }: PcViewer
               }
             >
               {[186, 196, 206].map((x, i) => (
-                <rect key={x} x={x} y="56" width="7" height="98" rx="2" fill={i === 1 ? '#ede9fe' : '#ddd6fe'} stroke={ACCENT} strokeOpacity="0.6" />
+                <g key={x}>
+                  <rect x={x} y="56" width="7" height="98" rx="2" fill={i === 1 ? '#1f1f27' : '#26262f'} />
+                  <rect x={x} y="56" width="7" height="10" rx="2" fill={ACCENT} className="pcv-rgb" />
+                </g>
               ))}
             </Slot>
 
@@ -186,9 +215,9 @@ export function PcViewer({ parts, rotateY, scale, highlight, explode }: PcViewer
                 </>
               }
             >
-              <rect x="70" y="160" width="90" height="16" rx="4" fill="#efeff4" stroke="#d3d3de" />
-              <rect x="78" y="164" width="22" height="8" rx="2" fill="#c9c9d6" />
-              <rect x="106" y="164" width="22" height="8" rx="2" fill="#c9c9d6" />
+              <rect x="70" y="160" width="90" height="16" rx="3" fill="#202028" stroke="#3a3a46" />
+              <rect x="78" y="164" width="22" height="8" rx="1" fill="#4a4a56" />
+              <rect x="106" y="164" width="22" height="8" rx="1" fill="#4a4a56" />
             </Slot>
 
             {/* graphics card */}
@@ -205,8 +234,8 @@ export function PcViewer({ parts, rotateY, scale, highlight, explode }: PcViewer
                 </>
               }
             >
-              <rect x="30" y="206" width="236" height="52" rx="8" fill="#f7f6fb" stroke="#d6d1e6" />
-              <rect x="30" y="252" width="236" height="6" rx="3" fill={ACCENT} opacity="0.85" />
+              <rect x="30" y="206" width="236" height="52" rx="6" fill="#18181f" stroke="#33333f" />
+              <rect x="30" y="252" width="236" height="6" rx="3" fill={ACCENT} className="pcv-rgb" />
               <Fan cx={90} cy={230} r={20} spin />
               <Fan cx={150} cy={230} r={20} spin />
               <Fan cx={210} cy={230} r={20} spin />
@@ -226,22 +255,17 @@ export function PcViewer({ parts, rotateY, scale, highlight, explode }: PcViewer
                 </>
               }
             >
-              <rect x="20" y="318" width="260" height="78" rx="10" fill="#f1f0f6" stroke="#d6d1e6" />
-              <text x="150" y="362" textAnchor="middle" fontSize="12" fontWeight="700" fill="#9a97ad" letterSpacing="3" fontFamily="Inter, sans-serif">
+              <rect x="20" y="318" width="260" height="78" rx="8" fill="#17171d" stroke="#2a2a34" />
+              <text x="150" y="362" textAnchor="middle" fontSize="12" fontWeight="700" fill="#5d5d6b" letterSpacing="3" fontFamily="Inter, sans-serif">
                 {parts.power?.brand ?? 'PSU'}
               </text>
             </Slot>
 
-            {/* case: a plain outline once chosen */}
-            {has('case') ? (
-              <rect x="6" y="6" width="288" height="408" rx="16" fill="none" stroke={ACCENT} strokeOpacity="0.7" strokeWidth="2" />
-            ) : (
-              <>
-                <rect x="6" y="6" width="288" height="408" rx="16" {...dash} />
-                {label(150, 304, 'Case')}
-              </>
-            )}
+            {/* until a case is chosen, say so on the glass */}
+            {has('case') ? null : label(150, 304, 'Choose a case')}
           </motion.svg>
+          <span className="pcv-glass" aria-hidden="true" />
+        </div>
       </motion.div>
       <div className="pcv-floor" />
     </div>

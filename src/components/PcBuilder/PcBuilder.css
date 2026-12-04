@@ -3,9 +3,10 @@
 }
 
 .pcb__grid {
-  --pcv-w: 230px;
-  --pcv-h: 322px;
-  --pcv-d: 130px;
+  /* Tower proportions: side panel (w × h) and front panel width (d). */
+  --pcv-w: 236px;
+  --pcv-h: 330px;
+  --pcv-d: 118px;
   display: grid;
   grid-template-columns: minmax(200px, 250px) minmax(0, 1fr) minmax(360px, 0.9fr);
   gap: clamp(1rem, 2vw, 2rem);
@@ -266,6 +267,14 @@
   display: grid;
   place-items: center;
   perspective: 1100px;
+  /* Gentle idle float so the tower feels alive. */
+  animation: pcv-float 5s var(--ease-in-out) infinite;
+}
+
+@keyframes pcv-float {
+  50% {
+    translate: 0 -6px;
+  }
 }
 
 .pcv-box {
@@ -275,6 +284,175 @@
   transform-style: preserve-3d;
 }
 
+/* ── Tower shell ─────────────────────────────── */
+.pcv-face {
+  position: absolute;
+  backface-visibility: hidden;
+}
+
+.pcv-face--front,
+.pcv-face--back {
+  width: var(--pcv-w);
+  height: var(--pcv-h);
+}
+
+/* Side panel: tempered glass in a black frame, with the interior behind it. */
+.pcv-face--front {
+  transform: translateZ(calc(var(--pcv-d) / 2));
+  border-radius: 4px;
+  background: #050507;
+}
+
+.pcv-face--back {
+  transform: rotateY(180deg) translateZ(calc(var(--pcv-d) / 2));
+  border-radius: 4px;
+  background: linear-gradient(180deg, #17171b, #0c0c0f);
+}
+
+.pcv-face--left,
+.pcv-face--right {
+  width: var(--pcv-d);
+  height: var(--pcv-h);
+  left: calc((var(--pcv-w) - var(--pcv-d)) / 2);
+  border-radius: 4px;
+}
+
+.pcv-face--left {
+  transform: rotateY(-90deg) translateZ(calc(var(--pcv-w) / 2));
+  background: #0f0f12;
+}
+
+/* Front of the case: matte black with two triangular mesh sections. */
+.pcv-face--right {
+  transform: rotateY(90deg) translateZ(calc(var(--pcv-w) / 2));
+  background: linear-gradient(160deg, #1f1f24 0%, #121215 55%, #0b0b0d 100%);
+  overflow: hidden;
+}
+
+.pcv-mesh {
+  position: absolute;
+  inset: 0;
+  /* Diamond lattice, a stand-in for the photo's Y-shaped perforations. */
+  background:
+    repeating-linear-gradient(60deg, #3b3b45 0 1.5px, transparent 1.5px 7px),
+    repeating-linear-gradient(-60deg, #3b3b45 0 1.5px, transparent 1.5px 7px),
+    #050506;
+}
+
+.pcv-mesh--upper {
+  clip-path: polygon(38% 0, 100% 0, 100% 66%);
+}
+
+.pcv-mesh--lower {
+  clip-path: polygon(100% 58%, 100% 100%, 8% 100%);
+}
+
+/* RGB strip down the front edge; cycles colour once a case is chosen. */
+.pcv-rgb-strip {
+  position: absolute;
+  left: 7px;
+  top: 10%;
+  bottom: 10%;
+  width: 3px;
+  border-radius: 3px;
+  background: #2a2a31;
+}
+
+.pcv-box.has-case .pcv-rgb-strip {
+  background: linear-gradient(180deg, #8b5cf6, #ec4899, #3b82f6, #8b5cf6);
+  background-size: 100% 300%;
+  box-shadow: 0 0 10px rgba(139, 92, 246, 0.8);
+  animation: pcv-rgb-flow 4s linear infinite;
+}
+
+@keyframes pcv-rgb-flow {
+  to {
+    background-position: 0 300%;
+  }
+}
+
+.pcv-power {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  width: 9px;
+  height: 9px;
+  margin-left: -4px;
+  border-radius: 50%;
+  border: 1.5px solid #3a3a42;
+}
+
+.pcv-box.has-case .pcv-power {
+  border-color: #a78bfa;
+  box-shadow: 0 0 6px #8b5cf6;
+}
+
+.pcv-face--top,
+.pcv-face--bottom {
+  width: var(--pcv-w);
+  height: var(--pcv-d);
+  top: calc((var(--pcv-h) - var(--pcv-d)) / 2);
+}
+
+.pcv-face--top {
+  transform: rotateX(90deg) translateZ(calc(var(--pcv-h) / 2));
+  background: #161619;
+}
+
+.pcv-top-mesh {
+  position: absolute;
+  inset: 18% 10%;
+  border-radius: 3px;
+  background:
+    repeating-linear-gradient(60deg, #26262c 0 2px, transparent 2px 8px),
+    repeating-linear-gradient(-60deg, #26262c 0 2px, transparent 2px 8px),
+    #0a0a0c;
+}
+
+.pcv-face--bottom {
+  transform: rotateX(-90deg) translateZ(calc(var(--pcv-h) / 2));
+  background: #050506;
+}
+
+/* Glass: black frame, corner screws, a tint and a slow sweeping reflection. */
+.pcv-glass {
+  position: absolute;
+  inset: 0;
+  border-radius: 4px;
+  border: 7px solid #0b0b0e;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 14px 14px, #4a4a52 0 2px, transparent 2.5px),
+    radial-gradient(circle at calc(100% - 14px) 14px, #4a4a52 0 2px, transparent 2.5px),
+    radial-gradient(circle at 14px calc(100% - 14px), #4a4a52 0 2px, transparent 2.5px),
+    radial-gradient(circle at calc(100% - 14px) calc(100% - 14px), #4a4a52 0 2px, transparent 2.5px),
+    linear-gradient(115deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.02) 35%, transparent 36%),
+    rgba(20, 20, 30, 0.18);
+  overflow: hidden;
+}
+
+.pcv-glass::after {
+  content: '';
+  position: absolute;
+  inset: -20% -60%;
+  background: linear-gradient(105deg, transparent 42%, rgba(255, 255, 255, 0.09) 50%, transparent 58%);
+  animation: pcv-sweep 6s var(--ease-in-out) infinite;
+}
+
+@keyframes pcv-sweep {
+  0%,
+  55% {
+    translate: -60% 0;
+  }
+  100% {
+    translate: 60% 0;
+  }
+}
+
+.pcv-box.has-case .pcv-face--front {
+  box-shadow: inset 0 0 30px rgba(139, 92, 246, 0.35);
+}
+
 .pcv-svg {
   width: 100%;
   height: 100%;
@@ -282,7 +460,18 @@
 }
 
 .pcv-slot.is-hot > g {
-  filter: drop-shadow(0 0 5px rgba(139, 92, 246, 0.55));
+  filter: drop-shadow(0 0 6px rgba(139, 92, 246, 0.9));
+}
+
+/* Gentle RGB pulse on lit parts (fan rings, RAM tops, GPU bar). */
+.pcv-rgb {
+  animation: pcv-pulse 2.4s var(--ease-in-out) infinite;
+}
+
+@keyframes pcv-pulse {
+  50% {
+    opacity: 0.55;
+  }
 }
 
 .pcv-spin {
@@ -295,15 +484,26 @@
   }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .pcv-stage,
+  .pcv-glass::after,
+  .pcv-rgb,
+  .pcv-spin,
+  .pcv-box.has-case .pcv-rgb-strip {
+    animation: none;
+  }
+}
+
+/* Soft contact shadow on the white stage. */
 .pcv-floor {
   position: absolute;
-  bottom: 9%;
+  bottom: 11%;
   left: 50%;
-  width: 60%;
-  height: 40px;
+  width: 52%;
+  height: 34px;
   translate: -50% 0;
   border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(139, 92, 246, 0.18), transparent);
+  background: radial-gradient(closest-side, rgba(17, 17, 17, 0.28), transparent);
   filter: blur(6px);
   pointer-events: none;
 }
@@ -565,6 +765,6 @@
   .pcb__grid {
     --pcv-w: 190px;
     --pcv-h: 266px;
-    --pcv-d: 110px;
+    --pcv-d: 96px;
   }
 }
