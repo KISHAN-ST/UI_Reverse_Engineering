@@ -6,6 +6,7 @@ import { categories } from '../../data/categories'
 import { NAV_SOLID_THRESHOLD, formatPrice } from '../../data/config'
 import { searchProducts } from '../../data/products'
 import { selectCartCount, useShopStore } from '../../store/useShopStore'
+import { useAuthStore } from '../../store/useAuthStore'
 import { useUiStore } from '../../store/useUiStore'
 import { Logo } from '../common/Logo'
 import { ShopMenu } from './ShopMenu'
@@ -24,6 +25,7 @@ export function Navbar() {
   const wishCount = useShopStore((s) => s.wishlist.length)
   const openCart = useUiStore((s) => s.openCart)
   const navHidden = useUiStore((s) => s.navHidden)
+  const user = useAuthStore((s) => s.user)
   const shopRef = useRef<HTMLLIElement>(null)
   const searchRef = useRef<HTMLFormElement>(null)
   const listId = useId()
@@ -203,8 +205,8 @@ export function Navbar() {
               ) : null}
             </AnimatePresence>
           </button>
-          <Link to="/signin" className="navbar__signin">
-            Sign in
+          <Link to="/signin" className="navbar__signin" data-testid="nav-account">
+            {user ? `Hi, ${user.name}` : 'Sign in'}
           </Link>
           <button
             type="button"
@@ -254,7 +256,7 @@ export function Navbar() {
                 </li>
               </ul>
               <Link to="/signin" className="navbar__signin mobile-menu__signin">
-                Sign in
+                {user ? `Hi, ${user.name}` : 'Sign in'}
               </Link>
             </div>
           </motion.div>

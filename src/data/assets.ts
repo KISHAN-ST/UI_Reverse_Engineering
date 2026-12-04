@@ -37,6 +37,12 @@ export const heroImages: Record<string, string | undefined> = {
   accessories: unsplash(PHOTO.usbCable, 1000),
 }
 
+/** Shop-menu covers fill a square, so they favour higher-resolution shots. */
+export const menuCoverImages: Record<string, string | undefined> = {
+  ...heroImages,
+  smartphones: local('apple-iphone-16-pro-max'),
+}
+
 export const departmentImages: Record<string, string | undefined> = {
   smartphones: undefined, // '/images/departments/department-smartphones.webp'
   laptops: undefined,

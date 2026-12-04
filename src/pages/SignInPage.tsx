@@ -1,21 +1,27 @@
-import { AnimatePresence, motion } from 'framer-motion'
-import { Eye, EyeOff, Info, Lock, Mail } from 'lucide-react'
+import { motion } from 'framer-motion'
+import { Eye, EyeOff, Lock, LogOut, Mail } from 'lucide-react'
 import { useId, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
+import { DEMO_USER, useAuthStore } from '../store/useAuthStore'
+import { useUiStore } from '../store/useUiStore'
 import './SignInPage.css'
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 
 /**
- * Sign-in screen (layout per the team's notes). There is no account backend in this build:
- * the form validates in the browser only — nothing is sent anywhere and the password is never stored.
+ * Sign-in screen (layout per the team's notes). No backend: only the published demo account
+ * signs in (checked in the browser); nothing is sent anywhere and the password is never stored.
  */
 export function SignInPage() {
+  const user = useAuthStore((st) => st.user)
+  const signIn = useAuthStore((st) => st.signIn)
+  const signOut = useAuthStore((st) => st.signOut)
+  const navigate = useNavigate()
+  const showToast = useUiStore((st) => st.showToast)
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [show, setShow] = useState(false)
-  const [errors, setErrors] = useState<{ email?: string; password?: string }>({})
-  const [submitted, setSubmitted] = useState(false)
+  const [errors, setErrors] = useState<{ email?: string; password?: string; form?: string }>({})
   const emailId = useId()
   const passId = useId()
 
@@ -24,10 +30,20 @@ export function SignInPage() {
     const next: typeof errors = {}
     if (!EMAIL_RE.test(email.trim())) next.email = 'Enter a valid email address.'
     if (password.length < 6) next.password = 'Password must be at least 6 characters.'
+    if (!next.email && !next.password && !signIn(email, password)) {
+      next.form = 'Email or password is incorrect. Use the demo account below.'
+    }
     setErrors(next)
-    if (Object.keys(next).length) return
     setPassword('')
-    setSubmitted(true)
+    if (Object.keys(next).length) return
+    showToast(`Welcome back, ${DEMO_USER.name}`)
+    navigate('/')
+  }
+
+  const fillDemo = () => {
+    setEmail(DEMO_USER.email)
+    setPassword(DEMO_USER.password)
+    setErrors({})
   }
 
   return (
@@ -44,30 +60,24 @@ export function SignInPage() {
             N
           </span>
         </Link>
-        <h1 className="signin__title">Welcome back</h1>
-        <p className="signin__sub">Sign in to your nexora account</p>
 
-        <AnimatePresence mode="wait" initial={false}>
-          {submitted ? (
-            <motion.div
-              key="done"
-              className="signin__notice"
-              role="status"
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              data-testid="signin-notice"
-            >
-              <Info size={18} aria-hidden="true" />
-              <p>
-                Accounts aren't live yet, so you haven't been signed in. Nothing was sent or saved. Your bag and wishlist
-                are kept on this device.
-              </p>
-              <button type="button" onClick={() => setSubmitted(false)}>
-                Back
-              </button>
-            </motion.div>
-          ) : (
-            <motion.form key="form" className="signin__form" onSubmit={submit} noValidate exit={{ opacity: 0 }}>
+        {user ? (
+          <div className="signin__signed" data-testid="signin-signed">
+            <h1 className="signin__title">Hi, {user.name}</h1>
+            <p className="signin__sub">You're signed in as {user.email}</p>
+            <Link to="/" className="signin__submit signin__submit--link">
+              Continue shopping
+            </Link>
+            <button type="button" className="signin__out" onClick={signOut} data-testid="signout">
+              <LogOut size={15} aria-hidden="true" /> Sign out
+            </button>
+          </div>
+        ) : (
+          <>
+            <h1 className="signin__title">Welcome back</h1>
+            <p className="signin__sub">Sign in to your nexora account</p>
+
+            <form className="signin__form" onSubmit={submit} noValidate>
               <label className="signin__label" htmlFor={emailId}>
                 Email address
               </label>
@@ -82,7 +92,7 @@ export function SignInPage() {
                   value={email}
                   onChange={(e) => {
                     setEmail(e.target.value)
-                    if (errors.email) setErrors((x) => ({ ...x, email: undefined }))
+                    if (errors.email || errors.form) setErrors((x) => ({ ...x, email: undefined, form: undefined }))
                   }}
                   aria-invalid={Boolean(errors.email)}
                   aria-describedby={errors.email ? `${emailId}-err` : undefined}
@@ -113,7 +123,7 @@ export function SignInPage() {
                   value={password}
                   onChange={(e) => {
                     setPassword(e.target.value)
-                    if (errors.password) setErrors((x) => ({ ...x, password: undefined }))
+                    if (errors.password || errors.form) setErrors((x) => ({ ...x, password: undefined, form: undefined }))
                   }}
                   aria-invalid={Boolean(errors.password)}
                   aria-describedby={errors.password ? `${passId}-err` : undefined}
@@ -133,16 +143,27 @@ export function SignInPage() {
                   {errors.password}
                 </p>
               ) : null}
+              {errors.form ? (
+                <p className="signin__error signin__error--form" role="alert" data-testid="signin-form-error">
+                  {errors.form}
+                </p>
+              ) : null}
 
               <button type="submit" className="signin__submit" data-testid="signin-submit">
                 Sign in
               </button>
               <p className="signin__alt">
-                New to nexora? <Link to="/info/create-account">Create an account</Link>
+                Don't have an account? <Link to="/info/create-account">Create an account</Link>
               </p>
-            </motion.form>
-          )}
-        </AnimatePresence>
+              <button type="button" className="signin__demo" onClick={fillDemo} data-testid="signin-demo">
+                <span className="signin__demo-label">Demo user</span>
+                <span>
+                  {DEMO_USER.email} <span aria-hidden="true">|</span> Pass: {DEMO_USER.password}
+                </span>
+              </button>
+            </form>
+          </>
+        )}
       </motion.div>
     </section>
   )

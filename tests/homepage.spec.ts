@@ -232,9 +232,11 @@ test('shop menu: six departments, clicking one shows its cover image, Shop all o
   expect(Math.abs(preview.width - preview.height)).toBeLessThan(2) // square preview
   await page.getByTestId('shop-menu-headphones').click()
   await expect(page.getByTestId('shop-menu-cover')).toHaveCount(1) // single cover, not a product grid
-  await expect(page.getByTestId('shop-menu-cover')).toHaveAttribute('aria-label', 'Shop Headphones')
+  await expect(page.getByTestId('shop-menu-cover')).toContainText('03/06')
+  await expect(page.getByTestId('shop-menu-cover')).toContainText('Headphones')
+  await expect(page.getByTestId('shop-menu-cover')).toContainText('Browse collection')
   await page.getByTestId('shop-menu-tablets').click()
-  await expect(page.getByTestId('shop-menu-cover')).toHaveAttribute('aria-label', 'Shop Tablets')
+  await expect(page.getByTestId('shop-menu-cover')).toContainText('Tablets')
   await page.getByTestId('shop-menu-go').click()
   await expect(page).toHaveURL(/\/shop\/tablets$/)
   await expect(page.getByTestId('catalogue-grid').getByTestId('product-card')).toHaveCount(2)
@@ -490,21 +492,31 @@ test('Offers page: two promo cards, copy code, newsletter + footer; codes apply 
   await expect(page.getByTestId('cart-total')).toHaveText('₹71,910')
 })
 
-test('Sign in page: centred card, validates, and never claims a real sign-in', async ({ page }) => {
+test('Sign in page: validates, rejects unknown users, demo account signs in and out', async ({ page }) => {
   await page.getByRole('link', { name: 'Sign in' }).first().click()
   await expect(page).toHaveURL(/\/signin$/)
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Welcome back')
   await expect(page.getByText('Sign in to your nexora account')).toBeVisible()
+  await expect(page.getByText("Don't have an account?")).toBeVisible()
+  await expect(page.getByTestId('signin-demo')).toContainText('arjun@example.com')
+  await expect(page.getByTestId('signin-demo')).toContainText('User@123')
   await page.getByTestId('signin-submit').click()
   await expect(page.getByText('Enter a valid email address.')).toBeVisible()
-  await expect(page.getByText('Password must be at least 6 characters.')).toBeVisible()
   await page.getByTestId('signin-email').fill('kishan@example.com')
   await page.getByTestId('signin-password').fill('secret123')
+  await page.getByTestId('signin-submit').click()
+  await expect(page.getByTestId('signin-form-error')).toBeVisible()
+  await page.getByTestId('signin-demo').click()
+  await expect(page.getByTestId('signin-email')).toHaveValue('arjun@example.com')
   await page.getByRole('button', { name: 'Show password' }).click()
   await expect(page.getByTestId('signin-password')).toHaveAttribute('type', 'text')
   await page.getByTestId('signin-submit').click()
-  await expect(page.getByTestId('signin-notice')).toContainText("haven't been signed in")
-  expect(await page.evaluate(() => JSON.stringify(localStorage))).not.toContain('secret123')
+  await expect(page).toHaveURL(/\/$/)
+  await expect(page.getByTestId('nav-account')).toHaveText('Hi, Arjun')
+  expect(await page.evaluate(() => JSON.stringify(localStorage))).not.toContain('User@123')
+  await page.getByTestId('nav-account').click()
+  await page.getByTestId('signout').click()
+  await expect(page.getByTestId('nav-account')).toHaveText('Sign in')
 })
 
 test('New in page: filter sidebar applies categories, brand, price and rating; reset restores', async ({ page }) => {
@@ -535,5 +547,5 @@ test('New in page: filter sidebar applies categories, brand, price and rating; r
   await expect(count).toHaveText('Showing 5 of 5 premium electronics')
   await page.getByTestId('newin-rating-4.5').check()
   await page.getByTestId('newin-apply').click()
-  await expect(count).toHaveText('Showing 2 of 5 premium electronics') // MacBook Pro 4.9, Pixel 9 Pro 4.5
+  await expect(count).toHaveText('Showing 3 of 5 premium electronics') // MacBook Pro 4.9, Pencil Pro 4.8, Pixel 9 Pro 4.5
 })

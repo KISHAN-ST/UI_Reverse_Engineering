@@ -2,7 +2,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowRight } from 'lucide-react'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { heroImages } from '../../data/assets'
+import { menuCoverImages } from '../../data/assets'
 import { categories } from '../../data/categories'
 import { productsByCategory } from '../../data/products'
 import type { CategorySlug } from '../../types'
@@ -57,40 +57,38 @@ export function ShopMenu() {
       </div>
 
       <div className="shop-menu__preview" role="tabpanel" aria-label={`${cat.name} devices`}>
-        <div className="shop-menu__head">
-          <div>
-            <span className="shop-menu__count">
-              {total} {total === 1 ? 'device' : 'devices'}
-            </span>
-            <strong>{cat.name}</strong>
-          </div>
-          <Link to={`/shop/${cat.slug}`} className="shop-menu__go" data-testid="shop-menu-go">
-            Shop all <ArrowRight size={15} aria-hidden="true" />
-          </Link>
-        </div>
         <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={active}
             className="shop-menu__cover-wrap"
-            initial={{ opacity: 0, scale: 0.97 }}
+            initial={{ opacity: 0, scale: 1.03 }}
             animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.98 }}
-            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
           >
+            {/* Full-bleed cover (team request) with number, name and "Browse collection" over it. */}
             <Link
               to={`/shop/${cat.slug}`}
               className="shop-menu__cover"
-              aria-label={`Shop ${cat.name}`}
+              aria-label={`Browse ${cat.name} collection, ${total} devices`}
               data-testid="shop-menu-cover"
             >
               <ProductImage
-                src={heroImages[cat.slug]}
-                alt={`${cat.name} cover`}
+                src={menuCoverImages[cat.slug]}
+                alt=""
                 kind={cat.heroKind}
                 finish={cat.heroFinish}
                 accent={cat.accent}
               />
-              <span className="shop-menu__cover-tag">{cat.hero.description}</span>
+              <span className="shop-menu__overlay">
+                <span className="shop-menu__index tabular">
+                  {cat.number}/{String(categories.length).padStart(2, '0')}
+                </span>
+                <strong className="shop-menu__name">{cat.name}</strong>
+                <span className="shop-menu__browse" data-testid="shop-menu-go">
+                  Browse collection <ArrowRight size={16} aria-hidden="true" />
+                </span>
+              </span>
             </Link>
           </motion.div>
         </AnimatePresence>

@@ -95,7 +95,7 @@
 - ✅ Catalogue (all / department / search / collection), product detail, wishlist page
 - ✅ Cart drawer: quantity +/− (capped at stock), remove, subtotal; persisted in localStorage
 - ✅ PC Builder: 8 categories, 4 option cards each, live 3D case viewer with add-to-cart / zoom / rotate, build summary
-- ✅ Sign in page: centred card, email + password with validation and show/hide (no backend; nothing sent or stored)
+- ✅ Sign in page: centred card, validation, show/hide, demo account (arjun@example.com / User@123) signs in → navbar "Hi, Arjun", sign out (no backend; password never stored)
 - 🟡 PC parts catalogue is demo data
 
 ## Quality

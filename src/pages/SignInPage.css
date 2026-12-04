@@ -173,6 +173,65 @@
   font-weight: var(--weight-semibold);
 }
 
+.signin__error--form {
+  margin-top: 0.9rem;
+  padding: 0.6rem 0.8rem;
+  border-radius: var(--radius-sm);
+  background: #fef2f2;
+}
+
+.signin__demo {
+  display: grid;
+  gap: 0.15rem;
+  width: 100%;
+  margin-top: 1rem;
+  padding: 0.8rem 1rem;
+  border-radius: var(--radius-sm);
+  border: 1.5px dashed #c9b6fc;
+  background: #f8f4ff;
+  color: var(--color-dark-purple);
+  font-size: 0.85rem;
+  text-align: center;
+  transition: background var(--dur-fast), border-color var(--dur-fast);
+}
+
+.signin__demo:hover {
+  background: #f1eaff;
+  border-color: var(--color-purple);
+}
+
+.signin__demo-label {
+  font-size: 0.7rem;
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-purple);
+}
+
+.signin__signed {
+  display: grid;
+  justify-items: center;
+}
+
+.signin__submit--link {
+  display: grid;
+  place-items: center;
+}
+
+.signin__out {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 1rem;
+  font-size: 0.9rem;
+  font-weight: var(--weight-semibold);
+  color: var(--color-muted);
+}
+
+.signin__out:hover {
+  color: #dc2626;
+}
+
 .signin__notice {
   margin-top: 1.75rem;
   display: grid;
