@@ -117,8 +117,15 @@ em,
 }
 
 /* Real photographs fill their frame; drawn illustrations keep their own sizing. */
-img[data-photo] {
+img[data-photo='cover'] {
   object-fit: cover;
+}
+
+/* Product cut-outs on white: fit whole, and let the white melt into light card backgrounds. */
+img[data-photo='contain'] {
+  object-fit: contain;
+  padding: 7%;
+  mix-blend-mode: multiply;
 }
 
 .visually-hidden {

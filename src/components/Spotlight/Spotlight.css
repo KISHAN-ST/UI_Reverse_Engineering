@@ -149,6 +149,12 @@
   border-radius: var(--radius-md);
 }
 
+/* On the black Spotlight, cut-outs sit on a soft light panel instead of blending. */
+.spot-card__img[data-photo='contain'] {
+  mix-blend-mode: normal;
+  background: linear-gradient(170deg, #f6f5f3, #e9e7e4);
+}
+
 .spot-card:hover .spot-card__img {
   transform: scale(1.05);
 }

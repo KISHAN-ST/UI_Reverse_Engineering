@@ -15,25 +15,23 @@
  * `npm run dev`; where outside images are blocked (e.g. the claude.ai preview frame) the
  * ProductImage fallback shows the local illustration instead.
  */
+/** Team-supplied product shots in /public/images/products (bundled, so they work everywhere). */
+const local = (id: string) => `${import.meta.env.BASE_URL}images/products/${id}.webp`
+
 const unsplash = (id: string, w = 900) =>
   `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=75`
 
 const PHOTO = {
-  iphone16: '1726828497839-5a9c238326b2', // Amanz — Apple iPhone 16
-  iphone16ProMax: '1739617357263-634f94806fbe', // Thai Nguyen — iPhone 16 Pro Max White Titanium
   zFold: '1665057538408-08fa68442823', // Thai Nguyen — Samsung Galaxy Z Fold4 (closest available)
-  macbookPro: '1606922342331-061cbb448a23', // Przemyslaw Marczynski — MacBook Pro on black surface
-  sonyHeadphones: '1670032900406-4f6a11acf291', // Sunrise King — Sony WH-1000XM3
-  earbuds: '1603898037474-82229ef4e00c', // Miguel Tomás — white earbuds
   appleWatch: '1633173544307-421083e5ae10', // Victor Larsen — Apple Watch on black
   ipadPro: '1544244015-0df4b3ffc6b0', // Francois Hoang — iPad Pro with Apple Pencil
   usbCable: '1603539444875-76e7684265f6', // Solen Feyissa — white USB-C cables
 }
 
 export const heroImages: Record<string, string | undefined> = {
-  smartphones: unsplash(PHOTO.iphone16, 1000),
-  laptops: unsplash(PHOTO.macbookPro, 1000),
-  headphones: unsplash(PHOTO.sonyHeadphones, 1000),
+  smartphones: local('apple-iphone-16'),
+  laptops: local('asus-zenbook-14-oled'),
+  headphones: local('sony-wh-1000xm5'),
   smartwatches: unsplash(PHOTO.appleWatch, 1000),
   tablets: unsplash(PHOTO.ipadPro, 1000),
   accessories: unsplash(PHOTO.usbCable, 1000),
@@ -50,14 +48,23 @@ export const departmentImages: Record<string, string | undefined> = {
 
 /** Products without an entry keep the drawn illustration. */
 export const productImages: Record<string, string | undefined> = {
+  // Team-supplied images (public/images/products)
+  'apple-iphone-16': local('apple-iphone-16'),
+  'apple-iphone-16-pro-max': local('apple-iphone-16-pro-max'),
+  'samsung-galaxy-s24-ultra': local('samsung-galaxy-s24-ultra'),
+  'google-pixel-9-pro': local('google-pixel-9-pro'),
+  'oneplus-12': local('oneplus-12'),
+  'apple-macbook-pro-14-m4': local('apple-macbook-pro-14-m4'),
+  'asus-zenbook-14-oled': local('asus-zenbook-14-oled'),
+  'apple-airpods-pro-2': local('apple-airpods-pro-2'),
+  'sony-wh-1000xm5': local('sony-wh-1000xm5'),
+  'sennheiser-momentum-4': local('sennheiser-momentum-4'),
+  'samsung-galaxy-buds3-pro': local('samsung-galaxy-buds3-pro'),
+  'bose-quietcomfort-ultra': local('bose-quietcomfort-ultra'),
+  // Unsplash photos (no team image yet)
   'samsung-galaxy-z-fold-6': unsplash(PHOTO.zFold),
-  'apple-iphone-16': unsplash(PHOTO.iphone16),
   'apple-ipad-pro-m4': unsplash(PHOTO.ipadPro),
   'apple-watch-series-10': unsplash(PHOTO.appleWatch),
-  'apple-iphone-16-pro-max': unsplash(PHOTO.iphone16ProMax),
-  'apple-macbook-pro-14-m4': unsplash(PHOTO.macbookPro),
-  'sony-wh-1000xm5': unsplash(PHOTO.sonyHeadphones),
-  'apple-airpods-pro-2': unsplash(PHOTO.earbuds),
   'belkin-usb-c-cable': unsplash(PHOTO.usbCable),
 }
 

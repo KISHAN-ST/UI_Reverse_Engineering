@@ -113,6 +113,15 @@ These are minimal, reversible decisions made where the written spec left gaps. E
 - The Shop dropdown is a larger panel: the six departments on the left, and a **square preview** on the right.
 - Clicking, hovering or focusing a department shows **one cover image** for that department (team correction: not individual products), using the hero photo, or the illustration as fallback, with its tagline. The cover and "Shop all" open the department.
 
+## Team product images (4 Dec)
+
+- The team's 12 product images are bundled locally (see `docs/IMAGE_CREDITS.md`). Cut-outs are fitted whole (`object-fit: contain`), and their white background blends into the light cards. On the black Spotlight they sit on a light panel.
+- The hero's Smartphones, Laptops and Headphones cards use them. The Laptops card uses the Zenbook shot, whose resolution is better than the small MacBook image.
+
+## Sign-in theme
+
+- Light purple and white (team request): lavender gradient background, white card with a lavender border and glow, a soft lavender field fill, a purple gradient Sign in button and a dark-purple heading.
+
 ## Product photography (team request, 4 Dec)
 
 - Nine products and all six hero categories use Unsplash photos hotlinked from `images.unsplash.com` (credits in `docs/IMAGE_CREDITS.md`). Photos fill their card (`object-fit: cover`).

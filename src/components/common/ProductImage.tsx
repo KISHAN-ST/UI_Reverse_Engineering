@@ -26,7 +26,8 @@ export function ProductImage({ src, alt, kind, finish, accent, className, priori
         decoding="async"
         draggable={false}
         onError={() => setFailed(true)}
-        data-photo=""
+        // Remote lifestyle photos fill their frame; local product cut-outs are fitted whole.
+        data-photo={/^https?:/.test(src) ? 'cover' : 'contain'}
       />
     )
   }
