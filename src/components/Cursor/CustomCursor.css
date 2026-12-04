@@ -1,0 +1,94 @@
+/* Hide the system pointer only where the custom one is active; text fields keep the caret. */
+html.has-custom-cursor,
+html.has-custom-cursor * {
+  cursor: none !important;
+}
+
+html.has-custom-cursor input:not([type='checkbox']):not([type='radio']):not([type='range']),
+html.has-custom-cursor textarea {
+  cursor: text !important;
+}
+
+.cursor {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.cursor.is-visible {
+  opacity: 1;
+}
+
+.cursor__ring,
+.cursor__dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+}
+
+/* The ring is a fixed-size box scaled from its centre, so the label stays crisp. */
+.cursor__ring {
+  width: 34px;
+  height: 34px;
+  margin: -17px 0 0 -17px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1.5px solid var(--color-purple);
+  background: rgba(139, 92, 246, 0);
+  transition:
+    width 0.35s var(--ease-out),
+    height 0.35s var(--ease-out),
+    margin 0.35s var(--ease-out),
+    background 0.3s,
+    border-color 0.3s,
+    scale 0.15s;
+}
+
+.cursor__dot {
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  border-radius: 50%;
+  background: var(--color-purple);
+  transition: opacity 0.2s, scale 0.15s;
+}
+
+.cursor__label {
+  font-size: 0.8rem;
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.02em;
+  color: var(--color-white);
+  opacity: 0;
+  scale: 0.6;
+  transition: opacity 0.25s, scale 0.35s var(--ease-out);
+}
+
+.cursor.is-explore .cursor__ring {
+  width: 92px;
+  height: 92px;
+  margin: -46px 0 0 -46px;
+  background: rgba(139, 92, 246, 0.92);
+  border-color: transparent;
+  backdrop-filter: blur(4px);
+}
+
+.cursor.is-explore .cursor__label {
+  opacity: 1;
+  scale: 1;
+}
+
+.cursor.is-explore .cursor__dot {
+  opacity: 0;
+}
+
+.cursor.is-pressed .cursor__ring {
+  scale: 0.85;
+}
+
+.cursor.is-pressed .cursor__dot {
+  scale: 1.6;
+}

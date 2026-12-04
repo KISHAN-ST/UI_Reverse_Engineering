@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from 'framer-motion'
-import { ChevronDown, Handbag, Heart, Menu, Search, X } from 'lucide-react'
+import { ChevronDown, Heart, Menu, Search, ShoppingBag, X } from 'lucide-react'
 import { useEffect, useId, useRef, useState } from 'react'
 import ScrollProgress from './ScrollProgress'
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
@@ -203,7 +203,7 @@ export function Navbar() {
               {wishCount > 0 ? <span className="navbar__badge navbar__badge--soft">{wishCount}</span> : null}
             </Link>
             <button type="button" className="navbar__icon" aria-label={`Cart, ${cartCount} items`} onClick={openCart}>
-              <Handbag size={21} strokeWidth={1.8} />
+              <ShoppingBag size={21} strokeWidth={1.8} />
               <AnimatePresence>
                 {cartCount > 0 ? (
                   <motion.span

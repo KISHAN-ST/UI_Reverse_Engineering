@@ -186,12 +186,8 @@ export function HeroRing({ active, onActiveChange, onOpenCategory, reducedMotion
         data-testid="hero-ring-tilt"
       >
       <motion.div className="ring" style={{ rotateY: rotation }} data-testid="hero-ring-track">
-        {/* Circular floor under the cards; it lies flat in the ring's 3D space and turns with it. */}
-        <div className="ring-floor" aria-hidden="true" data-testid="hero-ring-floor">
-          {categories.map((c, i) => (
-            <span key={c.slug} className="ring-floor__dot" style={{ '--i': i } as React.CSSProperties} />
-          ))}
-        </div>
+        {/* Single circular floor under the cards (no rim dots, team request); it lies flat in the ring's 3D space and turns with it. */}
+        <div className="ring-floor" aria-hidden="true" data-testid="hero-ring-floor" />
         {categories.map((c, i) => (
           <RingCard
             key={c.slug}

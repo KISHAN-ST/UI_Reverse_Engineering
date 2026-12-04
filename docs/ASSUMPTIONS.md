@@ -154,3 +154,6 @@ These are minimal, reversible decisions made where the written spec left gaps. E
 - **Spotlight:** the title and copy form a fixed header while the square cards, now sized to fill the remaining height, slide underneath.
 - **Departments:** names are left-aligned with an uppercase "6 DEVICES" count above.
 - **Footer:** the bottom row reads "© 2026 Nexora Technologies Pvt Ltd" on the left, with a small grey "Back to top ↑" link on the right in place of the round button. "Nexora Technologies Pvt Ltd" is the fictional brand's company name.
+- **Custom cursor:** on mouse and trackpad devices the pointer is a purple ring with a purple dot. Over anything that opens a product or department it grows into a filled purple circle reading "Explore". Touch devices keep the system default, and text fields keep the text caret.
+- **Bag icon:** the navbar uses the rectangular shopping-bag icon.
+- **Hero ring:** a single floor circle with no rim dots; each card casts a faint half reflection (`-webkit-box-reflect`, so Chromium/Safari only, while Firefox simply shows no reflection); cards are 1.3× taller than wide.

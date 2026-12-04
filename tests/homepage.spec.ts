@@ -182,6 +182,8 @@ test('featured filters switch collections; add button expands and turns blue', a
 
   const card = grid.getByTestId('product-card').first()
   const btn = card.getByTestId('add-to-cart')
+  await expect(btn).toBeVisible()
+  await page.waitForTimeout(400) // let the collection swap animation settle
   const narrow = (await btn.boundingBox())!.width
   await card.locator('.product-card__body').hover()
   await expect.poll(async () => (await btn.boundingBox())!.width).toBeGreaterThan(narrow + 30)

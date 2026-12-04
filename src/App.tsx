@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { Route, Routes, useLocation } from 'react-router-dom'
 import { CartDrawer } from './components/CartDrawer/CartDrawer'
+import { CustomCursor } from './components/Cursor/CustomCursor'
 import { Footer } from './components/Footer/Footer'
 import { Navbar } from './components/Navbar/Navbar'
 import { Toast } from './components/common/Toast'
@@ -55,6 +56,7 @@ export default function App() {
         </Routes>
       </main>
       <Footer />
+      <CustomCursor />
       <CartDrawer />
       <Toast />
     </>
