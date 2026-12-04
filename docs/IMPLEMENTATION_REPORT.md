@@ -86,7 +86,7 @@ Every width checked (1920, 1440, 1280, 1024, 768, 390) has 0 px horizontal overf
 
 ## Remaining limitations
 
-- Product, hero, department and spotlight photography is not supplied yet; the SVG illustrations are placeholders.
+- Unsplash photos cover the hero and nine products (they need a normal web host; the claude.ai preview shows the illustrations). Fifteen products and the department cards still use illustrations or tints.
 - 20 of the 24 products, the Trending/Just landed sets, the Spotlight set, stock levels, spec sheets and the countdown deadline are documented demonstration data.
 - Sign in, PC Builder and checkout are placeholders.
 - Vercel deployment was not performed from this environment because no authorised Vercel account or token was available. The repo is deploy-ready (`vercel.json` with SPA rewrite).

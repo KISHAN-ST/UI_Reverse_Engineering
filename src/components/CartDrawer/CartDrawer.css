@@ -84,6 +84,15 @@
   height: 100%;
 }
 
+.cart-line__img img[data-photo] {
+  border-radius: 8px;
+}
+
+.cart-line__img:has(img[data-photo]) {
+  padding: 0;
+  overflow: hidden;
+}
+
 .cart-line__info small {
   font-size: 0.68rem;
   letter-spacing: 0.08em;

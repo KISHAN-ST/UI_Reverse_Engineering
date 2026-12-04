@@ -26,7 +26,7 @@ export function ProductImage({ src, alt, kind, finish, accent, className, priori
         decoding="async"
         draggable={false}
         onError={() => setFailed(true)}
-        style={{ objectFit: 'contain' }}
+        data-photo=""
       />
     )
   }

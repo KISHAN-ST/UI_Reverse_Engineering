@@ -292,6 +292,20 @@
   pointer-events: none;
 }
 
+.ring-card__img[data-photo] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.ring-card__inner:has(img[data-photo]) .ring-card__label {
+  padding: 0.3rem 0.7rem;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(6px);
+}
+
 .ring-card__label {
   position: absolute;
   left: 1rem;

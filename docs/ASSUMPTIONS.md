@@ -85,6 +85,13 @@ These are minimal, reversible decisions made where the written spec left gaps. E
   - The arrow points down, as observed. Its behaviour wasn't specified, so it scrolls back to the top and flips to point up on hover.
 - The footer appears on every page.
 
+## Product photography (team request, 4 Dec)
+
+- Nine products and all six hero categories use Unsplash photos hotlinked from `images.unsplash.com` (credits in `docs/IMAGE_CREDITS.md`). Photos fill their card (`object-fit: cover`).
+- Where there's no exact free photo, the closest model is used: Z Fold4 for Z Fold 6, and WH-1000XM3 for WH-1000XM5.
+- The other 15 products keep the drawn illustration.
+- Any blocked or failed photo (including in the claude.ai preview frame, which forbids outside images) falls back to the illustration automatically.
+
 ## Not included (per instructions)
 
 - No TEAM-001 watermark or timestamp background.

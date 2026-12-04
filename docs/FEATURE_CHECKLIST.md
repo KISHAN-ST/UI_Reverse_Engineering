@@ -21,7 +21,7 @@
 - ✅ Timed auto-rotation every 4 s (team request), pausing after interaction
 - ✅ Cursor near the top tilts the ring to a top view
 - ✅ Animated space background (twinkling, drifting stars + shooting stars)
-- ⏳ Real hero photography (SVG illustrations in place)
+- ✅ Unsplash photography for the six hero cards and nine products (illustration fallback)
 
 ## Benefits marquee
 - ✅ Two full-width rows, same size/weight; black row right→left, light-grey row left→right
