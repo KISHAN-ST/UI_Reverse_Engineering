@@ -7,8 +7,8 @@ import { NAV_SOLID_THRESHOLD, formatPrice } from '../../data/config'
 import { searchProducts } from '../../data/products'
 import { selectCartCount, useShopStore } from '../../store/useShopStore'
 import { useUiStore } from '../../store/useUiStore'
-import { CategoryIcon } from '../common/CategoryIcon'
 import { Logo } from '../common/Logo'
+import { ShopMenu } from './ShopMenu'
 import './Navbar.css'
 
 export function Navbar() {
@@ -165,30 +165,7 @@ export function Navbar() {
               </button>
               <AnimatePresence>
                 {shopOpen ? (
-                  <motion.div
-                    className="shop-menu"
-                    initial={{ opacity: 0, y: -8, scale: 0.98 }}
-                    animate={{ opacity: 1, y: 0, scale: 1 }}
-                    exit={{ opacity: 0, y: -8, scale: 0.98 }}
-                    transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                  >
-                    <ul>
-                      {categories.map((c) => (
-                        <li key={c.slug}>
-                          <Link to={`/shop/${c.slug}`} className="shop-menu__item">
-                            <span className="shop-menu__icon" style={{ color: c.accent }}>
-                              <CategoryIcon slug={c.slug} size={18} />
-                            </span>
-                            <span className="shop-menu__num">{c.number}</span>
-                            {c.name}
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                    <Link to="/shop" className="shop-menu__all">
-                      View all devices
-                    </Link>
-                  </motion.div>
+                  <ShopMenu />
                 ) : null}
               </AnimatePresence>
             </li>

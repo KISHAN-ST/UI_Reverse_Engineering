@@ -85,6 +85,11 @@ These are minimal, reversible decisions made where the written spec left gaps. E
   - The arrow points down, as observed. Its behaviour wasn't specified, so it scrolls back to the top and flips to point up on hover.
 - The footer appears on every page.
 
+## Shop menu (team request, 4 Dec)
+
+- The Shop dropdown is a larger panel: the six departments on the left, and a **square preview** on the right.
+- Clicking, hovering or focusing a department shows up to four of its devices as image tiles with name and price. Each tile opens the product page, and "Shop all" opens the department.
+
 ## Product photography (team request, 4 Dec)
 
 - Nine products and all six hero categories use Unsplash photos hotlinked from `images.unsplash.com` (credits in `docs/IMAGE_CREDITS.md`). Photos fill their card (`object-fit: cover`).
