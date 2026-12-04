@@ -2,7 +2,6 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { Eye, EyeOff, Info, Lock, Mail } from 'lucide-react'
 import { useId, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Logo } from '../components/common/Logo'
 import './SignInPage.css'
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
@@ -40,9 +39,11 @@ export function SignInPage() {
         animate={{ opacity: 1, y: 0, scale: 1 }}
         transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
       >
-        <div className="signin__logo">
-          <Logo />
-        </div>
+        <Link to="/" className="signin__logo" aria-label="nexora home">
+          <span className="signin__mark" aria-hidden="true">
+            N
+          </span>
+        </Link>
         <h1 className="signin__title">Welcome back</h1>
         <p className="signin__sub">Sign in to your nexora account</p>
 

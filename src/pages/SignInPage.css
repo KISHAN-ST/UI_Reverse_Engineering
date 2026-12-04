@@ -32,7 +32,22 @@
 .signin__logo {
   display: flex;
   justify-content: center;
-  margin-bottom: 1.5rem;
+  width: fit-content;
+  margin: 0 auto 1.5rem;
+}
+
+/* Icon only (team request: no wordmark). */
+.signin__mark {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: var(--color-black);
+  color: var(--color-white);
+  font-size: 1.5rem;
+  font-weight: var(--weight-bold);
+  box-shadow: 0 12px 24px -12px rgba(139, 92, 246, 0.7);
 }
 
 .signin__title {
@@ -132,16 +147,17 @@
   height: 54px;
   margin-top: 1.6rem;
   border-radius: var(--radius-pill);
-  background: linear-gradient(135deg, #a78bfa, var(--color-purple));
-  box-shadow: 0 14px 30px -14px rgba(139, 92, 246, 0.8);
-  color: var(--color-white);
+  /* Light purple with deep-purple text for contrast (team request). */
+  background: #c9b6fc;
+  color: var(--color-dark-purple);
   font-size: 1rem;
-  font-weight: var(--weight-semibold);
+  font-weight: var(--weight-bold);
+  box-shadow: 0 14px 30px -16px rgba(139, 92, 246, 0.7);
   transition: background var(--dur-base), transform var(--dur-base) var(--ease-out);
 }
 
 .signin__submit:hover {
-  background: linear-gradient(135deg, var(--color-purple), #7c3aed);
+  background: #b9a2fb;
   transform: translateY(-1px);
 }
 

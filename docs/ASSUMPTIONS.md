@@ -120,7 +120,7 @@ These are minimal, reversible decisions made where the written spec left gaps. E
 
 ## Sign-in theme
 
-- Light purple and white (team request): lavender gradient background, white card with a lavender border and glow, a soft lavender field fill, a purple gradient Sign in button and a dark-purple heading.
+- Light purple and white (team request): lavender gradient background, white card with a lavender border and glow, a soft lavender field fill, a light-purple Sign in button with deep-purple text, a dark-purple heading, and only the N icon (no wordmark) above the title.
 
 ## Product photography (team request, 4 Dec)
 
