@@ -29,7 +29,8 @@ These are minimal, reversible decisions made where the written spec left gaps. E
   - It pauses off-screen and in background tabs, and shows a still frame for reduced motion.
   - Hero text is white, and the navbar is light-on-dark while it's transparent over the hero.
 - **Category accents:** purple `#8b5cf6`, blue `#2563eb`, yellow `#f5c518`, green `#22c55e`, pink `#ec4899`, sky `#38bdf8`.
-- **Ring cards:** soft white rounded cards with the device art. Back-facing cards are dimmed rather than hidden, so the ring reads as a ring.
+- **Ring cards:** soft white rounded cards with the device art. A 2 px border and glow take the active category colour and change with it (team request).
+- **Hero/nav layout (team request):** full-width with a normal gutter, so the copy hugs the left edge on wide screens. The heading is capped at 5.6vw and the ring nudged right, so the copy never overlaps the ring (checked at 1100–1920 px for every category). Back-facing cards are dimmed rather than hidden, so the ring reads as a ring.
 - **Department card backgrounds:** temporary soft category-tinted gradients (marked *not confirmed* in the spec). No department imagery yet.
 - **Featured "Editor's picks" CTA:** a black pill with a shimmer sweep and a purple fill on hover (the exact animation is unconfirmed).
 - **"Start Shopping":** the same pill treatment in its light variant.

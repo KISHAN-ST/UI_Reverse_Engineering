@@ -87,6 +87,12 @@ em,
 }
 
 /* Full-width sections that run (almost) edge to edge. */
+/* Full-width layout with a normal gutter: content hugs the left edge on wide screens. */
+.container--wide {
+  max-width: none;
+  padding-inline: clamp(1rem, 0.4rem + 2.2vw, 3rem);
+}
+
 .container--bleed {
   max-width: none;
   padding-inline: var(--edge);

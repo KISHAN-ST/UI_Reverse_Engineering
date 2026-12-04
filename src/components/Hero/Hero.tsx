@@ -65,7 +65,7 @@ export function Hero() {
     >
       <div className="hero__bg" aria-hidden="true" />
       <Starfield reducedMotion={reduced} />
-      <div className="hero__grid container">
+      <div className="hero__grid container container--wide">
         <div className="hero__copy" aria-live="polite">
           <AnimatePresence mode="wait" initial={false}>
             <motion.div
@@ -137,7 +137,7 @@ export function Hero() {
         </div>
       </div>
 
-      <div className="hero__strip container">
+      <div className="hero__strip container container--wide">
         <ul className="hero-strip" role="tablist" aria-label="Choose a category">
           {categories.map((c, i) => (
             <li key={c.slug} role="presentation">

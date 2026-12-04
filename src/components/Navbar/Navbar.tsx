@@ -148,7 +148,7 @@ export function Navbar() {
       data-solid={solid}
       data-hidden={navHidden && !mobileOpen}
     >
-      <nav className="navbar__inner container" aria-label="Primary">
+      <nav className="navbar__inner container container--wide" aria-label="Primary">
         <div className="navbar__left">
           <Logo />
           <ul className="navbar__links">
