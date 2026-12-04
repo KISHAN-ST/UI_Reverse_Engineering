@@ -314,3 +314,23 @@ test('assurances box sits after the launch offer with four equal panels', async 
   const offerBottom = await page.locator('#offers').evaluate((el) => el.getBoundingClientRect().bottom)
   expect((await box.boundingBox())!.y).toBeGreaterThan(offerBottom - 1)
 })
+
+test('brand marquee alternates outlined and solid names with purple dots', async ({ page }) => {
+  const strip = page.getByTestId('brand-marquee')
+  await expect(strip.locator('.brands__name--outline').first()).toHaveCSS('color', 'rgba(0, 0, 0, 0)')
+  await expect(strip.locator('.brands__name--solid').first()).toHaveCSS('color', 'rgb(17, 17, 17)')
+  await expect(strip.locator('.brands__dot').first()).toHaveCSS('background-color', 'rgb(139, 92, 246)')
+  expect(await strip.locator('.brands__track').evaluate((el) => getComputedStyle(el).animationName)).toBe('marquee-left')
+})
+
+test('customer list switches the quote', async ({ page }) => {
+  const section = page.getByTestId('testimonials')
+  await section.scrollIntoViewIfNeeded()
+  await expect(page.getByTestId('review-quote')).toContainText('Ordered the XM6 at 11pm')
+  await page.getByTestId('review-tab-1').click()
+  await expect(page.getByTestId('review-tab-1')).toHaveAttribute('aria-selected', 'true')
+  await expect(page.getByTestId('review-quote')).toContainText('talked me down to the Pro')
+  await expect(section).toContainText('Bought MacBook Pro M4')
+  await page.getByTestId('review-tab-2').click()
+  await expect(page.getByTestId('review-quote')).toContainText('My watch strap arrived scratched.')
+})

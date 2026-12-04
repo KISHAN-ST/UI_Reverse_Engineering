@@ -58,6 +58,12 @@ These are minimal, reversible decisions made where the written spec left gaps. E
 
 - **Hero ring:** bigger cards, plus a circular floor under the ring (a flat disc in the ring's 3D space, with a dot under each card) that rotates with it.
 
+## Brand marquee and Customers (added from screenshots, 4 Dec)
+
+- **Brand strip:** one infinite row, right to left, with huge heavy brand names alternating outlined (grey stroke) and solid black, separated by purple dots. It pauses on hover, and outlined names fill on hover. Observed names: OnePlus, Bose and "De…", assumed to be Dell. The rest of the loop (Apple, Samsung, Sony, Google, Sennheiser, ASUS, Logitech, Anker) comes from stocked brands.
+- **Customers:** a "—— CUSTOMERS" eyebrow, three people with initial avatars (the active one has a purple circle and bold name), and an outlined purple "99" quote mark, the quote, and the name with "BOUGHT …". Clicking a person swaps the quote. There is no auto-rotation, because none was confirmed.
+- **Quotes:** transcribed exactly as observed, including "overskill", "didnt" and "--". They are the fictional store's demo copy, not real reviews.
+
 ## Not included (per instructions)
 
 - No TEAM-001 watermark or timestamp background.

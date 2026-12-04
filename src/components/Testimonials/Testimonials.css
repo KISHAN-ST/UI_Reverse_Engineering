@@ -1,0 +1,101 @@
+.reviews {
+  display: grid;
+  grid-template-columns: minmax(12rem, 18rem) minmax(0, 1fr);
+  gap: clamp(1.5rem, 4vw, 4rem);
+  padding-bottom: var(--section-gap);
+}
+
+.reviews__list {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.reviews__person {
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.25rem 0;
+  font-size: 0.95rem;
+  color: var(--color-text);
+  text-align: left;
+}
+
+.reviews__avatar {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--color-surface-2);
+  font-weight: var(--weight-semibold);
+  transition: background var(--dur-base), color var(--dur-base), transform var(--dur-base) var(--ease-out);
+}
+
+.reviews__person:hover .reviews__avatar {
+  transform: scale(1.06);
+}
+
+.reviews__person.is-active .reviews__avatar {
+  background: var(--color-purple);
+  color: var(--color-white);
+}
+
+.reviews__person.is-active .reviews__name {
+  font-weight: var(--weight-bold);
+}
+
+.reviews__main {
+  min-width: 0;
+}
+
+/* Large outlined purple closing quote. */
+.reviews__mark {
+  display: block;
+  width: clamp(4.5rem, 3rem + 3vw, 6.5rem);
+  height: auto;
+  color: var(--color-purple);
+  margin-bottom: 1.75rem;
+}
+
+.reviews__figure {
+  margin: 0;
+}
+
+.reviews__quote {
+  margin: 0;
+  max-width: 26ch;
+  font-size: clamp(1.6rem, 1rem + 2.2vw, 3rem);
+  font-weight: var(--weight-bold);
+  line-height: 1.22;
+  letter-spacing: -0.02em;
+}
+
+.reviews__cite {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem 1rem;
+  margin-top: 1.5rem;
+  font-size: 0.95rem;
+}
+
+.reviews__cite span {
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+@media (max-width: 768px) {
+  .reviews {
+    grid-template-columns: 1fr;
+  }
+  .reviews__list {
+    grid-auto-flow: column;
+    justify-content: start;
+    gap: 1.25rem;
+    overflow-x: auto;
+  }
+}

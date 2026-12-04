@@ -1,4 +1,5 @@
 import { Assurances } from '../components/Assurances/Assurances'
+import { BrandMarquee } from '../components/BrandMarquee/BrandMarquee'
 import { BenefitsMarquee } from '../components/BenefitsMarquee/BenefitsMarquee'
 import { BrandStatement } from '../components/BrandStatement/BrandStatement'
 import { Departments } from '../components/Departments/Departments'
@@ -6,6 +7,7 @@ import { FeaturedProducts } from '../components/FeaturedProducts/FeaturedProduct
 import { Hero } from '../components/Hero/Hero'
 import { LaunchOffer } from '../components/LaunchOffer/LaunchOffer'
 import { Spotlight } from '../components/Spotlight/Spotlight'
+import { Testimonials } from '../components/Testimonials/Testimonials'
 import { Statistics } from '../components/Statistics/Statistics'
 
 /**
@@ -24,6 +26,8 @@ export function HomePage() {
       <Spotlight />
       <LaunchOffer />
       <Assurances />
+      <BrandMarquee />
+      <Testimonials />
     </>
   )
 }
