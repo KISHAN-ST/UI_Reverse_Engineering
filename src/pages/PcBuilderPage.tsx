@@ -1,5 +1,5 @@
 import { motion, useMotionValue, useSpring } from 'framer-motion'
-import { AlertTriangle, Check, Minus, Plus, RotateCw, ShoppingBag, ShoppingCart, Zap } from 'lucide-react'
+import { AlertTriangle, Check, Minus, Plus, RotateCw, ShoppingCart, Zap } from 'lucide-react'
 import { useState } from 'react'
 import { PcViewer } from '../components/PcBuilder/PcViewer'
 import { formatPrice } from '../data/config'
@@ -170,16 +170,6 @@ export function PcBuilderPage() {
           <div className="pcb__viewer" data-testid="pc-viewer">
             <PcViewer parts={parts} rotateY={rotateY} scale={scale} highlight={slot} explode={explode} />
             <div className="pcb__controls">
-              <button
-                type="button"
-                className="pcb__add"
-                onClick={addBuild}
-                disabled={!canAdd}
-                data-testid="pc-add"
-              >
-                <ShoppingBag size={16} aria-hidden="true" />
-                Add to cart
-              </button>
               <button
                 type="button"
                 className="pcb__ctl"

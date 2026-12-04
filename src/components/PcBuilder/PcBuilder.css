@@ -229,31 +229,6 @@
   gap: 0.5rem;
 }
 
-.pcb__add {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  height: 42px;
-  padding: 0 1.1rem;
-  border-radius: var(--radius-pill);
-  background: var(--color-black);
-  color: var(--color-white);
-  font-size: 0.9rem;
-  font-weight: var(--weight-semibold);
-  margin-bottom: 0.25rem;
-  transition: background var(--dur-base), color var(--dur-base);
-}
-
-.pcb__add:hover:not(:disabled) {
-  background: var(--color-purple);
-  color: var(--color-white);
-}
-
-.pcb__add:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
 .pcb__ctl {
   display: grid;
   place-items: center;
@@ -300,71 +275,6 @@
   transform-style: preserve-3d;
 }
 
-.pcv-face {
-  position: absolute;
-  backface-visibility: hidden;
-  border-radius: 12px;
-}
-
-.pcv-face--front,
-.pcv-face--back {
-  width: var(--pcv-w);
-  height: var(--pcv-h);
-}
-
-.pcv-face--front {
-  transform: translateZ(calc(var(--pcv-d) / 2));
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12);
-}
-
-.pcv-face--front.has-case {
-  box-shadow: 0 0 40px -6px rgba(139, 92, 246, 0.6);
-}
-
-.pcv-face--back {
-  transform: rotateY(180deg) translateZ(calc(var(--pcv-d) / 2));
-  background: #15141f;
-}
-
-.pcv-face--left,
-.pcv-face--right {
-  width: var(--pcv-d);
-  height: var(--pcv-h);
-  left: calc((var(--pcv-w) - var(--pcv-d)) / 2);
-  background: linear-gradient(180deg, #24222f, #16151f);
-}
-
-.pcv-face--left {
-  transform: rotateY(-90deg) translateZ(calc(var(--pcv-w) / 2));
-}
-
-.pcv-face--right {
-  transform: rotateY(90deg) translateZ(calc(var(--pcv-w) / 2));
-}
-
-.pcv-vents {
-  position: absolute;
-  inset: 14% 22%;
-  background: repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0 3px, transparent 3px 9px);
-  border-radius: 6px;
-}
-
-.pcv-face--top,
-.pcv-face--bottom {
-  width: var(--pcv-w);
-  height: var(--pcv-d);
-  top: calc((var(--pcv-h) - var(--pcv-d)) / 2);
-  background: #1d1b28;
-}
-
-.pcv-face--top {
-  transform: rotateX(90deg) translateZ(calc(var(--pcv-h) / 2));
-}
-
-.pcv-face--bottom {
-  transform: rotateX(-90deg) translateZ(calc(var(--pcv-h) / 2));
-}
-
 .pcv-svg {
   width: 100%;
   height: 100%;
@@ -372,7 +282,7 @@
 }
 
 .pcv-slot.is-hot > g {
-  filter: drop-shadow(0 0 6px rgba(139, 92, 246, 0.9));
+  filter: drop-shadow(0 0 5px rgba(139, 92, 246, 0.55));
 }
 
 .pcv-spin {
@@ -393,7 +303,7 @@
   height: 40px;
   translate: -50% 0;
   border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(139, 92, 246, 0.45), transparent);
+  background: radial-gradient(closest-side, rgba(139, 92, 246, 0.18), transparent);
   filter: blur(6px);
   pointer-events: none;
 }

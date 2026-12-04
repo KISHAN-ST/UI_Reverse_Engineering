@@ -184,9 +184,11 @@ test('featured filters switch collections; add button expands and turns blue', a
   const btn = card.getByTestId('add-to-cart')
   await expect(btn).toBeVisible()
   await page.waitForTimeout(400) // let the collection swap animation settle
-  const narrow = (await btn.boundingBox())!.width
+  // The grid re-mounts its cards on a filter change, so re-read the box until it is stable.
+  let narrow = 0
+  await expect.poll(async () => (narrow = (await btn.boundingBox())?.width ?? 0)).toBeGreaterThan(0)
   await card.locator('.product-card__body').hover()
-  await expect.poll(async () => (await btn.boundingBox())!.width).toBeGreaterThan(narrow + 30)
+  await expect.poll(async () => (await btn.boundingBox())?.width ?? 0).toBeGreaterThan(narrow + 30)
   await btn.hover()
   await expect(btn).toHaveCSS('background-color', 'rgb(37, 99, 235)')
   await btn.click()
@@ -435,7 +437,8 @@ test('PC Builder: categories, 4 option cards, live viewer, zoom/rotate, add buil
   await expect(cards.first()).toContainText('Vertex V5 8600')
   await expect(cards.first()).toContainText('6 cores · Socket V7 · 65W')
   await expect(cards.first()).toContainText('60 left')
-  await expect(page.getByTestId('pc-add')).toBeDisabled()
+  await expect(page.getByTestId('pc-add')).toHaveCount(0) // no cart button on the preview
+  await expect(page.getByTestId('pc-add-bottom')).toBeDisabled()
 
   await cards.first().click()
   await expect(cards.first()).toHaveAttribute('aria-pressed', 'true')
